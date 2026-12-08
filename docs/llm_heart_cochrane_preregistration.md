@@ -33,3 +33,11 @@ Reviewer A, frozen prompt docs/llm_screen_prompt.md v1, Sonnet subagents, abstra
 - Data faults: screeners reported at least 17 records whose abstract belongs to a different study (judged mainly on title). They are left in.
 - Blinding: the screeners were told to open only their own batch files, and the key was in a separate folder, but access was not technically prevented and the transcripts could not be searched. 13 of 14 used exactly the tool calls needed to read and write their files. The one with an extra call (batches 58-62) can be removed without changing the result (164 of 166 included kept, 40.0% of full-text exclusions).
 - The limits stated above still apply, including possible training-data exposure to these public reviews.
+
+## Follow-up, fixed before any judgement: is the screener too strict?
+
+`scripts/61_heart_strictness_sheet.py`: 30 random records that the authors read in full and the screener rejected, mixed
+unmarked with 10 it kept. A clinician judges each from title and abstract: pass to full text, not, or unsure.
+Reading, on the 30 rejected only (unsure counts as pass): **8 or fewer passed** (about a quarter) = the strictness is
+mostly justified; **15 or more** (half) = the screener is too strict for authors' practice; in between = unresolved.
+This does not measure missed included studies.

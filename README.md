@@ -5,6 +5,10 @@
 A research prototype for title/abstract screening of **cardiology interventional RCTs**, searching only PubMed/MEDLINE and
 ClinicalTrials.gov (ISRCTN is a minor third source and is not yet implemented). It is **not** a validated replacement for human screening.
 
+## Results from 2026-12-08
+- **Cochrane heart test set** (40 reviews, 1,744 records, one reviewer prompt): kept 175 of 177 included studies (98.9%, 95% CI 96.9-100) but only 40% of the records the authors went on to read in full. Public reviews, so training exposure is possible. `docs/llm_heart_cochrane_preregistration.md`.
+- **Known-trial hint for update reviews** (`cardiotitan.known_trials`): matching a trial's acronym in a title was right for 338 of 350 scored links (96.6%), below the 98% bar set beforehand. Use it as a hint to check, never to set records aside. `docs/known_trials_preregistration.md`.
+
 ## Read this first: real searches are harder than the sample pools (2026-12-03)
 Earlier numbers in this README ("~30-42 human reads per 1,000 records") came from broad MeSH-OR sample pools. On the authors' **real PubMed searches** (7 reviews, 1,004 sampled records, 83 includes) the screener's recall was
 **98.8% (95% CI 93.5-99.8%)** but specificity was only **84.4%**, so a human must read ~17% of records: about **58 min at 20 s per record for a 1,000-record search**, and 2-3 hours for searches of several thousand records. The

@@ -11,6 +11,8 @@ NON_TRIAL_PTYPES = {"Review", "Systematic Review", "Meta-Analysis", "Editorial",
 
 def record_flags(title, ptypes):
     """-> dict(sec_title, non_trial_type). ptypes: iterable of PubMed publication types."""
+    if isinstance(ptypes, str):
+        raise TypeError("ptypes must be a list of publication types, not text (pool files store JSON: use json.loads)")
     pt = set(ptypes or [])
     return dict(sec_title=bool(SECONDARY_TITLE.search(title or "")), non_trial_type=bool(pt & NON_TRIAL_PTYPES))
 

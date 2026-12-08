@@ -19,3 +19,10 @@ def test_registry_flags_never_guess_missing():
     assert registry_flags({"allocation": ""})["randomized"] is None
     assert registry_flags({"allocation": "RANDOMIZED"})["randomized"] is True
     assert registry_flags({"allocation": "NON_RANDOMIZED"})["randomized"] is False
+
+
+def test_record_flags_rejects_json_text_instead_of_failing_silently():
+    """Pools store publication types as JSON text; iterating that text flags nothing."""
+    import pytest
+    with pytest.raises(TypeError):
+        record_flags("A trial", '["Review"]')

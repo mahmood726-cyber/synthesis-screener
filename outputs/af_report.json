@@ -1,0 +1,622 @@
+{
+ "pools": {
+  "includes": 254,
+  "lost_both_low": 3,
+  "lost_with_L1": 3,
+  "share_both_low": 0.30901394875141147,
+  "share_with_L1": 0.28860565572283703,
+  "kept_records": 860,
+  "reads_after_L2": 733,
+  "L2_ratio": 0.8523255813953489,
+  "kept_with_one_nct": 445,
+  "not_fetched": 0,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "kept": 35,
+    "reads_L2": 32,
+    "removed_L1": 3,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC11307649",
+    "kept": 28,
+    "reads_L2": 26,
+    "removed_L1": 1,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC11668020",
+    "kept": 31,
+    "reads_L2": 31,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12377639",
+    "kept": 42,
+    "reads_L2": 36,
+    "removed_L1": 6,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12524905",
+    "kept": 15,
+    "reads_L2": 13,
+    "removed_L1": 1,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12640882",
+    "kept": 16,
+    "reads_L2": 13,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12642075",
+    "kept": 42,
+    "reads_L2": 42,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12642090",
+    "kept": 23,
+    "reads_L2": 20,
+    "removed_L1": 1,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC13688617",
+    "kept": 15,
+    "reads_L2": 15,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC8364727",
+    "kept": 26,
+    "reads_L2": 16,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC8826068",
+    "kept": 35,
+    "reads_L2": 30,
+    "removed_L1": 4,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC9592305",
+    "kept": 44,
+    "reads_L2": 42,
+    "removed_L1": 4,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC9609222",
+    "kept": 58,
+    "reads_L2": 39,
+    "removed_L1": 3,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC9845152",
+    "kept": 34,
+    "reads_L2": 29,
+    "removed_L1": 1,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC11848667",
+    "kept": 33,
+    "reads_L2": 18,
+    "removed_L1": 5,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12116820",
+    "kept": 46,
+    "reads_L2": 44,
+    "removed_L1": 3,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12873658",
+    "kept": 70,
+    "reads_L2": 49,
+    "removed_L1": 13,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC13354381",
+    "kept": 28,
+    "reads_L2": 17,
+    "removed_L1": 2,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC13408383",
+    "kept": 37,
+    "reads_L2": 32,
+    "removed_L1": 5,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC9560511",
+    "kept": 73,
+    "reads_L2": 68,
+    "removed_L1": 3,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12515520",
+    "kept": 23,
+    "reads_L2": 23,
+    "removed_L1": 1,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12577940",
+    "kept": 63,
+    "reads_L2": 56,
+    "removed_L1": 4,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12588854",
+    "kept": 25,
+    "reads_L2": 24,
+    "removed_L1": 0,
+    "includes_lost_by_L1": 0
+   },
+   {
+    "rid": "PMC12727544",
+    "kept": 18,
+    "reads_L2": 18,
+    "removed_L1": 2,
+    "includes_lost_by_L1": 0
+   }
+  ],
+  "A_pass": true,
+  "B_pass": false,
+  "D_pass": false
+ },
+ "clef": {
+  "reviews": 38,
+  "records": 73440,
+  "missing": 6,
+  "passed": 1364,
+  "passed_dropped": 114,
+  "final": 787,
+  "final_dropped": 65,
+  "rejected": 72070,
+  "rejected_removed": 20317,
+  "final_drop_rate": 0.08259212198221093,
+  "passed_drop_rate": 0.08357771260997067,
+  "rejected_removed_rate": 0.2819064798112946,
+  "per_review": [
+   {
+    "cd": "CD000996",
+    "records": 281,
+    "missing": 0,
+    "passed": 9,
+    "passed_dropped": 0,
+    "final": 6,
+    "final_dropped": 0,
+    "rejected": 272,
+    "rejected_removed": 174
+   },
+   {
+    "cd": "CD001261",
+    "records": 571,
+    "missing": 0,
+    "passed": 72,
+    "passed_dropped": 2,
+    "final": 22,
+    "final_dropped": 1,
+    "rejected": 499,
+    "rejected_removed": 128
+   },
+   {
+    "cd": "CD004414",
+    "records": 336,
+    "missing": 0,
+    "passed": 16,
+    "passed_dropped": 0,
+    "final": 7,
+    "final_dropped": 0,
+    "rejected": 320,
+    "rejected_removed": 44
+   },
+   {
+    "cd": "CD005139",
+    "records": 5392,
+    "missing": 0,
+    "passed": 112,
+    "passed_dropped": 11,
+    "final": 68,
+    "final_dropped": 8,
+    "rejected": 5280,
+    "rejected_removed": 2195
+   },
+   {
+    "cd": "CD005253",
+    "records": 2014,
+    "missing": 0,
+    "passed": 4,
+    "passed_dropped": 0,
+    "final": 3,
+    "final_dropped": 0,
+    "rejected": 2010,
+    "rejected_removed": 674
+   },
+   {
+    "cd": "CD006468",
+    "records": 3874,
+    "missing": 0,
+    "passed": 52,
+    "passed_dropped": 3,
+    "final": 12,
+    "final_dropped": 0,
+    "rejected": 3822,
+    "rejected_removed": 1722
+   },
+   {
+    "cd": "CD006715",
+    "records": 149,
+    "missing": 0,
+    "passed": 13,
+    "passed_dropped": 0,
+    "final": 9,
+    "final_dropped": 0,
+    "rejected": 136,
+    "rejected_removed": 35
+   },
+   {
+    "cd": "CD007867",
+    "records": 943,
+    "missing": 0,
+    "passed": 17,
+    "passed_dropped": 0,
+    "final": 9,
+    "final_dropped": 0,
+    "rejected": 926,
+    "rejected_removed": 228
+   },
+   {
+    "cd": "CD007868",
+    "records": 300,
+    "missing": 0,
+    "passed": 5,
+    "passed_dropped": 0,
+    "final": 3,
+    "final_dropped": 0,
+    "rejected": 295,
+    "rejected_removed": 22
+   },
+   {
+    "cd": "CD008018",
+    "records": 739,
+    "missing": 0,
+    "passed": 17,
+    "passed_dropped": 1,
+    "final": 13,
+    "final_dropped": 1,
+    "rejected": 722,
+    "rejected_removed": 260
+   },
+   {
+    "cd": "CD008170",
+    "records": 12320,
+    "missing": 1,
+    "passed": 88,
+    "passed_dropped": 1,
+    "final": 81,
+    "final_dropped": 1,
+    "rejected": 12231,
+    "rejected_removed": 4800
+   },
+   {
+    "cd": "CD008201",
+    "records": 3574,
+    "missing": 0,
+    "passed": 11,
+    "passed_dropped": 0,
+    "final": 8,
+    "final_dropped": 0,
+    "rejected": 3563,
+    "rejected_removed": 1374
+   },
+   {
+    "cd": "CD009069",
+    "records": 1757,
+    "missing": 0,
+    "passed": 78,
+    "passed_dropped": 9,
+    "final": 5,
+    "final_dropped": 0,
+    "rejected": 1679,
+    "rejected_removed": 470
+   },
+   {
+    "cd": "CD009642",
+    "records": 1922,
+    "missing": 0,
+    "passed": 62,
+    "passed_dropped": 5,
+    "final": 50,
+    "final_dropped": 0,
+    "rejected": 1860,
+    "rejected_removed": 132
+   },
+   {
+    "cd": "CD010019",
+    "records": 728,
+    "missing": 0,
+    "passed": 1,
+    "passed_dropped": 0,
+    "final": 1,
+    "final_dropped": 0,
+    "rejected": 727,
+    "rejected_removed": 209
+   },
+   {
+    "cd": "CD010038",
+    "records": 8867,
+    "missing": 0,
+    "passed": 23,
+    "passed_dropped": 0,
+    "final": 9,
+    "final_dropped": 0,
+    "rejected": 8844,
+    "rejected_removed": 2247
+   },
+   {
+    "cd": "CD010239",
+    "records": 224,
+    "missing": 0,
+    "passed": 12,
+    "passed_dropped": 0,
+    "final": 10,
+    "final_dropped": 0,
+    "rejected": 212,
+    "rejected_removed": 1
+   },
+   {
+    "cd": "CD010355",
+    "records": 43,
+    "missing": 0,
+    "passed": 9,
+    "passed_dropped": 0,
+    "final": 6,
+    "final_dropped": 0,
+    "rejected": 34,
+    "rejected_removed": 8
+   },
+   {
+    "cd": "CD010526",
+    "records": 652,
+    "missing": 0,
+    "passed": 21,
+    "passed_dropped": 0,
+    "final": 8,
+    "final_dropped": 0,
+    "rejected": 631,
+    "rejected_removed": 34
+   },
+   {
+    "cd": "CD010558",
+    "records": 2815,
+    "missing": 0,
+    "passed": 37,
+    "passed_dropped": 0,
+    "final": 10,
+    "final_dropped": 0,
+    "rejected": 2778,
+    "rejected_removed": 551
+   },
+   {
+    "cd": "CD010753",
+    "records": 2539,
+    "missing": 0,
+    "passed": 29,
+    "passed_dropped": 1,
+    "final": 20,
+    "final_dropped": 0,
+    "rejected": 2510,
+    "rejected_removed": 665
+   },
+   {
+    "cd": "CD010778",
+    "records": 339,
+    "missing": 0,
+    "passed": 26,
+    "passed_dropped": 2,
+    "final": 18,
+    "final_dropped": 1,
+    "rejected": 313,
+    "rejected_removed": 140
+   },
+   {
+    "cd": "CD011140",
+    "records": 289,
+    "missing": 0,
+    "passed": 4,
+    "passed_dropped": 0,
+    "final": 0,
+    "final_dropped": 0,
+    "rejected": 285,
+    "rejected_removed": 91
+   },
+   {
+    "cd": "CD011380",
+    "records": 66,
+    "missing": 0,
+    "passed": 8,
+    "passed_dropped": 0,
+    "final": 4,
+    "final_dropped": 0,
+    "rejected": 58,
+    "rejected_removed": 7
+   },
+   {
+    "cd": "CD011436",
+    "records": 290,
+    "missing": 0,
+    "passed": 25,
+    "passed_dropped": 1,
+    "final": 19,
+    "final_dropped": 1,
+    "rejected": 265,
+    "rejected_removed": 103
+   },
+   {
+    "cd": "CD011571",
+    "records": 146,
+    "missing": 0,
+    "passed": 15,
+    "passed_dropped": 2,
+    "final": 6,
+    "final_dropped": 0,
+    "rejected": 131,
+    "rejected_removed": 42
+   },
+   {
+    "cd": "CD011768",
+    "records": 9160,
+    "missing": 0,
+    "passed": 54,
+    "passed_dropped": 0,
+    "final": 25,
+    "final_dropped": 0,
+    "rejected": 9106,
+    "rejected_removed": 1043
+   },
+   {
+    "cd": "CD011977",
+    "records": 195,
+    "missing": 0,
+    "passed": 49,
+    "passed_dropped": 1,
+    "final": 37,
+    "final_dropped": 0,
+    "rejected": 146,
+    "rejected_removed": 15
+   },
+   {
+    "cd": "CD012069",
+    "records": 3479,
+    "missing": 0,
+    "passed": 320,
+    "passed_dropped": 59,
+    "final": 245,
+    "final_dropped": 51,
+    "rejected": 3159,
+    "rejected_removed": 923
+   },
+   {
+    "cd": "CD012120",
+    "records": 169,
+    "missing": 0,
+    "passed": 7,
+    "passed_dropped": 1,
+    "final": 0,
+    "final_dropped": 0,
+    "rejected": 162,
+    "rejected_removed": 66
+   },
+   {
+    "cd": "CD012164",
+    "records": 61,
+    "missing": 0,
+    "passed": 7,
+    "passed_dropped": 1,
+    "final": 3,
+    "final_dropped": 0,
+    "rejected": 54,
+    "rejected_removed": 25
+   },
+   {
+    "cd": "CD012223",
+    "records": 2456,
+    "missing": 0,
+    "passed": 12,
+    "passed_dropped": 0,
+    "final": 5,
+    "final_dropped": 0,
+    "rejected": 2444,
+    "rejected_removed": 402
+   },
+   {
+    "cd": "CD012342",
+    "records": 2353,
+    "missing": 0,
+    "passed": 6,
+    "passed_dropped": 1,
+    "final": 0,
+    "final_dropped": 0,
+    "rejected": 2347,
+    "rejected_removed": 564
+   },
+   {
+    "cd": "CD012347",
+    "records": 1098,
+    "missing": 0,
+    "passed": 16,
+    "passed_dropped": 0,
+    "final": 11,
+    "final_dropped": 0,
+    "rejected": 1082,
+    "rejected_removed": 124
+   },
+   {
+    "cd": "CD012455",
+    "records": 1593,
+    "missing": 0,
+    "passed": 7,
+    "passed_dropped": 0,
+    "final": 5,
+    "final_dropped": 0,
+    "rejected": 1586,
+    "rejected_removed": 284
+   },
+   {
+    "cd": "CD012521",
+    "records": 375,
+    "missing": 0,
+    "passed": 2,
+    "passed_dropped": 0,
+    "final": 1,
+    "final_dropped": 0,
+    "rejected": 373,
+    "rejected_removed": 31
+   },
+   {
+    "cd": "CD012551",
+    "records": 591,
+    "missing": 0,
+    "passed": 68,
+    "passed_dropped": 13,
+    "final": 29,
+    "final_dropped": 1,
+    "rejected": 523,
+    "rejected_removed": 175
+   },
+   {
+    "cd": "CD012930",
+    "records": 740,
+    "missing": 5,
+    "passed": 50,
+    "passed_dropped": 0,
+    "final": 19,
+    "final_dropped": 0,
+    "rejected": 685,
+    "rejected_removed": 309
+   }
+  ],
+  "C_pass": false
+ }
+}

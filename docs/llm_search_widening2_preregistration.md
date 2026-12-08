@@ -15,3 +15,9 @@ Seeds: every retrieved countable include (at most 40 per review). There are no s
 
 ## Stated in advance
 With about 5 missed includes, G1 is very weak evidence either way. G2 is the informative bar here.
+
+## Result (2026-12-08, scripts/57_search_widening_confirm.py)
+22 reviews, 13,822 original hits, 189 seeds, 5 missed includes (in 3 reviews).
+- G1: 5 of 5 recovered: pass (weak, as stated above).
+- G2: 3,403 records added, +24.6%: fail (bar 20%; AG's descriptive figure was +9.7%).
+By the pre-set bars the method is not adopted. Across AG and AH, similar-100 reached 27 of 37 missed includes; the AG part of that was chosen after seeing it.

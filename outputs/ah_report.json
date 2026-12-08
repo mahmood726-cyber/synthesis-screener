@@ -1,0 +1,190 @@
+{
+ "reviews": 22,
+ "hits": 13822,
+ "seeds": 189,
+ "missed": 5,
+ "recovered": 5,
+ "added": 3403,
+ "recovered_share": 1.0,
+ "added_share": 0.24620170742294892,
+ "G1_pass": true,
+ "G2_pass": false,
+ "per_review": [
+  {
+   "rid": "PMC12374655",
+   "hits": 742,
+   "seeds": 10,
+   "missed": 0,
+   "recovered": 0,
+   "added": 172
+  },
+  {
+   "rid": "PMC10259398",
+   "hits": 1227,
+   "seeds": 5,
+   "missed": 0,
+   "recovered": 0,
+   "added": 3
+  },
+  {
+   "rid": "PMC12914734",
+   "hits": 94,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 266
+  },
+  {
+   "rid": "PMC11583546",
+   "hits": 814,
+   "seeds": 10,
+   "missed": 0,
+   "recovered": 0,
+   "added": 132
+  },
+  {
+   "rid": "PMC9260263",
+   "hits": 451,
+   "seeds": 11,
+   "missed": 0,
+   "recovered": 0,
+   "added": 104
+  },
+  {
+   "rid": "PMC10553111",
+   "hits": 266,
+   "seeds": 8,
+   "missed": 0,
+   "recovered": 0,
+   "added": 98
+  },
+  {
+   "rid": "PMC10902041",
+   "hits": 1177,
+   "seeds": 28,
+   "missed": 0,
+   "recovered": 0,
+   "added": 320
+  },
+  {
+   "rid": "PMC6396804",
+   "hits": 87,
+   "seeds": 5,
+   "missed": 0,
+   "recovered": 0,
+   "added": 39
+  },
+  {
+   "rid": "PMC12326950",
+   "hits": 1414,
+   "seeds": 11,
+   "missed": 0,
+   "recovered": 0,
+   "added": 162
+  },
+  {
+   "rid": "PMC11215664",
+   "hits": 141,
+   "seeds": 13,
+   "missed": 1,
+   "recovered": 1,
+   "added": 302
+  },
+  {
+   "rid": "PMC10714125",
+   "hits": 1471,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 1
+  },
+  {
+   "rid": "PMC7365413",
+   "hits": 123,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 46
+  },
+  {
+   "rid": "PMC9480577",
+   "hits": 245,
+   "seeds": 5,
+   "missed": 0,
+   "recovered": 0,
+   "added": 62
+  },
+  {
+   "rid": "PMC11142774",
+   "hits": 354,
+   "seeds": 5,
+   "missed": 1,
+   "recovered": 1,
+   "added": 140
+  },
+  {
+   "rid": "PMC11918597",
+   "hits": 369,
+   "seeds": 7,
+   "missed": 3,
+   "recovered": 3,
+   "added": 299
+  },
+  {
+   "rid": "PMC13677609",
+   "hits": 157,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 376
+  },
+  {
+   "rid": "PMC12925482",
+   "hits": 1359,
+   "seeds": 5,
+   "missed": 0,
+   "recovered": 0,
+   "added": 82
+  },
+  {
+   "rid": "PMC9289747",
+   "hits": 1851,
+   "seeds": 13,
+   "missed": 0,
+   "recovered": 0,
+   "added": 66
+  },
+  {
+   "rid": "PMC13392217",
+   "hits": 121,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 240
+  },
+  {
+   "rid": "PMC7716459",
+   "hits": 73,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 47
+  },
+  {
+   "rid": "PMC13574646",
+   "hits": 688,
+   "seeds": 11,
+   "missed": 0,
+   "recovered": 0,
+   "added": 317
+  },
+  {
+   "rid": "PMC11799767",
+   "hits": 598,
+   "seeds": 6,
+   "missed": 0,
+   "recovered": 0,
+   "added": 129
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "records": 1744,
+ "reviews": 40,
+ "threshold": 25,
+ "included": {
+  "n": 177,
+  "kept": 175,
+  "share": 0.9887005649717514,
+  "ci95": [
+   0.9691358024691358,
+   1.0
+  ],
+  "paper": 0.9689,
+  "reviews_with_any": 35,
+  "reviews_keeping_all": 33
+ },
+ "excluded_after_full_text": {
+  "n": 676,
+  "kept": 271,
+  "share": 0.40088757396449703,
+  "ci95": [
+   0.3113666139818307,
+   0.4985251821967725
+  ],
+  "paper": 0.7564,
+  "reviews_with_any": 39,
+  "reviews_keeping_all": 3
+ },
+ "other_cited": {
+  "n": 891,
+  "kept": 32,
+  "share": 0.03591470258136925,
+  "ci95": [
+   0.01525012979439146,
+   0.060891076493388326
+  ],
+  "paper": 0.068,
+  "reviews_with_any": 40,
+  "reviews_keeping_all": 1
+ },
+ "H1_pass": true,
+ "H2_pass": true,
+ "missed_includes": [
+  {
+   "id": "r0903",
+   "review": "14651858.CD009502.pub3",
+   "score": 22,
+   "reason": "Vagal manoeuvres in PSVT, randomisation unstated"
+  },
+  {
+   "id": "r1120",
+   "review": "14651858.CD013004.pub2",
+   "score": 18,
+   "reason": "BEAUTIFUL placebo-arm prognostic subanalysis"
+  }
+ ],
+ "sweep_included_kept": {
+  "5": 1.0,
+  "10": 1.0,
+  "20": 0.9943502824858758,
+  "25": 0.9887005649717514,
+  "30": 0.9887005649717514,
+  "50": 0.9096045197740112
+ },
+ "distinct_reason_share": 0.8922018348623854
+}

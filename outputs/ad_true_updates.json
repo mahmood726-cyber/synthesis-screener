@@ -1,0 +1,98 @@
+{
+ "rows": [
+  {
+   "review": "PMC13347984",
+   "prior": null
+  },
+  {
+   "review": "PMC13112975",
+   "prior": null
+  },
+  {
+   "review": "PMC13568761",
+   "prior": null
+  },
+  {
+   "review": "PMC13764333",
+   "prior": null
+  },
+  {
+   "review": "PMC12273244",
+   "prior": null
+  },
+  {
+   "review": "PMC13505227",
+   "prior": null
+  },
+  {
+   "review": "PMC12049831",
+   "prior": null
+  },
+  {
+   "review": "PMC13818809",
+   "prior": null
+  },
+  {
+   "review": "PMC12696861",
+   "prior": null
+  },
+  {
+   "review": "PMC13745006",
+   "prior": null
+  },
+  {
+   "review": "PMC13354908",
+   "prior": null
+  },
+  {
+   "review": "PMC11273139",
+   "prior": null
+  },
+  {
+   "review": "PMC8069517",
+   "prior": "PMC8240755",
+   "shared": 7,
+   "prior_list": 12,
+   "search": "2021-02",
+   "includes": 12,
+   "covered": 7,
+   "new_after": 0,
+   "missed_before": 5,
+   "recoverable": 0.583
+  },
+  {
+   "review": "PMC9553644",
+   "prior": null
+  },
+  {
+   "review": "PMC9996530",
+   "prior": null
+  },
+  {
+   "review": "PMC10667961",
+   "prior": null
+  },
+  {
+   "review": "PMC12727544",
+   "prior": null
+  },
+  {
+   "review": "PMC12326950",
+   "prior": null
+  },
+  {
+   "review": "PMC12374370",
+   "prior": null
+  },
+  {
+   "review": "PMC12889380",
+   "prior": null
+  }
+ ],
+ "totals": {
+  "n": 12,
+  "cov": 7,
+  "new": 0,
+  "miss": 5
+ }
+}

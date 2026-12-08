@@ -25,7 +25,7 @@ def main(aact, v2=False):
     st = st[st.study_type == "INTERVENTIONAL"].reset_index(drop=True)
     iv = pd.read_csv(D / "interventions.txt", sep="|", dtype=str, usecols=["nct_id", "name"], low_memory=False).dropna().groupby("nct_id").name.apply(" ".join)
     if v2:
-        cd = pd.read_csv(D / "conditions.txt", sep="|", dtype=str, usecols=["nct_id", "name"], low_memory=False).dropna().groupby("nct_id").name.apply(" ".join)
+        cd = pd.read_csv(D / "design_groups.txt", sep="|", dtype=str, usecols=["nct_id", "title", "description"], low_memory=False).fillna("").assign(t=lambda x: x.title + " " + x.description.str[:200]).groupby("nct_id").t.apply(" ".join)
         st["cond"] = st.nct_id.map(cd).fillna("")
     else:
         st["cond"] = ""

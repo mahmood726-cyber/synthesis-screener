@@ -1,4 +1,4 @@
-# CardioTitan - full plan (v0.1, 2026-12-01)
+# Synthesis Screener - full plan (v0.1, 2026-12-01)
 
 Goal and metric definitions: see SPEC.md. Execution is autonomous; stop only for
 (a) goal met + verified, (b) a decision only the user can make (spend money, publish), (c) 3 failed bounded attempts at the same blocker -> logged to STUCK_FAILURES.md.

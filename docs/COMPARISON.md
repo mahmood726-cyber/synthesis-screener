@@ -1,12 +1,12 @@
-# How CardioTitan compares (honest, 2026-12-03)
+# How Synthesis Screener compares (honest, 2026-12-03)
 
 **Workflow evaluated:** AI first pass auto-excludes records scoring below 25; a human second reviewer screens only the records the AI passes.
-All CardioTitan numbers are from the one pre-registered sealed run (24 cardiology reviews, 1,034 sampled records, 252 included trials). Caveats at the bottom.
+All Synthesis Screener numbers are from the one pre-registered sealed run (24 cardiology reviews, 1,034 sampled records, 252 included trials). Caveats at the bottom.
 
 | System / setting | Recall (sensitivity) | Specificity / workload | Notes & source |
 |---|---|---|---|
-| **CardioTitan Claude screener, 1st pass + human on AI-includes** | **96.8%** pooled (8/252 missed); true value plausibly 96.8-98.4% | **69.6%** of negatives excluded; **~15%** of all records reach a human (projected at real pool sizes) | proxy pools, noisy labels; goal of 99% not met |
-| CardioTitan lexical + MedCPT model | 100% but only because it excludes ~nothing | 0.02% excluded | not useful alone |
+| **Synthesis Screener Claude screener, 1st pass + human on AI-includes** | **96.8%** pooled (8/252 missed); true value plausibly 96.8-98.4% | **69.6%** of negatives excluded; **~15%** of all records reach a human (projected at real pool sizes) | proxy pools, noisy labels; goal of 99% not met |
+| Synthesis Screener lexical + MedCPT model | 100% but only because it excludes ~nothing | 0.02% excluded | not useful alone |
 | TITAN-SR (BERT ensemble) | ~99% (threshold choice) | **median specificity ~90.2% at 99% recall** over 3,434 test reviews; AUC 0.976 (unverified, snippet-level) | [PubMed 42767575](https://pubmed.ncbi.nlm.nih.gov/42767575/); different, larger, real search pools, general medicine |
 | Single human reviewer | **86.6%** (13% missed) in a crowd RCT; ~9-11% missed retrospectively; pooled median 5% missed (range 0-58%) | ~100% of records screened by that person | [Gartlehner 2020 via RTI](https://www.rti.org/publication/single-reviewer-abstract-screening-missed-13-percent-relevant-studies), [Waffenschmidt 2019](https://link.springer.com/article/10.1186/s12874-019-0782-0) |
 | Dual human reviewers | 97.5% (3% missed) | 2x reviewer time | same sources |
@@ -15,15 +15,15 @@ All CardioTitan numbers are from the one pre-registered sealed run (24 cardiolog
 
 ## Reading it
 - **Against humans:** a first-pass recall of 96.8% sits above single-reviewer screening (86.6%, or 91-95% in other studies) and just under dual screening (97.5%), while the second reviewer only reads about 15% of the records. That is the defensible claim. It is *not* "99% screened by AI".
-- **Against TITAN-SR:** on its own published numbers (about 90% specificity at 99% recall) TITAN-SR is better than CardioTitan (about 70% specificity at 96.8% recall). The two are not directly comparable (different pools, labels, and reviews), but nothing here shows CardioTitan beats it.
-- **Against other LLM screeners:** CardioTitan is in the same class (recall mid-90s). It did not reach the 99% that the literature says is rarely met.
+- **Against TITAN-SR:** on its own published numbers (about 90% specificity at 99% recall) TITAN-SR is better than Synthesis Screener (about 70% specificity at 96.8% recall). The two are not directly comparable (different pools, labels, and reviews), but nothing here shows Synthesis Screener beats it.
+- **Against other LLM screeners:** Synthesis Screener is in the same class (recall mid-90s). It did not reach the 99% that the literature says is rarely met.
 - **What is distinctive:** cardiology-only scope, a stored universe of 24,898 CT.gov interventional RCTs with PICO, and a pre-registered, leakage-guarded evaluation.
 
 ## Caveats
 1. Negatives are topical PubMed pools, not real search results; they contain unlabeled eligible trials, so specificity is a lower bound.
 2. Positives came from meta-analysis tables and author-year matches. Of the 8 "missed" includes, 4 are confirmed in their review's own characteristics table (real misses); 3 belong to reviews with no such table (unverified); 1 is a Cochrane author-year match.
 3. Human share is projected, not measured on real search results. The sealed set is 24 reviews / 13 clusters, below the pre-registered bar of 30. The Cohen gold pools were never scored.
-4. Human miss rates come from other review types and reviewers; they are context, not a head-to-head with CardioTitan.
+4. Human miss rates come from other review types and reviewers; they are context, not a head-to-head with Synthesis Screener.
 5. The TITAN-SR figures are from snippets and are unverified.
 
 ## Human-time budget: can total human work be under one hour?
@@ -38,7 +38,7 @@ human reads every AI-passed record plus a 0.2% audit sample. Specificity/recall 
 | 70 | 78.2% | 94.5% | 7% | 2,517 / 1,678 / 839 |
 | 90 | 48.8% | 98.1% | 3% | 5,890 / 3,927 / 1,963 |
 
-- A 3,000-record search fits in one hour at 20 s/record only if specificity is >= ~96% at ~97% recall. CardioTitan has 70%.
+- A 3,000-record search fits in one hour at 20 s/record only if specificity is >= ~96% at ~97% recall. Synthesis Screener has 70%.
 - At the pre-registered threshold a 1,000-record search costs ~1.8-2.7 human hours, 5,000 records ~9-13 hours.
 - The "projected human share ~15%" in the sealed report was computed at the corpus's own (mostly small) pool sizes; the table above assumes a uniform 2% include rate and
   gives ~32%. Real workload lies between, and depends on the review.
@@ -50,9 +50,9 @@ I could not open RAISE papers 2 and 3 (building/evaluating and selecting/using t
 - AI must be used with **human oversight** and the researcher stays accountable; any AI use that makes or suggests judgments must be **reported in full**.
   The Rapid Reviews Methods Group says no step should be *fully automated* by AI. Acceptable validation standards for screening tools are still described as open.
 - Therefore a design with **no human** (pure 99%-AI screening) does not fit current RAISE/Cochrane positions, whatever its accuracy.
-- Where CardioTitan stands: human second review of AI-passed records (oversight: yes); full reporting via the pre-registration and sealed-run report (transparency: yes);
+- Where Synthesis Screener stands: human second review of AI-passed records (oversight: yes); full reporting via the pre-registration and sealed-run report (transparency: yes);
   validation on held-out reviews (partial: 24 reviews, proxy negatives, no real search pools, no clinician adjudication); a 0.2% audit sample is too small to validate misses.
-- A cited review of AI screening reported incorrect inclusion decisions of 0-29% (median 10%); CardioTitan's measured miss rate (3.2% of includes) is within that range.
+- A cited review of AI screening reported incorrect inclusion decisions of 0-29% (median 10%); Synthesis Screener's measured miss rate (3.2% of includes) is within that range.
 
 ## Target implied by the user's search sizes (user, 2026-12-03: cardiology searches run 100-5,000 records, usually ~1,000; total human work < 1 hour)
 Human budget = 3,600 s / (20-30 s per record) = 120-180 records. For a typical 1,000-record search (~20 includes):
@@ -60,7 +60,7 @@ Human budget = 3,600 s / (20-30 s per record) = 120-180 records. For a typical 1
 | Search size | Records a human may read | Specificity needed at ~97% recall |
 |---|---|---|
 | 100 | all of them | no AI needed within one hour |
-| 1,000 (typical) | 120-180 (12-18%) | **~84-90%** (CardioTitan now: 70%) |
+| 1,000 (typical) | 120-180 (12-18%) | **~84-90%** (Synthesis Screener now: 70%) |
 | 5,000 | 120-180 (2.4-3.6%) | **~97%** |
 
 So the v2 screener's concrete bar for the typical case is specificity >= ~84% (20 s/record) to ~90% (30 s/record) while keeping recall near 97%.
@@ -157,7 +157,7 @@ Corrections this implies:
 - The one-hour budget is therefore met only for smaller or easier searches (about <=800-1,000 records at 20 s per record), not generally; searches of several thousand records need roughly 2-3 hours at the current operating point.
 - Exploratory (same 83 includes, descriptive only, not a tuned choice): threshold < 15 / 25 / 35 / 50 / 65 / 80 gives recall 100 / 98.8 / 97.6 / 94.0 / 89.2 / 85.5 % and specificity 78.2 / 84.4 / 90.0 / 94.8 / 97.2 / 98.7 %,
   i.e. ~236 / 175 / 119 / 72 / 47 / 32 human reads per 1,000 records. Every reduction in human time costs recall; there is no setting that meets both 99% recall and one hour on a 1,000-record real search.
-- Compared with TITAN-SR's reported ~90% specificity at 99% recall (unverified, different pools), CardioTitan on real searches sits at ~84% specificity at ~98.8% recall (wide CI): same class, not better.
+- Compared with TITAN-SR's reported ~90% specificity at 99% recall (unverified, different pools), Synthesis Screener on real searches sits at ~84% specificity at ~98.8% recall (wide CI): same class, not better.
 Caveats: 7 reviews; some of their trials were screened in earlier runs (negatives differ); unlabeled eligible trials count as negatives; time per record is an assumption; 1 miss in 83 gives a wide recall interval.
 
 ## Two-hour human budget (user, 2026-12-03: "two hours is still fine") - budgeted screening policy

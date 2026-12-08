@@ -1,4 +1,6 @@
-# CardioTitan
+# Synthesis Screener
+
+*Synthesis Screener was formerly CardioTitan. The folder, code package and repository still use the old name, as do dated records.*
 
 A research prototype for title/abstract screening of **cardiology interventional RCTs**, searching only PubMed/MEDLINE and
 ClinicalTrials.gov (ISRCTN is a minor third source and is not yet implemented). It is **not** a validated replacement for human screening.

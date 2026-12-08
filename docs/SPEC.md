@@ -1,4 +1,4 @@
-# CardioTitan - spec (v0.1, 2026-12-01)
+# Synthesis Screener - spec (v0.1, 2026-12-01)
 
 ## Goal (user-defined, fixed)
 A TITAN-SR-style title/abstract (and registry-record) screening model for

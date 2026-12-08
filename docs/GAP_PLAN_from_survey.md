@@ -28,3 +28,5 @@ Status: survey only. No item below has been tested here. Claims marked "not veri
 - Cochrane's Handbook says safe stopping rules still need development; tools that auto-exclude are not recommended (as cited by a 2026 JMLA study; Handbook text not checked here). Rapid Reviews MG: no step should be fully automated.
 - Licensing: `AIscreenR` is GPL-3.0 (do not vendor into MIT code); several research repos have no licence.
 - Not found: public code for otto-SR; conformal-prediction LLM screening code. PRISMA-trAIce item list could not be read; PRISMA Executive members do not endorse it.
+
+Correction (2026-12-08) to measured gap 1: the both-low rule did not keep every include on all fresh sets. It lost 3 of 155 on the first fresh set (outputs/u_report.json); across that set and the two later ones it lost 3 of 254 while reading 30.9% of hits.

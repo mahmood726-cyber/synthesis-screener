@@ -1,0 +1,130 @@
+{
+ "trials_eligible": 385,
+ "trials_sampled": 100,
+ "trials_with_scored_links": 62,
+ "links_right": 338,
+ "links_wrong": 12,
+ "share_right": 0.9657142857142857,
+ "ci95": [
+  0.9437333801934249,
+  0.9881685697115384
+ ],
+ "pass_98": false,
+ "indexed_records": 706,
+ "indexed_found_by_title": 338,
+ "linked_unknown_truth": 316,
+ "trials_with_wrong_links": 7,
+ "wrong": [
+  {
+   "trial": "NCT01271985",
+   "acronym": "PolyIran",
+   "pmid": "26265520",
+   "title": "PolyPill for Prevention of Cardiovascular Disease in an Urban Iranian Population with Special Focus on Nonalcoholic Steatohepatitis: A Pragmatic Randomized Controlled Trial within a Cohort (PolyIran - Liver) - Study Protocol.",
+   "record_ncts": [
+    "NCT01245608"
+   ]
+  },
+  {
+   "trial": "NCT01271985",
+   "acronym": "PolyIran",
+   "pmid": "35048107",
+   "title": "Polypill for prevention of cardiovascular diseases with focus on non-alcoholic steatohepatitis: the PolyIran-Liver trial.",
+   "record_ncts": [
+    "NCT01245608"
+   ]
+  },
+  {
+   "trial": "NCT02898610",
+   "acronym": "CONVINCE",
+   "pmid": "37942793",
+   "title": "Edoxaban and/or colchicine in outpatients with COVID-19: rationale and design of the CONVINCE trial.",
+   "record_ncts": [
+    "NCT04516941"
+   ]
+  },
+  {
+   "trial": "NCT03619213",
+   "acronym": "DELIVER",
+   "pmid": "38104937",
+   "title": "Heart Failure, Investigator-Reported Sleep Apnea and Dapagliflozin: A Patient-Level Pooled Meta-Analysis of DAPA-HF and DELIVER.",
+   "record_ncts": [
+    "NCT01920711"
+   ]
+  },
+  {
+   "trial": "NCT03619213",
+   "acronym": "DELIVER",
+   "pmid": "38390793",
+   "title": "Cost Effectiveness of Dapagliflozin for Heart Failure Across the Spectrum of Ejection Fraction: An Economic Evaluation Based on Pooled, Individual Participant Data From the DELIVER and DAPA-HF Trials.",
+   "record_ncts": [
+    "NCT01035255",
+    "NCT01920711"
+   ]
+  },
+  {
+   "trial": "NCT01492361",
+   "acronym": "REDUCE-IT",
+   "pmid": "36630964",
+   "title": "Generalizability of the REDUCE-IT trial to South Asians with cardiovascular disease.",
+   "record_ncts": [
+    "NCT05271591"
+   ]
+  },
+  {
+   "trial": "NCT03036124",
+   "acronym": "DAPA-HF",
+   "pmid": "38104937",
+   "title": "Heart Failure, Investigator-Reported Sleep Apnea and Dapagliflozin: A Patient-Level Pooled Meta-Analysis of DAPA-HF and DELIVER.",
+   "record_ncts": [
+    "NCT01920711"
+   ]
+  },
+  {
+   "trial": "NCT03036124",
+   "acronym": "DAPA-HF",
+   "pmid": "38390793",
+   "title": "Cost Effectiveness of Dapagliflozin for Heart Failure Across the Spectrum of Ejection Fraction: An Economic Evaluation Based on Pooled, Individual Participant Data From the DELIVER and DAPA-HF Trials.",
+   "record_ncts": [
+    "NCT01035255",
+    "NCT01920711"
+   ]
+  },
+  {
+   "trial": "NCT03036124",
+   "acronym": "DAPA-HF",
+   "pmid": "39909641",
+   "title": "EuroQol 5-Dimension Questionnaire in Heart\u00a0Failure With Reduced, Mildly Reduced, and Preserved Ejection Fraction: A Patient-Level Analysis of DAPA-HF and DELIVER.",
+   "record_ncts": [
+    "NCT03619213"
+   ]
+  },
+  {
+   "trial": "NCT03036124",
+   "acronym": "DAPA-HF",
+   "pmid": "40047763",
+   "title": "Severe Heart\u00a0Failure and Treatment With\u00a0Dapagliflozin Across the Ejection\u00a0Fraction Spectrum: DAPA-HF and DELIVER.",
+   "record_ncts": [
+    "NCT03619213"
+   ]
+  },
+  {
+   "trial": "NCT01156571",
+   "acronym": "CHAMPION",
+   "pmid": "22305835",
+   "title": "Reduced immediate ischemic events with cangrelor in PCI: a pooled analysis of the CHAMPION trials using the universal definition of myocardial infarction.",
+   "record_ncts": [
+    "NCT00305162",
+    "NCT00385138"
+   ]
+  },
+  {
+   "trial": "NCT00468923",
+   "acronym": "HOPE-3",
+   "pmid": "30033433",
+   "title": "Effects of Lipid-Lowering and Antihypertensive Treatments in Addition to Healthy Lifestyles in Primary Prevention: An Analysis of the HOPE-3 Trial.",
+   "record_ncts": [
+    "NCT00239681"
+   ]
+  }
+ ]
+}

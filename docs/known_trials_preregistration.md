@@ -32,3 +32,14 @@ are counted separately, not scored.
 ## Limits
 Records with indexed registration numbers are newer and better reported than others. Pooled analyses indexed under only
 some of their trials will count as wrong links. This is not a test of a whole review.
+
+## Result (2026-12-08, scripts/60_known_trials_test.py; 100 of 385 eligible trials; no AI)
+
+- Primary: **338 of 350 scored links right, 96.6%** (95% interval 94.4 to 98.8). **Fails** the 98% bar.
+- The 12 wrong links come from 7 trials. By title, several are pooled analyses or follow-on papers that name the trial but
+  are indexed under another number; others are a different trial sharing the acronym (a COVID-19 "CONVINCE" trial,
+  "PolyIran-Liver"). This reading of titles was done after the result and does not change the score.
+- Secondary: the title alone found 338 of 706 records (48%) indexed with the trial's number. 316 linked records had no
+  indexed number, so their truth is unknown.
+- Consequence: an acronym-only link is a hint to be checked, never grounds to set a record aside unread. The rule is left
+  unchanged; it has not been retuned on these records.

@@ -27,3 +27,21 @@ Bar U fails for every policy. With no further includes in the sample and a large
 - Recall is relative to the review authors' included trials found in the pool.
 - Replicated negatives are identical records.
 - Testing after every draw is repeated testing; the observed error rate is reported rather than assumed to be 5%.
+
+## Result (2026-12-08, scripts/54_certified_stop_sim.py, 2,000 draws per review)
+24 reviews, 254 includes (median 8 per review; 22 reviews have fewer than 19).
+
+| Policy, target | Pooled recall | Share of hits read | Worst per-review miss rate | V | U |
+|---|---|---|---|---|---|
+| P1 audit both-low, 0.95 | 0.997 | 96.1% | 0.008 | pass | fail |
+| P1 audit both-low, 0.98 | 1.000 | 96.7% | 0.050 | pass | fail |
+| P2 score then random, 0.95 | 0.997 | 96.5% | 0.049 | pass | fail |
+| P2 score then random, 0.98 | 0.999 | 97.2% | 0.053 | pass | fail |
+| P3 ranked quasi-sample, 0.95 | 1.000 | 94.9% | 0.000 | pass | fail |
+| P3 ranked quasi-sample, 0.98 | 1.000 | 95.7% | 0.000 | pass | fail |
+
+For comparison, the both-low rule alone (no certificate) reads 30.9% of hits and loses 3 of 254 includes.
+
+Conclusion: the prediction held. Certification is valid but not useful for single reviews of this size. The share of the unread records that must be sampled at target 0.95, when the sample holds no further includes and the population is large, is about 95% with fewer than 19 includes, 78% with 30, 39% with 100 and 17% with 300.
+
+Check on the code: the stop points agree with a record-by-record brute force (tests/test_stopping.py). A numerical cross-check against the buscarpy package was not run; its source was read and uses the same formula.

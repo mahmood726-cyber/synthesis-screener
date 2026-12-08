@@ -1,0 +1,1508 @@
+{
+ "P1_0.95": {
+  "recall": 0.9974271653543306,
+  "share": 0.9606984921288062,
+  "median_review_share": 0.9705338159311294,
+  "worst_miss_rate": 0.008,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 880.0,
+    "found": 8.0,
+    "share": 0.967032967032967,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 150.0,
+    "found": 2.0,
+    "share": 0.974025974025974,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6527.0,
+    "found": 16.0,
+    "share": 0.9689726840855107,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 504.0,
+    "found": 10.0,
+    "share": 0.980544747081712,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3421.0,
+    "found": 10.0,
+    "share": 0.9542538354253836,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 887.0,
+    "found": 5.0,
+    "share": 0.9609967497291441,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1161.5515,
+    "found": 39.3465,
+    "share": 0.8540819852941177,
+    "miss_rate": 0.008
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 305.0,
+    "found": 6.0,
+    "share": 0.9713375796178344,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 77.0,
+    "found": 6.0,
+    "share": 0.9871794871794872,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1493.0,
+    "found": 8.0,
+    "share": 0.97074122236671,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1462.0,
+    "found": 14.0,
+    "share": 0.9714285714285714,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 289.0,
+    "found": 11.0,
+    "share": 0.993127147766323,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1308.0,
+    "found": 8.0,
+    "share": 0.9703264094955489,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 266.0,
+    "found": 5.0,
+    "share": 0.9743589743589743,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 407.0,
+    "found": 7.0,
+    "share": 0.9713603818615751,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 344.0,
+    "found": 8.0,
+    "share": 0.9885057471264368,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 220.0,
+    "found": 5.0,
+    "share": 0.9691629955947136,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 196.0,
+    "found": 8.0,
+    "share": 0.9702970297029703,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 487.0,
+    "found": 34.0,
+    "share": 0.8854545454545455,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2351.0,
+    "found": 5.0,
+    "share": 0.9599836668027767,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3469.0,
+    "found": 6.0,
+    "share": 0.9866325369738339,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4147.0,
+    "found": 11.0,
+    "share": 0.9592875318066157,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 5800.0,
+    "found": 10.0,
+    "share": 0.9556763882023398,
+    "miss_rate": 0.0
+   }
+  ]
+ },
+ "P1_0.98": {
+  "recall": 0.9997992125984252,
+  "share": 0.9668903076800551,
+  "median_review_share": 0.9713489807397048,
+  "worst_miss_rate": 0.05,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 880.0,
+    "found": 8.0,
+    "share": 0.967032967032967,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 150.0,
+    "found": 2.0,
+    "share": 0.974025974025974,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6527.0,
+    "found": 16.0,
+    "share": 0.9689726840855107,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 504.0,
+    "found": 10.0,
+    "share": 0.980544747081712,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3421.0,
+    "found": 10.0,
+    "share": 0.9542538354253836,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 887.0,
+    "found": 5.0,
+    "share": 0.9609967497291441,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1345.791,
+    "found": 39.949,
+    "share": 0.9895522058823529,
+    "miss_rate": 0.05
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 305.0,
+    "found": 6.0,
+    "share": 0.9713375796178344,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 77.0,
+    "found": 6.0,
+    "share": 0.9871794871794872,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1493.0,
+    "found": 8.0,
+    "share": 0.97074122236671,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1462.0,
+    "found": 14.0,
+    "share": 0.9714285714285714,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 289.0,
+    "found": 11.0,
+    "share": 0.993127147766323,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1308.0,
+    "found": 8.0,
+    "share": 0.9703264094955489,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 266.0,
+    "found": 5.0,
+    "share": 0.9743589743589743,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 407.0,
+    "found": 7.0,
+    "share": 0.9713603818615751,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 344.0,
+    "found": 8.0,
+    "share": 0.9885057471264368,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 220.0,
+    "found": 5.0,
+    "share": 0.9691629955947136,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 196.0,
+    "found": 8.0,
+    "share": 0.9702970297029703,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 536.0,
+    "found": 34.0,
+    "share": 0.9745454545454545,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2351.0,
+    "found": 5.0,
+    "share": 0.9599836668027767,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3469.0,
+    "found": 6.0,
+    "share": 0.9866325369738339,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4147.0,
+    "found": 11.0,
+    "share": 0.9592875318066157,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 5800.0,
+    "found": 10.0,
+    "share": 0.9556763882023398,
+    "miss_rate": 0.0
+   }
+  ]
+ },
+ "P2_0.95": {
+  "recall": 0.9969055118110236,
+  "share": 0.9645549523480846,
+  "median_review_share": 0.9697707790491296,
+  "worst_miss_rate": 0.049,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 869.0,
+    "found": 8.0,
+    "share": 0.954945054945055,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 151.0,
+    "found": 2.0,
+    "share": 0.9805194805194806,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6488.9455,
+    "found": 15.9715,
+    "share": 0.963323263064133,
+    "miss_rate": 0.0285
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 501.0,
+    "found": 10.0,
+    "share": 0.9747081712062257,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3413.0,
+    "found": 10.0,
+    "share": 0.9520223152022316,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 883.0,
+    "found": 5.0,
+    "share": 0.9566630552546046,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1121.361,
+    "found": 39.41,
+    "share": 0.8245301470588237,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 306.0,
+    "found": 6.0,
+    "share": 0.9745222929936306,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 78.0,
+    "found": 6.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1469.0,
+    "found": 8.0,
+    "share": 0.9551365409622887,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1451.9275,
+    "found": 13.9705,
+    "share": 0.9647358803986711,
+    "miss_rate": 0.0295
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 283.0,
+    "found": 11.0,
+    "share": 0.9725085910652921,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1285.7635,
+    "found": 8.0,
+    "share": 0.9538304896142433,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 264.0,
+    "found": 5.0,
+    "share": 0.967032967032967,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 403.7995,
+    "found": 7.0,
+    "share": 0.9637219570405728,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 341.8385,
+    "found": 8.0,
+    "share": 0.982294540229885,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 222.0,
+    "found": 5.0,
+    "share": 0.9779735682819384,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 197.0,
+    "found": 8.0,
+    "share": 0.9752475247524752,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 473.0,
+    "found": 34.0,
+    "share": 0.86,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2331.0,
+    "found": 5.0,
+    "share": 0.9518170681910985,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3486.748,
+    "found": 5.958,
+    "share": 0.9916803185437998,
+    "miss_rate": 0.042
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4269.132,
+    "found": 10.95,
+    "share": 0.9875392088827203,
+    "miss_rate": 0.049
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 6007.305,
+    "found": 9.954,
+    "share": 0.9898344043499754,
+    "miss_rate": 0.0455
+   }
+  ]
+ },
+ "P2_0.98": {
+  "recall": 0.999007874015748,
+  "share": 0.9720183041758474,
+  "median_review_share": 0.9735154420294614,
+  "worst_miss_rate": 0.053,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 869.0,
+    "found": 8.0,
+    "share": 0.954945054945055,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 151.0,
+    "found": 2.0,
+    "share": 0.9805194805194806,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6488.9455,
+    "found": 15.9715,
+    "share": 0.963323263064133,
+    "miss_rate": 0.0285
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 501.0,
+    "found": 10.0,
+    "share": 0.9747081712062257,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3413.0,
+    "found": 10.0,
+    "share": 0.9520223152022316,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 883.0,
+    "found": 5.0,
+    "share": 0.9566630552546046,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1342.498,
+    "found": 39.944,
+    "share": 0.9871308823529412,
+    "miss_rate": 0.053
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 306.0,
+    "found": 6.0,
+    "share": 0.9745222929936306,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 78.0,
+    "found": 6.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1469.0,
+    "found": 8.0,
+    "share": 0.9551365409622887,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1451.9275,
+    "found": 13.9705,
+    "share": 0.9647358803986711,
+    "miss_rate": 0.0295
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 283.0,
+    "found": 11.0,
+    "share": 0.9725085910652921,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1285.7635,
+    "found": 8.0,
+    "share": 0.9538304896142433,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 264.0,
+    "found": 5.0,
+    "share": 0.967032967032967,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 403.7995,
+    "found": 7.0,
+    "share": 0.9637219570405728,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 341.8385,
+    "found": 8.0,
+    "share": 0.982294540229885,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 222.0,
+    "found": 5.0,
+    "share": 0.9779735682819384,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 197.0,
+    "found": 8.0,
+    "share": 0.9752475247524752,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 533.0,
+    "found": 34.0,
+    "share": 0.9690909090909091,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2331.0,
+    "found": 5.0,
+    "share": 0.9518170681910985,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3486.748,
+    "found": 5.958,
+    "share": 0.9916803185437998,
+    "miss_rate": 0.042
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4269.132,
+    "found": 10.95,
+    "share": 0.9875392088827203,
+    "miss_rate": 0.049
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 6007.305,
+    "found": 9.954,
+    "share": 0.9898344043499754,
+    "miss_rate": 0.0455
+   }
+  ]
+ },
+ "P3_0.95": {
+  "recall": 1.0,
+  "share": 0.9490615360110436,
+  "median_review_share": 0.9538951525218967,
+  "worst_miss_rate": 0.0,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 865.0,
+    "found": 8.0,
+    "share": 0.9505494505494505,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 147.0,
+    "found": 2.0,
+    "share": 0.9545454545454546,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6404.709,
+    "found": 16.0,
+    "share": 0.9508178444180523,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 497.0,
+    "found": 10.0,
+    "share": 0.9669260700389105,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3410.0,
+    "found": 10.0,
+    "share": 0.9511854951185496,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 879.0,
+    "found": 5.0,
+    "share": 0.952329360780065,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1108.0,
+    "found": 40.0,
+    "share": 0.8147058823529412,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 302.0,
+    "found": 6.0,
+    "share": 0.9617834394904459,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 75.0,
+    "found": 6.0,
+    "share": 0.9615384615384616,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1465.0,
+    "found": 8.0,
+    "share": 0.9525357607282184,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1434.6335,
+    "found": 14.0,
+    "share": 0.9532448504983388,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 279.0,
+    "found": 11.0,
+    "share": 0.9587628865979382,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1282.0495,
+    "found": 8.0,
+    "share": 0.9510752967359051,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 260.1895,
+    "found": 5.0,
+    "share": 0.9530750915750916,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 400.0,
+    "found": 7.0,
+    "share": 0.954653937947494,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 338.0,
+    "found": 8.0,
+    "share": 0.9712643678160919,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 219.0,
+    "found": 5.0,
+    "share": 0.9647577092511013,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 193.0,
+    "found": 8.0,
+    "share": 0.9554455445544554,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 456.0,
+    "found": 34.0,
+    "share": 0.8290909090909091,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2327.0,
+    "found": 5.0,
+    "share": 0.9501837484687627,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3456.916,
+    "found": 6.0,
+    "share": 0.9831956769055745,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4131.7015,
+    "found": 11.0,
+    "share": 0.9557486699051585,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 5783.0,
+    "found": 10.0,
+    "share": 0.9528752677541605,
+    "miss_rate": 0.0
+   }
+  ]
+ },
+ "P3_0.98": {
+  "recall": 1.0,
+  "share": 0.9570521914571664,
+  "median_review_share": 0.9550497412509746,
+  "worst_miss_rate": 0.0,
+  "reviews_over_bar": 0,
+  "V_pass": true,
+  "U_pass": false,
+  "per_review": [
+   {
+    "rid": "PMC10979312",
+    "tag": "u",
+    "includes": 8,
+    "hits": 910,
+    "reads": 865.0,
+    "found": 8.0,
+    "share": 0.9505494505494505,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11307649",
+    "tag": "u",
+    "includes": 2,
+    "hits": 154,
+    "reads": 147.0,
+    "found": 2.0,
+    "share": 0.9545454545454546,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11668020",
+    "tag": "u",
+    "includes": 16,
+    "hits": 6736,
+    "reads": 6404.709,
+    "found": 16.0,
+    "share": 0.9508178444180523,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12377639",
+    "tag": "u",
+    "includes": 10,
+    "hits": 514,
+    "reads": 497.0,
+    "found": 10.0,
+    "share": 0.9669260700389105,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12524905",
+    "tag": "u",
+    "includes": 10,
+    "hits": 3585,
+    "reads": 3410.0,
+    "found": 10.0,
+    "share": 0.9511854951185496,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12640882",
+    "tag": "u",
+    "includes": 5,
+    "hits": 923,
+    "reads": 879.0,
+    "found": 5.0,
+    "share": 0.952329360780065,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642075",
+    "tag": "u",
+    "includes": 40,
+    "hits": 1360,
+    "reads": 1335.0,
+    "found": 40.0,
+    "share": 0.9816176470588235,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12642090",
+    "tag": "u",
+    "includes": 6,
+    "hits": 314,
+    "reads": 302.0,
+    "found": 6.0,
+    "share": 0.9617834394904459,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13688617",
+    "tag": "u",
+    "includes": 6,
+    "hits": 78,
+    "reads": 75.0,
+    "found": 6.0,
+    "share": 0.9615384615384616,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8364727",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1538,
+    "reads": 1465.0,
+    "found": 8.0,
+    "share": 0.9525357607282184,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC8826068",
+    "tag": "u",
+    "includes": 11,
+    "hits": 37,
+    "reads": 37.0,
+    "found": 11.0,
+    "share": 1.0,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9592305",
+    "tag": "u",
+    "includes": 14,
+    "hits": 1505,
+    "reads": 1434.6335,
+    "found": 14.0,
+    "share": 0.9532448504983388,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9609222",
+    "tag": "u",
+    "includes": 11,
+    "hits": 291,
+    "reads": 279.0,
+    "found": 11.0,
+    "share": 0.9587628865979382,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9845152",
+    "tag": "u",
+    "includes": 8,
+    "hits": 1348,
+    "reads": 1282.0495,
+    "found": 8.0,
+    "share": 0.9510752967359051,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC11848667",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 273,
+    "reads": 260.1895,
+    "found": 5.0,
+    "share": 0.9530750915750916,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12116820",
+    "tag": "u2",
+    "includes": 7,
+    "hits": 419,
+    "reads": 400.0,
+    "found": 7.0,
+    "share": 0.954653937947494,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12873658",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 348,
+    "reads": 338.0,
+    "found": 8.0,
+    "share": 0.9712643678160919,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13354381",
+    "tag": "u2",
+    "includes": 5,
+    "hits": 227,
+    "reads": 219.0,
+    "found": 5.0,
+    "share": 0.9647577092511013,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC13408383",
+    "tag": "u2",
+    "includes": 8,
+    "hits": 202,
+    "reads": 193.0,
+    "found": 8.0,
+    "share": 0.9554455445544554,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC9560511",
+    "tag": "u2",
+    "includes": 34,
+    "hits": 550,
+    "reads": 530.0,
+    "found": 34.0,
+    "share": 0.9636363636363636,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12515520",
+    "tag": "ab4",
+    "includes": 5,
+    "hits": 2449,
+    "reads": 2327.0,
+    "found": 5.0,
+    "share": 0.9501837484687627,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12577940",
+    "tag": "ab4",
+    "includes": 6,
+    "hits": 3516,
+    "reads": 3456.916,
+    "found": 6.0,
+    "share": 0.9831956769055745,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12588854",
+    "tag": "ab4",
+    "includes": 11,
+    "hits": 4323,
+    "reads": 4131.7015,
+    "found": 11.0,
+    "share": 0.9557486699051585,
+    "miss_rate": 0.0
+   },
+   {
+    "rid": "PMC12727544",
+    "tag": "ab4",
+    "includes": 10,
+    "hits": 6069,
+    "reads": 5783.0,
+    "found": 10.0,
+    "share": 0.9528752677541605,
+    "miss_rate": 0.0
+   }
+  ]
+ }
+}

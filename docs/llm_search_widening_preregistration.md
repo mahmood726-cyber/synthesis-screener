@@ -25,3 +25,18 @@ Each link type alone; similar-article cut-offs of 50 and 100; and how many of th
 - Recovered trials still have to pass the screener, which is not measured here.
 - PubMed links are as they stand today, so citing papers that appeared after the original search can only add candidates inside the date window.
 - Relevance is the review authors' inclusion list.
+
+## Result (2026-12-08, scripts/56_search_widening.py)
+24 reviews, 37,810 original hits, 251 seeds, 32 missed includes (the earlier figure of 28 left out 4 in the one capped review).
+
+| Method | Missed includes recovered | Records added | Role |
+|---|---|---|---|
+| similar 20 + references + citing | 13 of 32 (41%) | 12,031 (+31.8%) | primary: G1 fail, G2 fail |
+| similar 20 | 10 | 714 (+1.9%) | descriptive |
+| similar 50 | 16 | 1,771 (+4.7%) | descriptive |
+| similar 100 | 22 | 3,681 (+9.7%) | descriptive |
+| references only | 2 | 377 (+1.0%) | descriptive |
+| citing only | 4 | 11,087 (+29.3%) | descriptive |
+
+Two reviews hold 25 of the 32 misses. Of the 22 listed trials from 2016 not counted as positives, 17 were already in the original search.
+Run notes: the first two attempts crashed (a garbled PubMed response; a console-output error after the report was written). A bounded retry and a console fix were added; neither changes the method.

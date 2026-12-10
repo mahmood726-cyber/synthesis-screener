@@ -25,6 +25,7 @@ def main():
     for k in (0, 1):
         adv.update(json.loads((ROOT / f"data/raw/heart_adjud/advice/out_{k}.json").read_text(encoding="utf-8")))
     assert set(adv) == set(sheet.id), f"advice ids differ: missing {sorted(set(sheet.id) - set(adv))[:5]}, extra {sorted(set(adv) - set(sheet.id))[:5]}"
+    cards = json.loads((ROOT / "data/raw/heart_adjud/advice/cards.json").read_text(encoding="utf-8")) if (ROOT / "data/raw/heart_adjud/advice/cards.json").exists() else {}
     recs, bad, total = [], 0, 0
     for r in sheet.itertuples():
         checks = []
@@ -38,7 +39,7 @@ def main():
                 if not ok_c: crit = ""
                 if not ok_e: ev = ""
             checks.append(dict(domain=c["domain"], criterion=crit, evidence=ev, status=c["status"], meaning=c["meaning"], unverified=not (ok_c and ok_e)))
-        recs.append(dict(id=r.id, criteria=r.review_criteria, title=r.trial_title, abstract=r.trial_abstract, checks=checks, bottom=adv[r.id]["bottom_line"],
+        recs.append(dict(id=r.id, criteria=r.review_criteria, title=r.trial_title, abstract=r.trial_abstract, checks=checks, bottom=adv[r.id]["bottom_line"], reg=cards.get(r.id),
                          ai_score=int(scored.loc[r.id, "score"]), ai_reason=str(scored.loc[r.id, "reason"])))
     page = HTML.replace("__DATA__", json.dumps(recs, ensure_ascii=False).replace("</", "<\\/"))
     OUT.write_text(page, encoding="utf-8"); print(f"{len(recs)} records, {total} checks, {bad} with a non-verbatim quote (link dropped) -> {OUT} ({OUT.stat().st_size // 1000} KB)")
@@ -69,6 +70,8 @@ mark sup{font-size:10px;font-weight:700;background:#222;color:#fff;border-radius
 .keep{background:#d9f2de;color:var(--ok)} .rej{background:#fbdad7;color:var(--no)} .unc{background:#fdecc0;color:var(--un)} .nst{background:#e6e6e6;color:#444}
 .row{display:grid;grid-template-columns:26px 100px 1fr;gap:8px;padding:6px 0;border-top:1px solid #ecd98a}
 .q{font-style:italic;color:#333}
+#reg .h{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:#555}
+#reg dl{margin:4px 0;display:grid;grid-template-columns:110px 1fr;gap:2px 8px;font-size:14px} #reg dt{color:#555} #reg dd{margin:0}
 textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit}
 </style></head><body>
 <header><strong id="pos"></strong><progress id="bar" max="1" value="0"></progress><span id="done" class="meta"></span>
@@ -77,7 +80,8 @@ textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit}
 <p class="meta">Question for every trial: <b>would a careful reviewer applying THIS review's criteria pass this trial to full-text review?</b> The AI's evidence for each record is shown up front: read the strip, check the yellow links, answer. Keys: y / n / u, arrows to move. (Tick Blind mode to hide the AI until you answer.)</p>
 <div id="sum" class="card" style="margin-bottom:12px;border:2px solid #e6b800;background:#fffbe0;display:none"></div>
 <div id="cols"><div class="card"><h3>Review criteria</h3><div id="crit" class="txt"></div></div>
-<div class="card"><h3>Trial</h3><div id="title" class="txt" style="font-weight:600"></div><div id="abs" class="txt" style="margin-top:8px"></div></div></div>
+<div class="card"><h3>Trial</h3><div id="title" class="txt" style="font-weight:600"></div><div id="abs" class="txt" style="margin-top:8px"></div>
+<div id="reg" style="margin-top:12px;border-top:2px solid #e6b800;padding-top:8px"></div></div></div>
 <div id="ask"><button data-v="Y">Pass to full text (y)</button> <button data-v="N">Not eligible (n)</button> <button data-v="U">Unsure (u)</button>
 <span id="mine" class="meta"></span></div>
 <div id="adv"><div><b>AI bottom line:</b> <span id="bot"></span></div>
@@ -114,6 +118,17 @@ function lines(){var svg=$('svg');while(svg.firstChild)svg.removeChild(svg.first
     t.setAttribute('font-size','12');t.setAttribute('font-weight','700');t.setAttribute('fill',COL[c.status]||'#333');t.setAttribute('stroke','#fff');t.setAttribute('stroke-width','4');t.setAttribute('paint-order','stroke');
     t.textContent=(k+1)+' '+c.status;svg.appendChild(t)});
   var tot=d.checks.filter(function(c){return c.evidence}).length;$('ln').textContent='Lines drawn: '+drawn+' of '+tot+' linkable checks.'}
+function regPanel(d,reveal){var R=$('reg');R.textContent='';if(!reveal||!d.reg)return;var g=d.reg,h=document.createElement('div');h.className='h';h.textContent='ClinicalTrials.gov record';R.appendChild(h);
+  var st=document.createElement('div');var pl=document.createElement('span');pl.className='pill '+(g.status==='validated'?'keep':g.status==='suspect'?'unc':'nst');
+  pl.textContent=g.status==='validated'?'linked':g.status==='suspect'?'suspect link':'not linked';st.appendChild(pl);st.appendChild(document.createTextNode(' '+g.reason));R.appendChild(st);
+  if(!g.card)return;var c=g.card,dl=document.createElement('dl');
+  function row(k,v){if(v===''||v==null||(Array.isArray(v)&&!v.length))return;var a=document.createElement('dt');a.textContent=k;var b=document.createElement('dd');b.textContent=Array.isArray(v)?v.join('; '):String(v);dl.appendChild(a);dl.appendChild(b)}
+  row('Registration',c.nct+(c.status?' ('+c.status.toLowerCase()+')':''));row('Title',c.official_title||c.title);row('Design',[c.study_type,c.allocation,c.model,c.masking&&('masking: '+c.masking)].filter(Boolean).join(', '));
+  row('Enrolment',c.enrollment);row('Conditions',c.conditions);
+  row('Arms',c.arms.map(function(a){return a.label+' ['+a.type.toLowerCase()+']: '+(a.interventions||[]).join(', ')}));
+  row('Primary outcome',c.primary_outcomes.map(function(o){return o.measure+(o.time_frame?' ('+o.time_frame+')':'')}));
+  row('Population',[c.sex&&('sex: '+c.sex),c.min_age&&('min age '+c.min_age),c.max_age&&('max age '+c.max_age)].filter(Boolean).join(', '));row('Has results',c.has_results?'yes':'no');R.appendChild(dl);
+  if(c.eligibility){var de=document.createElement('details');var sm=document.createElement('summary');sm.textContent='Registered eligibility criteria';de.appendChild(sm);var pre=document.createElement('div');pre.className='txt';pre.style.fontSize='13px';pre.textContent=c.eligibility;de.appendChild(pre);R.appendChild(de)}}
 function show(){var d=D[i],a=ans[d.id]||{},have=!!a.v,reveal=!BLIND||have;$('blind').checked=BLIND;
   $('pos').textContent='Record '+(i+1)+' / '+D.length;
   render($('crit'),d.criteria,d.checks,'c',reveal);
@@ -121,6 +136,7 @@ function show(){var d=D[i],a=ans[d.id]||{},have=!!a.v,reveal=!BLIND||have;$('bli
   var tchecks=d.checks.map(function(c,k){return inTitle[k]?c:{}}),achecks=d.checks.map(function(c,k){return inTitle[k]?{}:c});
   render($('title'),d.title,tchecks,'e',reveal);render($('abs'),d.abstract||'(no abstract)',achecks,'e',reveal);
   [].forEach.call(document.querySelectorAll('#ask button'),function(b){b.className=(a.r||a.v)===b.getAttribute('data-v')?'sel':''});
+  regPanel(d,reveal);
   $('mine').textContent=have?('  Your first answer: '+a.v+(a.r&&a.r!==a.v?'  (revised to '+a.r+')':'')):'';
   $('adv').style.display=reveal?'block':'none';
   var S=$('sum');S.style.display=reveal?'block':'none';S.textContent='';

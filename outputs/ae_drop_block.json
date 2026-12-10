@@ -1,0 +1,1035 @@
+[
+ {
+  "rid": "PMC13688617",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 72,
+  "drops": [
+   {
+    "block": "(tirzepatide[tiab] OR LY3298176[tiab] OR Mounjaro[tiab] OR SURPASS[tia",
+    "recall": 1.0,
+    "hits": 5825,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabet*\"[tiab] OR ",
+    "recall": 1.0,
+    "hits": 91,
+    "capped": false
+   },
+   {
+    "block": "(\"Insulin-Secreting Cells\"[MeSH Terms] OR beta-cell*[tiab] OR \"beta ce",
+    "recall": 1.0,
+    "hits": 1042,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC8364727",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 8,
+  "base_recall": 1.0,
+  "base_hits": 1552,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "recall": 1.0,
+    "hits": 3327,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabet*\"[tiab])",
+    "recall": 1.0,
+    "hits": 1760,
+    "capped": false
+   },
+   {
+    "block": "(VERTIS[tiab] OR \"CANVAS\"[tiab] OR DECLARE[tiab] OR \"EMPA-REG\"[tiab] O",
+    "recall": 1.0,
+    "hits": 4805,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12524905",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 10,
+  "base_recall": 1.0,
+  "base_hits": 3604,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Heart Failure\"[MeSH Terms] OR \"Heart Failure, Diastolic\"[MeSH Terms]",
+    "recall": 1.0,
+    "hits": 5357,
+    "capped": false
+   },
+   {
+    "block": "(\"Quality of Life\"[MeSH Terms] OR KCCQ[tiab] OR \"Kansas City Cardiomyo",
+    "recall": 1.0,
+    "hits": 8249,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12640882",
+  "set": "u",
+  "n_blocks": 2,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 924,
+  "drops": [
+   {
+    "block": "(semaglutide[tiab] OR Ozempic[tiab] OR Wegovy[tiab] OR Rybelsus[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Renal Insufficiency, Chronic\"[MeSH Terms] OR \"chronic kidney disease",
+    "recall": 1.0,
+    "hits": 5189,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11668020",
+  "set": "u",
+  "n_blocks": 2,
+  "pos": 16,
+  "base_recall": 1.0,
+  "base_hits": 6753,
+  "drops": [
+   {
+    "block": "(tirzepatide[tiab] OR LY3298176[tiab] OR liraglutide[tiab] OR Victoza[",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabet*\"[tiab] OR ",
+    "recall": 1.0,
+    "hits": 9355,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12642090",
+  "set": "u",
+  "n_blocks": 2,
+  "pos": 22,
+  "base_recall": 0.2727272727272727,
+  "base_hits": 319,
+  "drops": [
+   {
+    "block": "(semaglutide[tiab] OR Ozempic[tiab] OR Wegovy[tiab] OR Rybelsus[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Non-alcoholic Fatty Liver Disease\"[MeSH Terms] OR MASH[tiab] OR MASL",
+    "recall": 1.0,
+    "hits": 3730,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9845152",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 8,
+  "base_recall": 1.0,
+  "base_hits": 1325,
+  "drops": [
+   {
+    "block": "(\"Dual Anti-Platelet Therapy\"[MeSH Terms] OR \"dual antiplatelet\"[tiab]",
+    "recall": 1.0,
+    "hits": 5799,
+    "capped": false
+   },
+   {
+    "block": "(\"Percutaneous Coronary Intervention\"[MeSH Terms] OR PCI[tiab] OR \"per",
+    "recall": 1.0,
+    "hits": 2364,
+    "capped": false
+   },
+   {
+    "block": "(\"short\"[tiab] OR \"very short\"[tiab] OR \"abbreviated\"[tiab] OR \"1 mont",
+    "recall": 1.0,
+    "hits": 3169,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11307649",
+  "set": "u",
+  "n_blocks": 4,
+  "pos": 11,
+  "base_recall": 0.18181818181818182,
+  "base_hits": 151,
+  "drops": [
+   {
+    "block": "(\"Dual Antiplatelet Therapy\"[MeSH Terms] OR \"dual antiplatelet\"[tiab] ",
+    "recall": 0.18181818181818182,
+    "hits": 611,
+    "capped": false
+   },
+   {
+    "block": "(\"Percutaneous Coronary Intervention\"[MeSH Terms] OR PCI[tiab] OR \"per",
+    "recall": 0.18181818181818182,
+    "hits": 213,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus\"[MeSH Terms] OR diabet*[tiab])",
+    "recall": 1.0,
+    "hits": 1530,
+    "capped": false
+   },
+   {
+    "block": "(duration[tiab] OR short*[tiab] OR prolonged[tiab] OR extended[tiab] O",
+    "recall": 0.18181818181818182,
+    "hits": 329,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC8826068",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 45,
+  "drops": [
+   {
+    "block": "(ticagrelor[tiab] OR brilinta[tiab] OR brilique[tiab] OR \"ticagrelor\"[",
+    "recall": 1.0,
+    "hits": 1822,
+    "capped": false
+   },
+   {
+    "block": "(\"endothelial function\"[tiab] OR \"endothelial dysfunction\"[tiab] OR \"f",
+    "recall": 1.0,
+    "hits": 1561,
+    "capped": false
+   },
+   {
+    "block": "(prasugrel[tiab] OR clopidogrel[tiab] OR placebo[tiab] OR aspirin[tiab",
+    "recall": 1.0,
+    "hits": 50,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12642075",
+  "set": "u",
+  "n_blocks": 4,
+  "pos": 46,
+  "base_recall": 0.9130434782608695,
+  "base_hits": 1348,
+  "drops": [
+   {
+    "block": "(semaglutide[tiab] OR semaglutide[Supplementary Concept] OR ozempic[ti",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(placebo[tiab] OR \"placebo-controlled\"[tiab] OR \"Placebos\"[MeSH Terms]",
+    "recall": 0.9130434782608695,
+    "hits": 5830,
+    "capped": false
+   },
+   {
+    "block": "(\"cardiovascular\"[tiab] OR \"Cardiovascular Diseases\"[MeSH Terms] OR \"m",
+    "recall": 0.9347826086956522,
+    "hits": 1476,
+    "capped": false
+   },
+   {
+    "block": "(\"adverse effects\"[sh] OR \"adverse events\"[tiab] OR \"adverse effects\"[",
+    "recall": 0.9782608695652174,
+    "hits": 2173,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC10979312",
+  "set": "u",
+  "n_blocks": 4,
+  "pos": 11,
+  "base_recall": 0.7272727272727273,
+  "base_hits": 915,
+  "drops": [
+   {
+    "block": "(\"Dual Antiplatelet Therapy\"[MeSH Terms] OR \"dual antiplatelet\"[tiab] ",
+    "recall": 0.7272727272727273,
+    "hits": 3999,
+    "capped": false
+   },
+   {
+    "block": "(\"Percutaneous Coronary Intervention\"[MeSH Terms] OR PCI[tiab] OR \"per",
+    "recall": 0.7272727272727273,
+    "hits": 1821,
+    "capped": false
+   },
+   {
+    "block": "(elderly[tiab] OR older[tiab] OR \"older adults\"[tiab] OR aged[tiab] OR",
+    "recall": 1.0,
+    "hits": 1923,
+    "capped": false
+   },
+   {
+    "block": "(short*[tiab] OR abbreviated[tiab] OR de-escalat*[tiab] OR monotherapy",
+    "recall": 0.7272727272727273,
+    "hits": 2148,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9592305",
+  "set": "u",
+  "n_blocks": 3,
+  "pos": 14,
+  "base_recall": 1.0,
+  "base_hits": 1474,
+  "drops": [
+   {
+    "block": "(\"Dual Antiplatelet Therapy\"[MeSH Terms] OR \"dual antiplatelet\"[tiab] ",
+    "recall": 1.0,
+    "hits": 5394,
+    "capped": false
+   },
+   {
+    "block": "(\"Drug-Eluting Stents\"[MeSH Terms] OR \"drug-eluting\"[tiab] OR \"drug el",
+    "recall": 1.0,
+    "hits": 3182,
+    "capped": false
+   },
+   {
+    "block": "(short*[tiab] OR prolonged[tiab] OR extended[tiab] OR duration[tiab] O",
+    "recall": 1.0,
+    "hits": 2901,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12377639",
+  "set": "u",
+  "n_blocks": 4,
+  "pos": 10,
+  "base_recall": 1.0,
+  "base_hits": 529,
+  "drops": [
+   {
+    "block": "(\"P2Y12\"[tiab] OR \"P2Y12 inhibitor*\"[tiab] OR \"Purinergic P2Y Receptor",
+    "recall": 1.0,
+    "hits": 758,
+    "capped": false
+   },
+   {
+    "block": "(monotherapy[tiab] OR \"single antiplatelet\"[tiab] OR \"aspirin-free\"[ti",
+    "recall": 1.0,
+    "hits": 1479,
+    "capped": false
+   },
+   {
+    "block": "(\"Percutaneous Coronary Intervention\"[MeSH Terms] OR PCI[tiab] OR \"per",
+    "recall": 1.0,
+    "hits": 747,
+    "capped": false
+   },
+   {
+    "block": "(\"Dual Antiplatelet Therapy\"[MeSH Terms] OR \"dual antiplatelet\"[tiab] ",
+    "recall": 1.0,
+    "hits": 694,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9609222",
+  "set": "u",
+  "n_blocks": 4,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 318,
+  "drops": [
+   {
+    "block": "(finerenone[tiab] OR finerenone[Supplementary Concept] OR \"mineralocor",
+    "recall": 1.0,
+    "hits": 576,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab] OR",
+    "recall": 1.0,
+    "hits": 394,
+    "capped": false
+   },
+   {
+    "block": "(\"Renal Insufficiency, Chronic\"[MeSH Terms] OR \"chronic kidney disease",
+    "recall": 1.0,
+    "hits": 1196,
+    "capped": false
+   },
+   {
+    "block": "(\"Atrial Fibrillation\"[MeSH Terms] OR \"atrial fibrillation\"[tiab] OR \"",
+    "recall": 1.0,
+    "hits": 1058,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11848667",
+  "set": "u2",
+  "n_blocks": 2,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 275,
+  "drops": [
+   {
+    "block": "(\"Cardiomyopathy, Hypertrophic\"[MeSH Terms] OR \"hypertrophic cardiomyo",
+    "recall": 1.0,
+    "hits": 285,
+    "capped": false
+   },
+   {
+    "block": "(mavacamten[Supplementary Concept] OR mavacamten[tiab] OR Camzyos[tiab",
+    "recall": 1.0,
+    "hits": 1769,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9560511",
+  "set": "u2",
+  "n_blocks": 2,
+  "pos": 34,
+  "base_recall": 1.0,
+  "base_hits": 579,
+  "drops": [
+   {
+    "block": "(\"Peripheral Arterial Disease\"[MeSH Terms] OR \"Femoral Artery\"[MeSH Te",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Paclitaxel\"[MeSH Terms] OR paclitaxel[tiab] OR \"drug-coated balloon\"",
+    "recall": 1.0,
+    "hits": 6135,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12873658",
+  "set": "u2",
+  "n_blocks": 2,
+  "pos": 8,
+  "base_recall": 1.0,
+  "base_hits": 367,
+  "drops": [
+   {
+    "block": "(\"Cardiomyopathy, Hypertrophic\"[MeSH Terms] OR \"hypertrophic cardiomyo",
+    "recall": 1.0,
+    "hits": 388,
+    "capped": false
+   },
+   {
+    "block": "(mavacamten[Supplementary Concept] OR mavacamten[tiab] OR Camzyos[tiab",
+    "recall": 1.0,
+    "hits": 2064,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC13354381",
+  "set": "u2",
+  "n_blocks": 2,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 250,
+  "drops": [
+   {
+    "block": "(\"Cardiomyopathy, Hypertrophic\"[MeSH Terms] OR \"hypertrophic cardiomyo",
+    "recall": 1.0,
+    "hits": 259,
+    "capped": false
+   },
+   {
+    "block": "(mavacamten[Supplementary Concept] OR mavacamten[tiab] OR Camzyos[tiab",
+    "recall": 1.0,
+    "hits": 1844,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC13408383",
+  "set": "u2",
+  "n_blocks": 3,
+  "pos": 8,
+  "base_recall": 1.0,
+  "base_hits": 241,
+  "drops": [
+   {
+    "block": "(\"Coronary Artery Disease\"[MeSH Terms] OR \"Coronary Disease\"[MeSH Term",
+    "recall": 1.0,
+    "hits": 372,
+    "capped": false
+   },
+   {
+    "block": "(\"Sirolimus\"[MeSH Terms] OR sirolimus[tiab] OR limus[tiab] OR \"limus-c",
+    "recall": 1.0,
+    "hits": 949,
+    "capped": false
+   },
+   {
+    "block": "(\"Paclitaxel\"[MeSH Terms] OR paclitaxel[tiab] OR PCB[tiab] OR \"SeQuent",
+    "recall": 1.0,
+    "hits": 1523,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12116820",
+  "set": "u2",
+  "n_blocks": 3,
+  "pos": 7,
+  "base_recall": 1.0,
+  "base_hits": 383,
+  "drops": [
+   {
+    "block": "(\"Coronary Artery Disease\"[MeSH Terms] OR \"Coronary Disease\"[MeSH Term",
+    "recall": 1.0,
+    "hits": 636,
+    "capped": false
+   },
+   {
+    "block": "(\"drug-coated balloon\"[tiab] OR \"drug-coated balloons\"[tiab] OR \"drug ",
+    "recall": 1.0,
+    "hits": 6467,
+    "capped": false
+   },
+   {
+    "block": "(\"Stents\"[MeSH Terms] OR \"Drug-Eluting Stents\"[MeSH Terms] OR stent[ti",
+    "recall": 1.0,
+    "hits": 447,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12374655",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 10,
+  "base_recall": 1.0,
+  "base_hits": 742,
+  "drops": [
+   {
+    "block": "(\"PCSK9 Inhibitors\"[MeSH Terms] OR \"Proprotein Convertase 9\"[MeSH Term",
+    "recall": 1.0,
+    "hits": 2574,
+    "capped": false
+   },
+   {
+    "block": "(\"Hyperlipoproteinemia Type II\"[MeSH Terms] OR \"familial hypercholeste",
+    "recall": 1.0,
+    "hits": 3233,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC10259398",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 1227,
+  "drops": [
+   {
+    "block": "(\"Sacubitril and Valsartan Sodium Hydrate Drug Combination\"[MeSH Terms",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Heart Failure\"[MeSH Terms] OR \"heart failure\"[tiab] OR \"cardiac fail",
+    "recall": 1.0,
+    "hits": 1309,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12914734",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 94,
+  "drops": [
+   {
+    "block": "(empagliflozin[nm] OR empagliflozin[tiab] OR jardiance[tiab] OR \"BI 10",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Non-alcoholic Fatty Liver Disease\"[MeSH Terms] OR \"Fatty Liver\"[MeSH",
+    "recall": 1.0,
+    "hits": 2977,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11583546",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 10,
+  "base_recall": 1.0,
+  "base_hits": 814,
+  "drops": [
+   {
+    "block": "(empagliflozin[nm] OR empagliflozin[tiab] OR jardiance[tiab] OR \"BI 10",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Heart Failure\"[MeSH Terms] OR \"heart failure\"[tiab] OR \"cardiac fail",
+    "recall": 1.0,
+    "hits": 1929,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9260263",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 451,
+  "drops": [
+   {
+    "block": "(semaglutide[nm] OR semaglutide[tiab] OR ozempic[tiab] OR rybelsus[tia",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab] OR",
+    "recall": 1.0,
+    "hits": 519,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC10553111",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 8,
+  "base_recall": 1.0,
+  "base_hits": 266,
+  "drops": [
+   {
+    "block": "(finerenone[nm] OR finerenone[tiab] OR \"BAY 94-8862\"[tiab] OR \"BAY94-8",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Renal Insufficiency, Chronic\"[MeSH Terms] OR \"Diabetic Nephropathies",
+    "recall": 1.0,
+    "hits": 286,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC10902041",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 28,
+  "base_recall": 1.0,
+  "base_hits": 1177,
+  "drops": [
+   {
+    "block": "(semaglutide[nm] OR semaglutide[tiab] OR ozempic[tiab] OR rybelsus[tia",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab] OR",
+    "recall": 1.0,
+    "hits": 1576,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC6396804",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 87,
+  "drops": [
+   {
+    "block": "(\"Sacubitril and Valsartan Sodium Hydrate Drug Combination\"[MeSH Terms",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Hypertension\"[MeSH Terms] OR hypertens*[tiab] OR \"blood pressure\"[ti",
+    "recall": 1.0,
+    "hits": 332,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12326950",
+  "set": "ab4",
+  "n_blocks": 3,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 1414,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "recall": 1.0,
+    "hits": 3805,
+    "capped": false
+   },
+   {
+    "block": "(\"Dipeptidyl-Peptidase IV Inhibitors\"[MeSH Terms] OR \"DPP-4\"[tiab] OR ",
+    "recall": 1.0,
+    "hits": 7027,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab] OR",
+    "recall": 1.0,
+    "hits": 1537,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11215664",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 14,
+  "base_recall": 0.9285714285714286,
+  "base_hits": 141,
+  "drops": [
+   {
+    "block": "(semaglutide[nm] OR semaglutide[tiab] OR ozempic[tiab] OR rybelsus[tia",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Pharmacokinetics\"[MeSH Terms] OR pharmacokinetic*[tiab] OR \"Biologic",
+    "recall": 1.0,
+    "hits": 1578,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC10714125",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 1471,
+  "drops": [
+   {
+    "block": "(\"Sacubitril and Valsartan Sodium Hydrate Drug Combination\"[MeSH Terms",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Heart Failure\"[MeSH Terms] OR \"heart failure\"[tiab] OR \"cardiac fail",
+    "recall": 1.0,
+    "hits": 1573,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC7365413",
+  "set": "ab4",
+  "n_blocks": 1,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 123,
+  "drops": []
+ },
+ {
+  "rid": "PMC12577940",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 3502,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Heart Failure\"[MeSH Terms] OR \"heart failure\"[tiab] OR \"cardiac fail",
+    "recall": 1.0,
+    "hits": 9585,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9480577",
+  "set": "ab4",
+  "n_blocks": 3,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 245,
+  "drops": [
+   {
+    "block": "(\"Rivaroxaban\"[MeSH Terms] OR rivaroxaban[tiab] OR xarelto[tiab] OR \"B",
+    "recall": 1.0,
+    "hits": 1799,
+    "capped": false
+   },
+   {
+    "block": "(\"Aspirin\"[MeSH Terms] OR aspirin[tiab] OR \"acetylsalicylic acid\"[tiab",
+    "recall": 1.0,
+    "hits": 360,
+    "capped": false
+   },
+   {
+    "block": "(\"Coronary Artery Disease\"[MeSH Terms] OR \"Coronary Disease\"[MeSH Term",
+    "recall": 1.0,
+    "hits": 498,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11142774",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 6,
+  "base_recall": 0.8333333333333334,
+  "base_hits": 354,
+  "drops": [
+   {
+    "block": "(\"PCSK9 Inhibitors\"[MeSH Terms] OR \"Proprotein Convertase 9\"[MeSH Term",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Acute Coronary Syndrome\"[MeSH Terms] OR \"Myocardial Infarction\"[MeSH",
+    "recall": 1.0,
+    "hits": 2108,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC12727544",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 10,
+  "base_recall": 1.0,
+  "base_hits": 6054,
+  "drops": [
+   {
+    "block": "(\"Glucagon-Like Peptide-1 Receptor Agonists\"[MeSH Terms] OR \"Glucagon-",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Prediabetic State\"[MeSH Terms] OR \"Glucose Intolerance\"[MeSH Terms] ",
+    "error": "search failed after 6 tries"
+   }
+  ]
+ },
+ {
+  "rid": "PMC11918597",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 10,
+  "base_recall": 0.7,
+  "base_hits": 369,
+  "drops": [
+   {
+    "block": "(\"PCSK9 Inhibitors\"[MeSH Terms] OR \"Proprotein Convertase 9\"[MeSH Term",
+    "recall": 0.7,
+    "hits": 3203,
+    "capped": false
+   },
+   {
+    "block": "(\"statin intolerance\"[tiab] OR \"statin intolerant\"[tiab] OR \"statin-in",
+    "recall": 1.0,
+    "hits": 3233,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC13677609",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 157,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Troponin\"[MeSH Terms] OR \"Troponin T\"[MeSH Terms] OR \"Troponin I\"[Me",
+    "error": "search failed after 6 tries"
+   }
+  ]
+ },
+ {
+  "rid": "PMC12925482",
+  "set": "ab4",
+  "n_blocks": 3,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 1359,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Hypertension\"[MeSH Terms] OR hypertens*[tiab] OR \"Blood Pressure\"[Me",
+    "recall": 1.0,
+    "hits": 6784,
+    "capped": false
+   },
+   {
+    "block": "(\"Diabetes Mellitus\"[MeSH Terms] OR diabet*[tiab] OR T2DM[tiab] OR T2D",
+    "recall": 1.0,
+    "hits": 1474,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC9289747",
+  "set": "ab4",
+  "n_blocks": 1,
+  "pos": 13,
+  "base_recall": 1.0,
+  "base_hits": 1851,
+  "drops": []
+ },
+ {
+  "rid": "PMC13392217",
+  "set": "ab4",
+  "n_blocks": 1,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 121,
+  "drops": []
+ },
+ {
+  "rid": "PMC12588854",
+  "set": "ab4",
+  "n_blocks": 2,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 4346,
+  "drops": [
+   {
+    "block": "(\"Glucagon-Like Peptide-1 Receptor Agonists\"[MeSH Terms] OR \"Glucagon-",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Prediabetic State\"[MeSH Terms] OR \"Glucose Intolerance\"[MeSH Terms] ",
+    "error": "search failed after 6 tries"
+   }
+  ]
+ },
+ {
+  "rid": "PMC7716459",
+  "set": "ab4",
+  "n_blocks": 1,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 73,
+  "drops": []
+ },
+ {
+  "rid": "PMC13574646",
+  "set": "ab4",
+  "n_blocks": 3,
+  "pos": 11,
+  "base_recall": 1.0,
+  "base_hits": 688,
+  "drops": [
+   {
+    "block": "(\"Sodium-Glucose Transporter 2 Inhibitors\"[MeSH Terms] OR SGLT2[tiab] ",
+    "recall": 1.0,
+    "hits": 3308,
+    "capped": false
+   },
+   {
+    "block": "(\"Non-alcoholic Fatty Liver Disease\"[MeSH Terms] OR \"Fatty Liver\"[MeSH",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Diabetes Mellitus\"[MeSH Terms] OR diabet*[tiab] OR T2DM[tiab] OR T2D",
+    "recall": 1.0,
+    "hits": 957,
+    "capped": false
+   }
+  ]
+ },
+ {
+  "rid": "PMC11799767",
+  "set": "ab4",
+  "n_blocks": 1,
+  "pos": 6,
+  "base_recall": 1.0,
+  "base_hits": 598,
+  "drops": []
+ },
+ {
+  "rid": "PMC12515520",
+  "set": "ab4",
+  "n_blocks": 3,
+  "pos": 5,
+  "base_recall": 1.0,
+  "base_hits": 2484,
+  "drops": [
+   {
+    "block": "(\"Insulin\"[MeSH Terms] OR \"Insulin, Long-Acting\"[MeSH Terms] OR insuli",
+    "recall": 1.0,
+    "hits": 7715,
+    "capped": false
+   },
+   {
+    "block": "(\"Glucagon-Like Peptide-1 Receptor Agonists\"[MeSH Terms] OR \"GLP-1\"[ti",
+    "error": "search failed after 6 tries"
+   },
+   {
+    "block": "(\"Diabetes Mellitus, Type 2\"[MeSH Terms] OR \"type 2 diabetes\"[tiab] OR",
+    "recall": 1.0,
+    "hits": 3331,
+    "capped": false
+   }
+  ]
+ }
+]

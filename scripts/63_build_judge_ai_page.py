@@ -1,6 +1,6 @@
 """Build the 40-record strictness judging page WITH AI advice, shown only after the judge has answered.
-Layout: review criteria (left) and trial (right). Answer first (y/n/u); the first answer is locked as the scored one
-(later clicks go to a separate 'revised' column). Then the page reveals, for each criterion domain, the AI's verbatim
+Layout: review criteria (left) and trial (right). Answer y/n/u; the first answer is kept apart from later revisions.
+Advice is shown up front by default (optional Blind mode hides it until answered; the export records which mode each answer used). For each criterion domain it shows the AI's verbatim
 criterion quote, the verbatim evidence quote from the record, a status (met / not met / unclear / not stated) and a one-line
 meaning, drawn as yellow highlights joined by yellow lines, plus the AI's bottom line and the original screener score.
 Quotes are verified as verbatim substrings here; a failing quote loses its link but keeps its explanation.
@@ -72,21 +72,24 @@ mark sup{font-size:10px;font-weight:700;background:#222;color:#fff;border-radius
 textarea{width:100%;box-sizing:border-box;min-height:44px;font:inherit}
 </style></head><body>
 <header><strong id="pos"></strong><progress id="bar" max="1" value="0"></progress><span id="done" class="meta"></span>
-<button id="prev">&larr; Prev</button><button id="next">Next &rarr;</button><button id="unans">Next unanswered</button><button id="export">Export CSV</button></header>
+<button id="prev">&larr; Prev</button><button id="next">Next &rarr;</button><button id="unans">Next unanswered</button><button id="export">Export CSV</button><label class="meta"><input type="checkbox" id="blind"> Blind mode (hide AI until I answer)</label></header>
 <div id="wrap">
-<p class="meta">Question for every trial: <b>would a careful reviewer applying THIS review's criteria pass this trial to full-text review?</b> Judge from the title/abstract first, <b>then</b> the AI's evidence is revealed. Your <b>first</b> answer is the one scored; changing it afterwards is saved separately. Keys: y / n / u, arrows to move.</p>
+<p class="meta">Question for every trial: <b>would a careful reviewer applying THIS review's criteria pass this trial to full-text review?</b> The AI's evidence for each record is shown up front: read the strip, check the yellow links, answer. Keys: y / n / u, arrows to move. (Tick Blind mode to hide the AI until you answer.)</p>
+<div id="sum" class="card" style="margin-bottom:12px;border:2px solid #e6b800;background:#fffbe0;display:none"></div>
 <div id="cols"><div class="card"><h3>Review criteria</h3><div id="crit" class="txt"></div></div>
 <div class="card"><h3>Trial</h3><div id="title" class="txt" style="font-weight:600"></div><div id="abs" class="txt" style="margin-top:8px"></div></div></div>
 <div id="ask"><button data-v="Y">Pass to full text (y)</button> <button data-v="N">Not eligible (n)</button> <button data-v="U">Unsure (u)</button>
 <span id="mine" class="meta"></span></div>
 <div id="adv"><div><b>AI bottom line:</b> <span id="bot"></span></div>
 <div class="meta" style="margin:4px 0 6px">Yellow = text the AI links. Each numbered line joins what the review requires (left) to what the record says (right); the label on the line is the AI's verdict. Dashed yellow = required by the review but not stated in the record.</div>
+<div class="meta" style="margin-bottom:4px"><span id="ln"></span> <button id="redraw" style="padding:1px 8px;font-size:12px">Redraw lines</button></div>
 <div id="list"></div>
 <div class="meta" style="margin-top:8px">Original screener (frozen v1 prompt): score <span id="sc" class="pill"></span> <span id="verdict"></span> &mdash; its reason: <span id="why"></span></div></div>
 <textarea id="cm" placeholder="Optional comment"></textarea>
 <svg id="svg"></svg></div>
 <script>
-var D=__DATA__, KEY='heart40_ai_judge_v2', ans={}, i=0;
+var D=__DATA__, KEY='heart40_ai_judge_v2', ans={}, i=0, BLIND=false;
+try{BLIND=localStorage.getItem(KEY+'_blind')==='1'}catch(e){}
 try{ans=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){ans={}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){}}
 function $(x){return document.getElementById(x)}
@@ -98,27 +101,32 @@ function render(el,text,items,side,on){el.textContent='';if(!on){el.appendChild(
     var m=document.createElement('mark');m.setAttribute('data-c',o.k);m.setAttribute('data-side',side);m.textContent=text.slice(o.s,o.e);
     var sup=document.createElement('sup');sup.textContent=String(o.k+1);m.appendChild(sup);el.appendChild(m);pos=o.e});
   if(pos<text.length)el.appendChild(document.createTextNode(text.slice(pos)))}
-function lines(){var svg=$('svg');while(svg.firstChild)svg.removeChild(svg.firstChild);var d=D[i],a=ans[d.id];if(!a||!a.v)return;
-  var w=$('wrap').getBoundingClientRect(),ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox','0 0 '+w.width+' '+w.height);
+function lines(){var svg=$('svg');while(svg.firstChild)svg.removeChild(svg.firstChild);var d=D[i],a=ans[d.id];if(BLIND&&(!a||!a.v))return;
+  var drawn=0,w=$('wrap').getBoundingClientRect(),ns='http://www.w3.org/2000/svg';svg.setAttribute('viewBox','0 0 '+w.width+' '+w.height);
   d.checks.forEach(function(c,k){var cm=$('crit').querySelector('mark[data-c="'+k+'"]');if(!cm)return;
     var em=document.querySelector('#cols .card:nth-child(2) mark[data-c="'+k+'"]');
     if(!em){cm.className='ns';return}
     var p=cm.getBoundingClientRect(),q=em.getBoundingClientRect(),x1=p.right-w.left,y1=p.top+p.height/2-w.top,x2=q.left-w.left,y2=q.top+q.height/2-w.top;
     var path=document.createElementNS(ns,'path');path.setAttribute('d','M'+x1+','+y1+' C'+(x1+60)+','+y1+' '+(x2-60)+','+y2+' '+x2+','+y2);
-    path.setAttribute('fill','none');path.setAttribute('stroke','#e6b800');path.setAttribute('stroke-width','2.4');path.setAttribute('stroke-opacity','.9');svg.appendChild(path);
+    var under=path.cloneNode(true);under.setAttribute('fill','none');under.setAttribute('stroke','#7a6200');under.setAttribute('stroke-width','6');under.setAttribute('stroke-opacity','.45');svg.appendChild(under);
+    path.setAttribute('fill','none');path.setAttribute('stroke','#ffd400');path.setAttribute('stroke-width','3.5');path.setAttribute('stroke-linecap','round');svg.appendChild(path);drawn++;
     var mx=(x1+x2)/2,my=(y1+y2)/2,t=document.createElementNS(ns,'text');t.setAttribute('x',mx);t.setAttribute('y',my+4);t.setAttribute('text-anchor','middle');
     t.setAttribute('font-size','12');t.setAttribute('font-weight','700');t.setAttribute('fill',COL[c.status]||'#333');t.setAttribute('stroke','#fff');t.setAttribute('stroke-width','4');t.setAttribute('paint-order','stroke');
-    t.textContent=(k+1)+' '+c.status;svg.appendChild(t)})}
-function show(){var d=D[i],a=ans[d.id]||{},have=!!a.v;
+    t.textContent=(k+1)+' '+c.status;svg.appendChild(t)});
+  var tot=d.checks.filter(function(c){return c.evidence}).length;$('ln').textContent='Lines drawn: '+drawn+' of '+tot+' linkable checks.'}
+function show(){var d=D[i],a=ans[d.id]||{},have=!!a.v,reveal=!BLIND||have;$('blind').checked=BLIND;
   $('pos').textContent='Record '+(i+1)+' / '+D.length;
-  render($('crit'),d.criteria,d.checks,'c',have);
+  render($('crit'),d.criteria,d.checks,'c',reveal);
   var inTitle=d.checks.map(function(c){return c.evidence&&d.title.indexOf(c.evidence)>=0});
   var tchecks=d.checks.map(function(c,k){return inTitle[k]?c:{}}),achecks=d.checks.map(function(c,k){return inTitle[k]?{}:c});
-  render($('title'),d.title,tchecks,'e',have);render($('abs'),d.abstract||'(no abstract)',achecks,'e',have);
+  render($('title'),d.title,tchecks,'e',reveal);render($('abs'),d.abstract||'(no abstract)',achecks,'e',reveal);
   [].forEach.call(document.querySelectorAll('#ask button'),function(b){b.className=(a.r||a.v)===b.getAttribute('data-v')?'sel':''});
   $('mine').textContent=have?('  Your first answer: '+a.v+(a.r&&a.r!==a.v?'  (revised to '+a.r+')':'')):'';
-  $('adv').style.display=have?'block':'none';
-  if(have){$('bot').textContent=d.bottom;var L=$('list');L.textContent='';
+  $('adv').style.display=reveal?'block':'none';
+  var S=$('sum');S.style.display=reveal?'block':'none';S.textContent='';
+  if(reveal){var bl=document.createElement('div');bl.style.fontWeight='600';bl.textContent='AI: '+d.bottom;S.appendChild(bl);var ch=document.createElement('div');ch.style.marginTop='6px';
+    d.checks.forEach(function(c,k){var sp=document.createElement('span');sp.className='pill '+(PILL[c.status]||'nst');sp.style.marginRight='8px';sp.textContent=(k+1)+' '+c.domain+': '+c.status;ch.appendChild(sp)});S.appendChild(ch)}
+  if(reveal){$('bot').textContent=d.bottom;var L=$('list');L.textContent='';
     d.checks.forEach(function(c,k){var r=document.createElement('div');r.className='row';
       var n=document.createElement('b');n.textContent=String(k+1);r.appendChild(n);
       var s=document.createElement('div');var dm=document.createElement('div');dm.textContent=c.domain;dm.style.textTransform='capitalize';s.appendChild(dm);
@@ -130,8 +138,8 @@ function show(){var d=D[i],a=ans[d.id]||{},have=!!a.v;
     $('verdict').textContent=kp?'(passed to full text, threshold 25)':'(rejected, threshold 25)';$('why').textContent=d.ai_reason}
   $('cm').value=a.c||'';
   var n=D.filter(function(x){return ans[x.id]&&ans[x.id].v}).length;$('bar').value=n/D.length;$('done').textContent=n+' of '+D.length+' answered';
-  setTimeout(lines,40)}
-function answer(v){var d=D[i],a=ans[d.id]||{};if(!a.v){a.v=v}else{a.r=v}ans[d.id]=a;save();show()}
+  requestAnimationFrame(function(){requestAnimationFrame(lines)});setTimeout(lines,150);setTimeout(lines,600)}
+function answer(v){var d=D[i],a=ans[d.id]||{};if(!a.v){a.v=v;a.m=BLIND?'blind':'shown'}else{a.r=v}ans[d.id]=a;save();show()}
 [].forEach.call(document.querySelectorAll('#ask button'),function(b){b.onclick=function(){answer(b.getAttribute('data-v'))}});
 $('cm').oninput=function(){var d=D[i],a=ans[d.id]||{};a.c=$('cm').value;ans[d.id]=a;save()};
 function go(n){i=Math.max(0,Math.min(D.length-1,n));show();window.scrollTo(0,0)}
@@ -139,9 +147,12 @@ $('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
 $('unans').onclick=function(){for(var k=1;k<=D.length;k++){var j=(i+k)%D.length;if(!(ans[D[j].id]&&ans[D[j].id].v)){go(j);return}}};
 document.addEventListener('keydown',function(e){if(e.target.tagName==='TEXTAREA')return;var c=e.key.toLowerCase();
   if(c==='y')answer('Y');else if(c==='n')answer('N');else if(c==='u')answer('U');else if(e.key==='ArrowLeft')go(i-1);else if(e.key==='ArrowRight')go(i+1)});
-window.addEventListener('resize',lines);
+$('blind').onchange=function(){BLIND=$('blind').checked;try{localStorage.setItem(KEY+'_blind',BLIND?'1':'0')}catch(e){}show()};
+window.addEventListener('resize',lines);window.addEventListener('load',lines);$('redraw').onclick=lines;
+if(window.ResizeObserver){new ResizeObserver(function(){lines()}).observe($('wrap'))}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(lines);
 function q(s){s=String(s==null?'':s);if(/^[=+@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
-$('export').onclick=function(){var out=['id,judgement_YNU,revised_YNU,comment'];D.forEach(function(d){var a=ans[d.id]||{};out.push([q(d.id),q(a.v||''),q(a.r||''),q(a.c||'')].join(','))});
+$('export').onclick=function(){var out=['id,judgement_YNU,revised_YNU,advice_mode,comment'];D.forEach(function(d){var a=ans[d.id]||{};out.push([q(d.id),q(a.v||''),q(a.r||''),q(a.m||''),q(a.c||'')].join(','))});
   var blob=new Blob(['﻿'+out.join('\n')],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='adjudication_answers.csv';
   document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url)},1000)};
 show();

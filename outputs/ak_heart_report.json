@@ -1,0 +1,72 @@
+{
+ "records": 1740,
+ "reviews": 40,
+ "threshold": 25,
+ "included": {
+  "n": 158,
+  "kept": 155,
+  "share": 0.9810126582278481,
+  "ci95": [
+   0.9558823529411765,
+   1.0
+  ],
+  "paper": 0.9689,
+  "reviews_with_any": 37,
+  "reviews_keeping_all": 34
+ },
+ "excluded_after_full_text": {
+  "n": 598,
+  "kept": 297,
+  "share": 0.49665551839464883,
+  "ci95": [
+   0.3970577260755048,
+   0.6014427319477831
+  ],
+  "paper": 0.7564,
+  "reviews_with_any": 39,
+  "reviews_keeping_all": 7
+ },
+ "other_cited": {
+  "n": 984,
+  "kept": 70,
+  "share": 0.07113821138211382,
+  "ci95": [
+   0.04886598807783152,
+   0.09906268505246317
+  ],
+  "paper": 0.068,
+  "reviews_with_any": 40,
+  "reviews_keeping_all": 0
+ },
+ "H1_pass": true,
+ "H2_pass": true,
+ "missed_includes": [
+  {
+   "id": "r1203",
+   "review": "14651858.CD013636",
+   "score": 20,
+   "reason": "Dietary advice, 26 weeks, hypercholesterolemic; weight only"
+  },
+  {
+   "id": "r1556",
+   "review": "14651858.CD011094.pub4",
+   "score": 15,
+   "reason": "GLA colorectal cancer trial, no CVD"
+  },
+  {
+   "id": "r1597",
+   "review": "14651858.CD009671.pub2",
+   "score": 10,
+   "reason": "Se plus n-3 combined, oxidative stress"
+  }
+ ],
+ "sweep_included_kept": {
+  "5": 1.0,
+  "10": 1.0,
+  "20": 0.9873417721518988,
+  "25": 0.9810126582278481,
+  "30": 0.9620253164556962,
+  "50": 0.8987341772151899
+ },
+ "distinct_reason_share": 0.9770114942528736
+}

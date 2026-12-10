@@ -1,0 +1,84 @@
+{
+ "records": 3484,
+ "reviews": 80,
+ "threshold": 25,
+ "included": {
+  "n": 335,
+  "kept": 330,
+  "share": 0.9850746268656716,
+  "ci95": [
+   0.970198451156697,
+   0.9969233128834356
+  ],
+  "paper": 0.9689,
+  "reviews_with_any": 72,
+  "reviews_keeping_all": 67
+ },
+ "excluded_after_full_text": {
+  "n": 1274,
+  "kept": 568,
+  "share": 0.44583987441130296,
+  "ci95": [
+   0.37302925853233176,
+   0.5190865957869634
+  ],
+  "paper": 0.7564,
+  "reviews_with_any": 78,
+  "reviews_keeping_all": 10
+ },
+ "other_cited": {
+  "n": 1875,
+  "kept": 102,
+  "share": 0.0544,
+  "ci95": [
+   0.037908462403682064,
+   0.07266822679512484
+  ],
+  "paper": 0.068,
+  "reviews_with_any": 80,
+  "reviews_keeping_all": 1
+ },
+ "H1_pass": true,
+ "H2_pass": true,
+ "missed_includes": [
+  {
+   "id": "r0903",
+   "review": "14651858.CD009502.pub3",
+   "score": 22,
+   "reason": "Vagal manoeuvres in PSVT, randomisation unstated"
+  },
+  {
+   "id": "r1120",
+   "review": "14651858.CD013004.pub2",
+   "score": 18,
+   "reason": "BEAUTIFUL placebo-arm prognostic subanalysis"
+  },
+  {
+   "id": "r1203",
+   "review": "14651858.CD013636",
+   "score": 20,
+   "reason": "Dietary advice, 26 weeks, hypercholesterolemic; weight only"
+  },
+  {
+   "id": "r1556",
+   "review": "14651858.CD011094.pub4",
+   "score": 15,
+   "reason": "GLA colorectal cancer trial, no CVD"
+  },
+  {
+   "id": "r1597",
+   "review": "14651858.CD009671.pub2",
+   "score": 10,
+   "reason": "Se plus n-3 combined, oxidative stress"
+  }
+ ],
+ "sweep_included_kept": {
+  "5": 1.0,
+  "10": 1.0,
+  "20": 0.991044776119403,
+  "25": 0.9850746268656716,
+  "30": 0.9761194029850746,
+  "50": 0.9044776119402985
+ },
+ "distinct_reason_share": 0.932548794489093
+}

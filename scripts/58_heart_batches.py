@@ -1,13 +1,15 @@
 """Pre-registration AI: sample the Cochrane heart test set and write blind batches.
 Usage: python scripts/58_heart_batches.py   -> data/raw/heart_run/in_NN.jsonl (line 1 criteria) and data/raw/heart_key/key.csv"""
-import json, zipfile
+import json, sys, zipfile
 from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 ZIP = ROOT / "data/raw/cochrane_chan2025/20240827_Systematic_Review_Data.zip"
-RUN, KEY = ROOT / "data/raw/heart_run", ROOT / "data/raw/heart_key"
-N_REVIEWS, PER_REVIEW, PER_FILE, SEED = 40, 50, 25, 0
+SET = sys.argv[1] if len(sys.argv) > 1 else "1"       # "1" = pre-registration AI; "2" = AK (disjoint reviews, seed 1)
+SFX = "" if SET == "1" else SET
+RUN, KEY = ROOT / f"data/raw/heart_run{SFX}", ROOT / f"data/raw/heart_key{SFX}"
+N_REVIEWS, PER_REVIEW, PER_FILE, SEED = 40, 50, 25, int(SET) - 1
 
 
 def text(x):
@@ -17,7 +19,11 @@ def text(x):
 def main():
     h = pd.read_csv(zipfile.ZipFile(ZIP).open("20240827_heart_test_set.csv"))
     ok = h[h.Selection_criteria.fillna("").str.contains("randomi", case=False)]
-    urls = np.array(sorted(ok.Review_URL.unique()))
+    urls = sorted(ok.Review_URL.unique())
+    if SET != "1":                                   # disjoint from the reviews already scored
+        used = set(pd.read_csv(ROOT / "data/raw/heart_key/key.csv").review)
+        urls = [u for u in urls if u not in used]; assert len(urls) + len(used) == len(set(ok.Review_URL)), "used reviews not all found"
+    urls = np.array(urls)
     rng = np.random.default_rng(SEED)
     pick = rng.choice(urls, size=N_REVIEWS, replace=False)
     assert not RUN.exists(), f"{RUN} exists; refusing to overwrite a run"

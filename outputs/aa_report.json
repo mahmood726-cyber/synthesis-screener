@@ -1,0 +1,90 @@
+{
+ "records": 354,
+ "includes": 32,
+ "hits": 16386,
+ "A_B_batches": 12,
+ "K75": {
+  "recall": 0.625,
+  "includes_lost": 12,
+  "share_of_hits": 0.0269,
+  "reads_per_include": 22.0,
+  "bootstrap_recall_p5": 0.4346,
+  "bootstrap_share_p5_p95": [
+   0.0188,
+   0.0364
+  ],
+  "per_review": {
+   "PMC12515520": {
+    "found": 5,
+    "includes": 5,
+    "reads": 84.1,
+    "hits": 2484,
+    "reads_after_last_include": 79.1
+   },
+   "PMC12577940": {
+    "found": 1,
+    "includes": 6,
+    "reads": 90.6,
+    "hits": 3502,
+    "reads_after_last_include": 89.6
+   },
+   "PMC12588854": {
+    "found": 8,
+    "includes": 11,
+    "reads": 176.9,
+    "hits": 4346,
+    "reads_after_last_include": 112.6
+   },
+   "PMC12727544": {
+    "found": 6,
+    "includes": 10,
+    "reads": 88.8,
+    "hits": 6054,
+    "reads_after_last_include": 82.8
+   }
+  }
+ },
+ "K100": {
+  "recall": 0.7188,
+  "includes_lost": 9,
+  "share_of_hits": 0.0466,
+  "reads_per_include": 33.2,
+  "bootstrap_recall_p5": 0.5244,
+  "bootstrap_share_p5_p95": [
+   0.0398,
+   0.0532
+  ],
+  "per_review": {
+   "PMC12515520": {
+    "found": 5,
+    "includes": 5,
+    "reads": 110.5,
+    "hits": 2484,
+    "reads_after_last_include": 105.5
+   },
+   "PMC12577940": {
+    "found": 1,
+    "includes": 6,
+    "reads": 135.5,
+    "hits": 3502,
+    "reads_after_last_include": 134.5
+   },
+   "PMC12588854": {
+    "found": 8,
+    "includes": 11,
+    "reads": 176.9,
+    "hits": 4346,
+    "reads_after_last_include": 112.6
+   },
+   "PMC12727544": {
+    "found": 9,
+    "includes": 10,
+    "reads": 340.2,
+    "hits": 6054,
+    "reads_after_last_include": 165.6
+   }
+  }
+ },
+ "bar1_recall_ge_0.98_K75": false,
+ "bar2_share_le_0.10_K75": true
+}

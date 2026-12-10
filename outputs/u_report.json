@@ -1,0 +1,195 @@
+{
+ "batches": 28,
+ "records": 885,
+ "includes": 155,
+ "includes_lost": 3,
+ "recall": 0.9806,
+ "recall_lower95": 0.9507,
+ "lost_records": [
+  {
+   "rid": "PMC12642075",
+   "pmid": "38095657",
+   "A": 10,
+   "B": 12
+  },
+  {
+   "rid": "PMC12642075",
+   "pmid": "39415344",
+   "A": 3,
+   "B": 8
+  },
+  {
+   "rid": "PMC12642075",
+   "pmid": "39218393",
+   "A": 12,
+   "B": 20
+  }
+ ],
+ "A_only_recall": 0.871,
+ "B_only_recall": 0.9806,
+ "pool_share": 0.5017,
+ "pool_noninclude_read_share": 0.3299,
+ "real_search_pooled": {
+  "hits": 19329,
+  "reads": 6195,
+  "share": 0.3205,
+  "noninclude_share": 0.3126,
+  "reads_per_include": 40.8
+ },
+ "per_review": [
+  {
+   "rid": "PMC10979312",
+   "hits": 915,
+   "includes": 8,
+   "lost": 0,
+   "neg_pass_rate": 0.329,
+   "pool_share": 0.389,
+   "real_share": 0.335,
+   "real_noninclude_share": 0.326,
+   "reads": 307
+  },
+  {
+   "rid": "PMC11307649",
+   "hits": 151,
+   "includes": 2,
+   "lost": 0,
+   "neg_pass_rate": 0.342,
+   "pool_share": 0.359,
+   "real_share": 0.351,
+   "real_noninclude_share": 0.338,
+   "reads": 53
+  },
+  {
+   "rid": "PMC11668020",
+   "hits": 6753,
+   "includes": 16,
+   "lost": 0,
+   "neg_pass_rate": 0.375,
+   "pool_share": 0.554,
+   "real_share": 0.376,
+   "real_noninclude_share": 0.374,
+   "reads": 2542
+  },
+  {
+   "rid": "PMC12377639",
+   "hits": 529,
+   "includes": 10,
+   "lost": 0,
+   "neg_pass_rate": 0.571,
+   "pool_share": 0.636,
+   "real_share": 0.58,
+   "real_noninclude_share": 0.561,
+   "reads": 307
+  },
+  {
+   "rid": "PMC12524905",
+   "hits": 3604,
+   "includes": 10,
+   "lost": 0,
+   "neg_pass_rate": 0.077,
+   "pool_share": 0.2,
+   "real_share": 0.079,
+   "real_noninclude_share": 0.077,
+   "reads": 286
+  },
+  {
+   "rid": "PMC12640882",
+   "hits": 924,
+   "includes": 5,
+   "lost": 0,
+   "neg_pass_rate": 0.204,
+   "pool_share": 0.271,
+   "real_share": 0.208,
+   "real_noninclude_share": 0.203,
+   "reads": 192
+  },
+  {
+   "rid": "PMC12642075",
+   "hits": 1348,
+   "includes": 40,
+   "lost": 3,
+   "neg_pass_rate": 0.167,
+   "pool_share": 0.6,
+   "real_share": 0.189,
+   "real_noninclude_share": 0.162,
+   "reads": 255
+  },
+  {
+   "rid": "PMC12642090",
+   "hits": 319,
+   "includes": 6,
+   "lost": 0,
+   "neg_pass_rate": 0.386,
+   "pool_share": 0.46,
+   "real_share": 0.398,
+   "real_noninclude_share": 0.379,
+   "reads": 127
+  },
+  {
+   "rid": "PMC13688617",
+   "hits": 72,
+   "includes": 6,
+   "lost": 0,
+   "neg_pass_rate": 0.5,
+   "pool_share": 0.625,
+   "real_share": 0.542,
+   "real_noninclude_share": 0.458,
+   "reads": 39
+  },
+  {
+   "rid": "PMC8364727",
+   "hits": 1552,
+   "includes": 8,
+   "lost": 0,
+   "neg_pass_rate": 0.4,
+   "pool_share": 0.491,
+   "real_share": 0.403,
+   "real_noninclude_share": 0.398,
+   "reads": 626
+  },
+  {
+   "rid": "PMC8826068",
+   "hits": 45,
+   "includes": 11,
+   "lost": 0,
+   "neg_pass_rate": 0.923,
+   "pool_share": 0.946,
+   "real_share": 0.942,
+   "real_noninclude_share": 0.697,
+   "reads": 42
+  },
+  {
+   "rid": "PMC9592305",
+   "hits": 1474,
+   "includes": 14,
+   "lost": 0,
+   "neg_pass_rate": 0.423,
+   "pool_share": 0.518,
+   "real_share": 0.428,
+   "real_noninclude_share": 0.419,
+   "reads": 631
+  },
+  {
+   "rid": "PMC9609222",
+   "hits": 318,
+   "includes": 11,
+   "lost": 0,
+   "neg_pass_rate": 0.839,
+   "pool_share": 0.866,
+   "real_share": 0.845,
+   "real_noninclude_share": 0.81,
+   "reads": 269
+  },
+  {
+   "rid": "PMC9845152",
+   "hits": 1325,
+   "includes": 8,
+   "lost": 0,
+   "neg_pass_rate": 0.388,
+   "pool_share": 0.453,
+   "real_share": 0.392,
+   "real_noninclude_share": 0.386,
+   "reads": 519
+  }
+ ]
+}

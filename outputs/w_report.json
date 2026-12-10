@@ -1,0 +1,29 @@
+{
+ "band_records": 186,
+ "band_includes": 33,
+ "C_excluded": 138,
+ "C_excluded_includes": 2,
+ "additional_includes_lost": 2,
+ "lost_records": [
+  {
+   "rid": "PMC12377639",
+   "pmid": "37821166",
+   "A": 45,
+   "B": 40,
+   "C": 20.0
+  },
+  {
+   "rid": "PMC12642075",
+   "pmid": "30565096",
+   "A": 8,
+   "B": 30,
+   "C": 15.0
+  }
+ ],
+ "bar1_zero_additional_loss": false,
+ "pool_share_U": 0.5017,
+ "pool_share_W": 0.3458,
+ "real_share_W": 0.1512,
+ "real_noninclude_share_W": 0.1434,
+ "reads_per_include_W": 19.5
+}

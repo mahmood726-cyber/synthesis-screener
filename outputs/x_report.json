@@ -1,0 +1,22 @@
+{
+ "evidence_records": 311,
+ "evidence_includes": 128,
+ "D_excluded": 65,
+ "D_excluded_includes": 1,
+ "additional_includes_lost": 1,
+ "lost_records": [
+  {
+   "rid": "PMC12642075",
+   "pmid": "30565096",
+   "A": 8,
+   "B": 30,
+   "D": 15.0
+  }
+ ],
+ "bar1_zero_additional_loss": false,
+ "pool_share_U": 0.5017,
+ "pool_share_X": 0.4282,
+ "real_share_X": 0.2421,
+ "real_noninclude_share_X": 0.2343,
+ "reads_per_include_X": 31.0
+}

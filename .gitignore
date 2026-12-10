@@ -25,3 +25,10 @@ outputs/dual_R/
 outputs/dual_B2/
 outputs/dual_R2/
 outputs/reg_C/
+
+# working data / answer keys (untracked by design)
+outputs/*.pkl
+outputs/linkage/
+outputs/pico/
+outputs/ctgov_arm/
+outputs/adjudication_ai_recommendations.html

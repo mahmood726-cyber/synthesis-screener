@@ -1,0 +1,5 @@
+review_id,status,hits,n_pos,n_retrieved,search_recall,n_sampled,n_others
+PMC12577940,ok,3502,6,6,1.0,144,3496
+PMC12727544,ok,6054,10,10,1.0,140,6044
+PMC12588854,ok,4346,11,11,1.0,139,4333
+PMC12515520,ok,2484,5,5,1.0,145,2479

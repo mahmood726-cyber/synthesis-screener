@@ -1,0 +1,866 @@
+{
+ "S_75": {
+  "recall": 0.986936936936937,
+  "share": 0.12379176051051054,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0912
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 0.5338
+   },
+   "PMC11668020": {
+    "found": 15.45,
+    "includes": 16,
+    "share": 0.0134
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.463
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.0391
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.1235
+   },
+   "PMC12642075": {
+    "found": 38.0,
+    "includes": 40,
+    "share": 0.2449
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 0.4363
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0982
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 13.65,
+    "includes": 14,
+    "share": 0.0861
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 0.3986
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0727
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.3158
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.242
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.6029
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.5454
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4198
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 0.3727
+   }
+  }
+ },
+ "S_150": {
+  "recall": 0.9930180180180179,
+  "share": 0.19255818318318324,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1736
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 15.45,
+    "includes": 16,
+    "share": 0.0246
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.6089
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.06
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.2048
+   },
+   "PMC12642075": {
+    "found": 39.0,
+    "includes": 40,
+    "share": 0.3654
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 0.6752
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1469
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.1557
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 0.6564
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1283
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.5905
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.421
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.8184
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.8758
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.7911
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 0.5091
+   }
+  }
+ },
+ "S_300": {
+  "recall": 0.9954954954954955,
+  "share": 0.29533361486486487,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.3385
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 16.0,
+    "includes": 16,
+    "share": 0.0606
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.9008
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.1018
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.3673
+   },
+   "PMC12642075": {
+    "found": 39.0,
+    "includes": 40,
+    "share": 0.4757
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.2445
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.2554
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.2396
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.779
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 0.7818
+   }
+  }
+ },
+ "S_600": {
+  "recall": 1.0,
+  "share": 0.43969359984984985,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.6681
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 16.0,
+    "includes": 16,
+    "share": 0.1052
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 1.0
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.1855
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.6923
+   },
+   "PMC12642075": {
+    "found": 40.0,
+    "includes": 40,
+    "share": 1.0
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4395
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.4547
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4622
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 1.0
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 1.0
+   }
+  }
+ },
+ "C_75": {
+  "recall": 0.9765765765765766,
+  "share": 0.11498216966966968,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0912
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 0.5338
+   },
+   "PMC11668020": {
+    "found": 15.4,
+    "includes": 16,
+    "share": 0.0134
+   },
+   "PMC12377639": {
+    "found": 8.0,
+    "includes": 10,
+    "share": 0.3156
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.0391
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.1235
+   },
+   "PMC12642075": {
+    "found": 38.9,
+    "includes": 40,
+    "share": 0.2004
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 0.4363
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0982
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 13.5,
+    "includes": 14,
+    "share": 0.0797
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 0.3986
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.0705
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.3158
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.2368
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.6598
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.5434
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4183
+   },
+   "PMC9560511": {
+    "found": 33.0,
+    "includes": 34,
+    "share": 0.2714
+   }
+  }
+ },
+ "C_150": {
+  "recall": 0.9927927927927929,
+  "share": 0.1901698573573574,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1736
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 15.4,
+    "includes": 16,
+    "share": 0.0246
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.6887
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.06
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.2048
+   },
+   "PMC12642075": {
+    "found": 39.0,
+    "includes": 40,
+    "share": 0.2642
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 0.6752
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1469
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.1578
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 0.6564
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.1261
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.5905
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.4158
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.8753
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.8738
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.7896
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 0.5615
+   }
+  }
+ },
+ "C_300": {
+  "recall": 0.9995495495495496,
+  "share": 0.3034745683183183,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.3385
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 16.0,
+    "includes": 16,
+    "share": 0.0619
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.9805
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.1018
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.3673
+   },
+   "PMC12642075": {
+    "found": 39.9,
+    "includes": 40,
+    "share": 0.5473
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.2445
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.2575
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.2374
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 0.7737
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 0.8342
+   }
+  }
+ },
+ "C_600": {
+  "recall": 1.0,
+  "share": 0.4272381756756756,
+  "includes": 222.0,
+  "hits": 21312.0,
+  "per_review": {
+   "PMC10979312": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.6681
+   },
+   "PMC11307649": {
+    "found": 2.0,
+    "includes": 2,
+    "share": 1.0
+   },
+   "PMC11668020": {
+    "found": 16.0,
+    "includes": 16,
+    "share": 0.1064
+   },
+   "PMC12377639": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 1.0
+   },
+   "PMC12524905": {
+    "found": 10.0,
+    "includes": 10,
+    "share": 0.1855
+   },
+   "PMC12640882": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 0.6923
+   },
+   "PMC12642075": {
+    "found": 40.0,
+    "includes": 40,
+    "share": 0.7985
+   },
+   "PMC12642090": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC13688617": {
+    "found": 6.0,
+    "includes": 6,
+    "share": 1.0
+   },
+   "PMC8364727": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4395
+   },
+   "PMC8826068": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9592305": {
+    "found": 14.0,
+    "includes": 14,
+    "share": 0.4568
+   },
+   "PMC9609222": {
+    "found": 11.0,
+    "includes": 11,
+    "share": 1.0
+   },
+   "PMC9845152": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 0.4599
+   },
+   "PMC11848667": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC12116820": {
+    "found": 7.0,
+    "includes": 7,
+    "share": 1.0
+   },
+   "PMC12873658": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC13354381": {
+    "found": 5.0,
+    "includes": 5,
+    "share": 1.0
+   },
+   "PMC13408383": {
+    "found": 8.0,
+    "includes": 8,
+    "share": 1.0
+   },
+   "PMC9560511": {
+    "found": 34.0,
+    "includes": 34,
+    "share": 1.0
+   }
+  }
+ }
+}

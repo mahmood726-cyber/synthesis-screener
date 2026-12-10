@@ -41,3 +41,9 @@ unmarked with 10 it kept. A clinician judges each from title and abstract: pass 
 Reading, on the 30 rejected only (unsure counts as pass): **8 or fewer passed** (about a quarter) = the strictness is
 mostly justified; **15 or more** (half) = the screener is too strict for authors' practice; in between = unresolved.
 This does not measure missed included studies.
+
+### Strictness follow-up result (2026-12-10; one clinician, owner; scripts/61 sheet, scripts/63 page)
+**Not the blind check as pre-registered:** the judge saw the AI's criterion-by-criterion evidence (verbatim quotes, verdicts, bottom line) on every record before answering (advice mode "shown" for all 40; AI advice written blind to labels and scores). Anchoring on the AI cannot be ruled out. The first answers are scored; 3 later revisions are shown separately.
+- Of the 30 records the screener rejected (authors had read them in full): **6 passed (5 Y, 1 U), 24 N** by first answers; 6 after revisions (4 Y, 2 U). Pre-set rule: 8 or fewer = strictness mostly justified. **Rule met** (6 of 30 = 20%).
+- Of the 10 the screener kept: 9 Y, 1 N by first answers (judge agrees with the screener on 9 of 10).
+- Reading: on this sample the screener's extra strictness relative to the authors' screening is mostly justified. Limits: single judge, 30 records, AI advice visible, the judge is not blinded to the project, and this does not measure missed included studies (those are in the AI and AK recall results above).

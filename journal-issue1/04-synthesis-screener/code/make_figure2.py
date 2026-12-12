@@ -12,8 +12,8 @@ def wil(k, n, z=1.959964):
 rows = [("A. Held-back reviews, narrow pools", 244, 252, 250), ("B. Same reviews, broad pools", 261, 267, 262),
         ("C. 20 new reviews, prompt 1", 164, 179, None), ("C. 20 new reviews, prompt 3", 166, 179, None),
         ("D. 25 new reviews, table-checked", 317, 320, None), ("E. Authors' own searches (7)", 82, 83, None),
-        ("Cochrane heart sample (40)", 175, 177, None)]
-fig, ax = plt.subplots(figsize=(7, 3.9))
+        ("Heart sample 1 (40 reviews)", 175, 177, None), ("Heart sample 2 (40 reviews)", 155, 158, None)]
+fig, ax = plt.subplots(figsize=(7, 4.2))
 for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.tick_params(left=False); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
 for i, (name, k, n, corr) in enumerate(rows):

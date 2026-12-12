@@ -1,0 +1,269 @@
+[
+ {
+  "n": 1,
+  "doi": "10.1016/j.jclinepi.2020.01.005",
+  "pmid": "31972274",
+  "sha": "30970062e2da3aab",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Single-reviewer abstract screening missed 13 percent of relevant studies: a crowd-based, randomized controlled trial",
+  "first_author": "Gartlehner",
+  "years": [
+   2020
+  ],
+  "volume": "121",
+  "page": "20-28",
+  "pubmed_title": "Single-reviewer abstract screening missed 13 percent of relevant studies: a crowd-based, randomized controlled trial.",
+  "notes": []
+ },
+ {
+  "n": 2,
+  "doi": "10.1186/s12874-019-0782-0",
+  "pmid": "31253092",
+  "sha": "f35d9ef53082bdf7",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Single screening versus conventional double screening for study selection in systematic reviews: a methodological systematic review",
+  "first_author": "Waffenschmidt",
+  "years": [
+   2019
+  ],
+  "volume": "19",
+  "page": "132",
+  "pubmed_title": "Single screening versus conventional double screening for study selection in systematic reviews: a methodological systematic review.",
+  "notes": []
+ },
+ {
+  "n": 3,
+  "doi": "10.1197/jamia.M1929",
+  "pmid": "16357352",
+  "sha": "c84eb1fe51452380",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Reducing Workload in Systematic Review Preparation Using Automated Citation Classification",
+  "first_author": "Cohen",
+  "years": [
+   2006
+  ],
+  "volume": "13",
+  "page": "206-219",
+  "pubmed_title": "Reducing workload in systematic review preparation using automated citation classification.",
+  "notes": []
+ },
+ {
+  "n": 4,
+  "doi": "10.1186/2046-4053-4-5",
+  "pmid": "25588314",
+  "sha": "e2630e590b1e5686",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Using text mining for study identification in systematic reviews: a systematic review of current approaches",
+  "first_author": "O’Mara-Eves",
+  "years": [
+   2015
+  ],
+  "volume": "4",
+  "page": "5",
+  "pubmed_title": "Using text mining for study identification in systematic reviews: a systematic review of current approaches.",
+  "notes": []
+ },
+ {
+  "n": 5,
+  "doi": "10.1016/j.jclinepi.2020.11.003",
+  "pmid": "33171275",
+  "sha": "bfa556ba0aebc1d8",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Machine learning reduced workload with minimal risk of missing studies: development and evaluation of a randomized controlled trial classifier for Cochrane Reviews",
+  "first_author": "Thomas",
+  "years": [
+   2021
+  ],
+  "volume": "133",
+  "page": "140-151",
+  "pubmed_title": "Machine learning reduced workload with minimal risk of missing studies: development and evaluation of a randomized controlled trial classifier for Cochrane Reviews.",
+  "notes": []
+ },
+ {
+  "n": 6,
+  "doi": "10.1002/jrsm.1287",
+  "pmid": "29314757",
+  "sha": "638303fd65c2832f",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Machine learning for identifying Randomized Controlled Trials: An evaluation and practitioner's guide",
+  "first_author": "Marshall",
+  "years": [
+   2018
+  ],
+  "volume": "9",
+  "page": "602-614",
+  "pubmed_title": "Machine learning for identifying Randomized Controlled Trials: An evaluation and practitioner's guide.",
+  "notes": []
+ },
+ {
+  "n": 7,
+  "doi": "10.7326/M23-3389",
+  "pmid": "38768452",
+  "sha": "fa48cc979fb35b02",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Sensitivity and Specificity of Using GPT-3.5 Turbo Models for Title and Abstract Screening in Systematic Reviews and Meta-analyses",
+  "first_author": "Tran",
+  "years": [
+   2024
+  ],
+  "volume": "177",
+  "page": "791-799",
+  "pubmed_title": "Sensitivity and Specificity of Using GPT-3.5 Turbo Models for Title and Abstract Screening in Systematic Reviews and Meta-analyses.",
+  "notes": []
+ },
+ {
+  "n": 8,
+  "doi": "10.2196/48996",
+  "pmid": "38214966",
+  "sha": "81e4cebc70e6d7ec",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Automated Paper Screening for Clinical Reviews Using Large Language Models: Data Analysis Study",
+  "first_author": "Guo",
+  "years": [
+   2024
+  ],
+  "volume": "26",
+  "page": "e48996",
+  "pubmed_title": "Automated Paper Screening for Clinical Reviews Using Large Language Models: Data Analysis Study.",
+  "notes": []
+ },
+ {
+  "n": 9,
+  "doi": "10.1073/pnas.2411962122",
+  "pmid": "39761403",
+  "sha": "49aa80fb5b4fd4eb",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Transforming literature screening: The emerging role of large language models in systematic reviews",
+  "first_author": "Delgado-Chaves",
+  "years": [
+   2025
+  ],
+  "volume": "122",
+  "page": "e2411962122",
+  "pubmed_title": "Transforming literature screening: The emerging role of large language models in systematic reviews.",
+  "notes": []
+ },
+ {
+  "n": 10,
+  "doi": "10.1016/j.jclinepi.2026.112514",
+  "pmid": "42767575",
+  "sha": "b2f821e5768736dd",
+  "problems": [],
+  "source": "Crossref",
+  "title": "A biomedical BERT ensemble (TITAN-SR) outperformed active-learning and large language model chatbots for systematic review title and abstract screening: development and external validation",
+  "first_author": "Pitre",
+  "years": [
+   2026
+  ],
+  "volume": "200",
+  "page": "112514",
+  "pubmed_title": "A biomedical BERT ensemble (TITAN-SR) outperformed active-learning and large language model chatbots for systematic review title and abstract screening: development and external validation.",
+  "notes": []
+ },
+ {
+  "n": 11,
+  "doi": "10.1186/s13750-025-00374-5",
+  "pmid": "41174758",
+  "sha": "4a5f2168ff7a8b90",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025",
+  "first_author": "Flemyng",
+  "years": [
+   2025
+  ],
+  "volume": "14",
+  "page": "20",
+  "pubmed_title": "Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025.",
+  "notes": []
+ },
+ {
+  "n": 12,
+  "doi": "10.1136/bmj.h5527",
+  "pmid": "26511519",
+  "sha": "6d14d31985b267bb",
+  "problems": [],
+  "source": "Crossref",
+  "title": "STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies",
+  "first_author": "Bossuyt",
+  "years": [
+   2015
+  ],
+  "volume": null,
+  "page": "h5527",
+  "pubmed_title": "STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies.",
+  "notes": []
+ },
+ {
+  "n": 13,
+  "doi": "10.1080/01621459.1927.10502953",
+  "pmid": null,
+  "sha": "0388e4da2eb3fd10",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+  "first_author": "Wilson",
+  "years": [
+   1927
+  ],
+  "volume": "22",
+  "page": "209-212"
+ },
+ {
+  "n": 14,
+  "doi": "10.1093/bioinformatics/btad651",
+  "pmid": "37930897",
+  "sha": "55985a99f7c68d8e",
+  "problems": [],
+  "source": "Crossref",
+  "title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval",
+  "first_author": "Jin",
+  "years": [
+   2023
+  ],
+  "volume": "39",
+  "page": "btad651",
+  "pubmed_title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval."
+ },
+ {
+  "n": 15,
+  "doi": "10.1017/rsm.2025.1",
+  "pmid": "41626972",
+  "sha": "c724991c0d6f91cf",
+  "problems": [],
+  "source": "Crossref",
+  "title": "A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening",
+  "first_author": "Chan",
+  "years": [
+   2025
+  ],
+  "volume": "16",
+  "page": "308-322",
+  "pubmed_title": "A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening.",
+  "notes": []
+ },
+ {
+  "n": 16,
+  "doi": "10.17632/7sgmg89zb6.1",
+  "pmid": null,
+  "sha": "58f3e43625001bf5",
+  "problems": [],
+  "source": "DataCite",
+  "title": "Title and Abstract Screening Data for Systematic Review",
+  "first_author": "Chan",
+  "years": [
+   2024
+  ],
+  "volume": null,
+  "page": ""
+ }
+]

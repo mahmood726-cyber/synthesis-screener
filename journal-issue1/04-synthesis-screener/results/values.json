@@ -1,0 +1,1676 @@
+{
+ "screen": {
+  "A_corr": {
+   "records": 1034,
+   "distinct": 760,
+   "includes": 252,
+   "tp": 250,
+   "fn": 2,
+   "fp": 255,
+   "tn": 527,
+   "neg": 782,
+   "recall": 99.2063492063492,
+   "ci": [
+    97.15295016356917,
+    99.78208182241781
+   ],
+   "spec": 67.3913043478261,
+   "spec_ci": [
+    64.02763779716093,
+    70.58494174111036
+   ],
+   "macro": 99.18981481481482,
+   "ge95": 22,
+   "reviews": 24,
+   "cochrane": 4,
+   "inc_med": 9.0,
+   "inc_min": 5,
+   "inc_max": 20,
+   "rec_med": 29.5,
+   "rec_min": 10,
+   "rec_max": 80,
+   "share": 15.64608060081808
+  },
+  "A_corr_30": {
+   "records": 1034,
+   "distinct": 760,
+   "includes": 252,
+   "tp": 247,
+   "fn": 5,
+   "fp": 214,
+   "tn": 568,
+   "neg": 782,
+   "recall": 98.01587301587301,
+   "ci": [
+    95.44023517975036,
+    99.14959441947889
+   ],
+   "spec": 72.63427109974424,
+   "spec_ci": [
+    69.40453397597753,
+    75.64272027603731
+   ],
+   "macro": 97.7377946127946,
+   "ge95": 20,
+   "reviews": 24,
+   "cochrane": 4,
+   "inc_med": 9.0,
+   "inc_min": 5,
+   "inc_max": 20,
+   "rec_med": 29.5,
+   "rec_min": 10,
+   "rec_max": 80
+  },
+  "clusters_sealed": 13,
+  "A_reg": {
+   "thr": 25,
+   "n_scored": 1034,
+   "n_expected": 1034,
+   "reviews": [
+    {
+     "review_id": "CD003331_pub6",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.43333333333333335,
+     "n_full_pool": 334,
+     "projected_human_share": 0.5956087824351297
+    },
+    {
+     "review_id": "CD009752_pub3",
+     "n_pos": 5,
+     "n_neg_sampled": 6,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 11,
+     "projected_human_share": 0.8181818181818182
+    },
+    {
+     "review_id": "CD011197_pub3",
+     "n_pos": 9,
+     "n_neg_sampled": 13,
+     "missed": 1,
+     "spec": 0.23076923076923078,
+     "n_full_pool": 22,
+     "projected_human_share": 0.8636363636363636
+    },
+    {
+     "review_id": "CD014808_pub2",
+     "n_pos": 8,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 11,
+     "projected_human_share": 1.0909090909090908
+    },
+    {
+     "review_id": "PMC12550003",
+     "n_pos": 6,
+     "n_neg_sampled": 8,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 14,
+     "projected_human_share": 0.7857142857142857
+    },
+    {
+     "review_id": "PMC12604377",
+     "n_pos": 20,
+     "n_neg_sampled": 13,
+     "missed": 2,
+     "spec": 0.46153846153846156,
+     "n_full_pool": 33,
+     "projected_human_share": 0.7878787878787878
+    },
+    {
+     "review_id": "PMC12604903",
+     "n_pos": 11,
+     "n_neg_sampled": 15,
+     "missed": 1,
+     "spec": 0.13333333333333333,
+     "n_full_pool": 26,
+     "projected_human_share": 0.9230769230769231
+    },
+    {
+     "review_id": "PMC12663531",
+     "n_pos": 10,
+     "n_neg_sampled": 10,
+     "missed": 1,
+     "spec": 0.6,
+     "n_full_pool": 20,
+     "projected_human_share": 0.7
+    },
+    {
+     "review_id": "PMC12751766",
+     "n_pos": 12,
+     "n_neg_sampled": 14,
+     "missed": 1,
+     "spec": 0.21428571428571427,
+     "n_full_pool": 26,
+     "projected_human_share": 0.8846153846153846
+    },
+    {
+     "review_id": "PMC12849425",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8666666666666667,
+     "n_full_pool": 1215,
+     "projected_human_share": 0.1422222222222222
+    },
+    {
+     "review_id": "PMC13033078",
+     "n_pos": 5,
+     "n_neg_sampled": 11,
+     "missed": 0,
+     "spec": 0.5454545454545454,
+     "n_full_pool": 16,
+     "projected_human_share": 0.6875
+    },
+    {
+     "review_id": "PMC13056668",
+     "n_pos": 7,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.6666666666666666,
+     "n_full_pool": 10,
+     "projected_human_share": 0.9
+    },
+    {
+     "review_id": "PMC13134098",
+     "n_pos": 10,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.9666666666666667,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.043386243386243376
+    },
+    {
+     "review_id": "PMC13209865",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1509,
+     "projected_human_share": 0.008614976805831677
+    },
+    {
+     "review_id": "PMC13276276",
+     "n_pos": 6,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.7666666666666667,
+     "n_full_pool": 296,
+     "projected_human_share": 0.25225225225225223
+    },
+    {
+     "review_id": "PMC13374707",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8166666666666667,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.19478835978835982
+    },
+    {
+     "review_id": "PMC13418259",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.009523809523809525
+    },
+    {
+     "review_id": "PMC13487462",
+     "n_pos": 5,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.85,
+     "n_full_pool": 918,
+     "projected_human_share": 0.15571895424836604
+    },
+    {
+     "review_id": "PMC13511761",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.31666666666666665,
+     "n_full_pool": 195,
+     "projected_human_share": 0.720940170940171
+    },
+    {
+     "review_id": "PMC13570228",
+     "n_pos": 8,
+     "n_neg_sampled": 15,
+     "missed": 0,
+     "spec": 0.6,
+     "n_full_pool": 23,
+     "projected_human_share": 0.6521739130434783
+    },
+    {
+     "review_id": "PMC13574621",
+     "n_pos": 17,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.35,
+     "n_full_pool": 192,
+     "projected_human_share": 0.6861979166666666
+    },
+    {
+     "review_id": "PMC13718292",
+     "n_pos": 5,
+     "n_neg_sampled": 10,
+     "missed": 0,
+     "spec": 0.2,
+     "n_full_pool": 15,
+     "projected_human_share": 0.9333333333333333
+    },
+    {
+     "review_id": "PMC13760232",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.9333333333333333,
+     "n_full_pool": 1262,
+     "projected_human_share": 0.07860538827258319
+    },
+    {
+     "review_id": "PMC13762694",
+     "n_pos": 13,
+     "n_neg_sampled": 1,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 14,
+     "projected_human_share": 1.0714285714285714
+    }
+   ],
+   "pooled_recall": 0.9682539682539683,
+   "pooled_specificity": 0.6956521739130435,
+   "macro_recall": 0.9684674122174123,
+   "includes_missed": 8,
+   "includes": 252,
+   "projected_human_share_pooled": 0.14966639844431034,
+   "reviews_with_recall_ge_095": 17
+  },
+  "A_reg30": {
+   "thr": 30,
+   "n_scored": 1034,
+   "n_expected": 1034,
+   "reviews": [
+    {
+     "review_id": "CD003331_pub6",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.6166666666666667,
+     "n_full_pool": 334,
+     "projected_human_share": 0.4232534930139721
+    },
+    {
+     "review_id": "CD009752_pub3",
+     "n_pos": 5,
+     "n_neg_sampled": 6,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 11,
+     "projected_human_share": 0.8181818181818182
+    },
+    {
+     "review_id": "CD011197_pub3",
+     "n_pos": 9,
+     "n_neg_sampled": 13,
+     "missed": 1,
+     "spec": 0.23076923076923078,
+     "n_full_pool": 22,
+     "projected_human_share": 0.8636363636363636
+    },
+    {
+     "review_id": "CD014808_pub2",
+     "n_pos": 8,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 11,
+     "projected_human_share": 1.0909090909090908
+    },
+    {
+     "review_id": "PMC12550003",
+     "n_pos": 6,
+     "n_neg_sampled": 8,
+     "missed": 1,
+     "spec": 0.5,
+     "n_full_pool": 14,
+     "projected_human_share": 0.7142857142857143
+    },
+    {
+     "review_id": "PMC12604377",
+     "n_pos": 20,
+     "n_neg_sampled": 13,
+     "missed": 2,
+     "spec": 0.5384615384615384,
+     "n_full_pool": 33,
+     "projected_human_share": 0.7575757575757576
+    },
+    {
+     "review_id": "PMC12604903",
+     "n_pos": 11,
+     "n_neg_sampled": 15,
+     "missed": 2,
+     "spec": 0.2,
+     "n_full_pool": 26,
+     "projected_human_share": 0.8461538461538461
+    },
+    {
+     "review_id": "PMC12663531",
+     "n_pos": 10,
+     "n_neg_sampled": 10,
+     "missed": 1,
+     "spec": 0.7,
+     "n_full_pool": 20,
+     "projected_human_share": 0.65
+    },
+    {
+     "review_id": "PMC12751766",
+     "n_pos": 12,
+     "n_neg_sampled": 14,
+     "missed": 1,
+     "spec": 0.35714285714285715,
+     "n_full_pool": 26,
+     "projected_human_share": 0.8076923076923077
+    },
+    {
+     "review_id": "PMC12849425",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8666666666666667,
+     "n_full_pool": 1215,
+     "projected_human_share": 0.1422222222222222
+    },
+    {
+     "review_id": "PMC13033078",
+     "n_pos": 5,
+     "n_neg_sampled": 11,
+     "missed": 0,
+     "spec": 0.7272727272727273,
+     "n_full_pool": 16,
+     "projected_human_share": 0.5625
+    },
+    {
+     "review_id": "PMC13056668",
+     "n_pos": 7,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.6666666666666666,
+     "n_full_pool": 10,
+     "projected_human_share": 0.9
+    },
+    {
+     "review_id": "PMC13134098",
+     "n_pos": 10,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.9666666666666667,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.043386243386243376
+    },
+    {
+     "review_id": "PMC13209865",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1509,
+     "projected_human_share": 0.008614976805831677
+    },
+    {
+     "review_id": "PMC13276276",
+     "n_pos": 6,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8333333333333334,
+     "n_full_pool": 296,
+     "projected_human_share": 0.1869369369369369
+    },
+    {
+     "review_id": "PMC13374707",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.85,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.16182539682539684
+    },
+    {
+     "review_id": "PMC13418259",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.009523809523809525
+    },
+    {
+     "review_id": "PMC13487462",
+     "n_pos": 5,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.8833333333333333,
+     "n_full_pool": 918,
+     "projected_human_share": 0.12256717501815544
+    },
+    {
+     "review_id": "PMC13511761",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.43333333333333335,
+     "n_full_pool": 195,
+     "projected_human_share": 0.6162393162393162
+    },
+    {
+     "review_id": "PMC13570228",
+     "n_pos": 8,
+     "n_neg_sampled": 15,
+     "missed": 0,
+     "spec": 0.7333333333333333,
+     "n_full_pool": 23,
+     "projected_human_share": 0.5652173913043478
+    },
+    {
+     "review_id": "PMC13574621",
+     "n_pos": 17,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 192,
+     "projected_human_share": 0.5494791666666666
+    },
+    {
+     "review_id": "PMC13718292",
+     "n_pos": 5,
+     "n_neg_sampled": 10,
+     "missed": 0,
+     "spec": 0.2,
+     "n_full_pool": 15,
+     "projected_human_share": 0.9333333333333333
+    },
+    {
+     "review_id": "PMC13760232",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.9333333333333333,
+     "n_full_pool": 1262,
+     "projected_human_share": 0.07860538827258319
+    },
+    {
+     "review_id": "PMC13762694",
+     "n_pos": 13,
+     "n_neg_sampled": 1,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 14,
+     "projected_human_share": 1.0714285714285714
+    }
+   ],
+   "pooled_recall": 0.9603174603174603,
+   "pooled_specificity": 0.7519181585677749,
+   "macro_recall": 0.9577350889850891,
+   "includes_missed": 10,
+   "includes": 252,
+   "projected_human_share_pooled": 0.12889257694628847,
+   "reviews_with_recall_ge_095": 16
+  },
+  "A_reg_trunc": {
+   "thr": 25,
+   "n_scored": 1034,
+   "n_expected": 1034,
+   "reviews": [
+    {
+     "review_id": "CD003331_pub6",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.4166666666666667,
+     "n_full_pool": 334,
+     "projected_human_share": 0.6112774451097804
+    },
+    {
+     "review_id": "CD009752_pub3",
+     "n_pos": 5,
+     "n_neg_sampled": 6,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 11,
+     "projected_human_share": 0.8181818181818182
+    },
+    {
+     "review_id": "CD011197_pub3",
+     "n_pos": 9,
+     "n_neg_sampled": 13,
+     "missed": 1,
+     "spec": 0.23076923076923078,
+     "n_full_pool": 22,
+     "projected_human_share": 0.8636363636363636
+    },
+    {
+     "review_id": "CD014808_pub2",
+     "n_pos": 8,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 11,
+     "projected_human_share": 1.0909090909090908
+    },
+    {
+     "review_id": "PMC12550003",
+     "n_pos": 6,
+     "n_neg_sampled": 8,
+     "missed": 0,
+     "spec": 0.5,
+     "n_full_pool": 14,
+     "projected_human_share": 0.7857142857142857
+    },
+    {
+     "review_id": "PMC12604377",
+     "n_pos": 20,
+     "n_neg_sampled": 13,
+     "missed": 0,
+     "spec": 0.15384615384615385,
+     "n_full_pool": 33,
+     "projected_human_share": 0.9696969696969697
+    },
+    {
+     "review_id": "PMC12604903",
+     "n_pos": 11,
+     "n_neg_sampled": 15,
+     "missed": 1,
+     "spec": 0.4,
+     "n_full_pool": 26,
+     "projected_human_share": 0.7692307692307693
+    },
+    {
+     "review_id": "PMC12663531",
+     "n_pos": 10,
+     "n_neg_sampled": 10,
+     "missed": 1,
+     "spec": 0.1,
+     "n_full_pool": 20,
+     "projected_human_share": 0.95
+    },
+    {
+     "review_id": "PMC12751766",
+     "n_pos": 12,
+     "n_neg_sampled": 14,
+     "missed": 2,
+     "spec": 0.42857142857142855,
+     "n_full_pool": 26,
+     "projected_human_share": 0.7307692307692307
+    },
+    {
+     "review_id": "PMC12849425",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8666666666666667,
+     "n_full_pool": 1215,
+     "projected_human_share": 0.1422222222222222
+    },
+    {
+     "review_id": "PMC13033078",
+     "n_pos": 5,
+     "n_neg_sampled": 11,
+     "missed": 0,
+     "spec": 0.36363636363636365,
+     "n_full_pool": 16,
+     "projected_human_share": 0.8125
+    },
+    {
+     "review_id": "PMC13056668",
+     "n_pos": 7,
+     "n_neg_sampled": 3,
+     "missed": 0,
+     "spec": 0.6666666666666666,
+     "n_full_pool": 10,
+     "projected_human_share": 0.9
+    },
+    {
+     "review_id": "PMC13134098",
+     "n_pos": 10,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.95,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.059920634920634964
+    },
+    {
+     "review_id": "PMC13209865",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1509,
+     "projected_human_share": 0.008614976805831677
+    },
+    {
+     "review_id": "PMC13276276",
+     "n_pos": 6,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.7666666666666667,
+     "n_full_pool": 296,
+     "projected_human_share": 0.25225225225225223
+    },
+    {
+     "review_id": "PMC13374707",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.8,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.21047619047619043
+    },
+    {
+     "review_id": "PMC13418259",
+     "n_pos": 9,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 1.0,
+     "n_full_pool": 1260,
+     "projected_human_share": 0.009523809523809525
+    },
+    {
+     "review_id": "PMC13487462",
+     "n_pos": 5,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.8833333333333333,
+     "n_full_pool": 918,
+     "projected_human_share": 0.12365649963689182
+    },
+    {
+     "review_id": "PMC13511761",
+     "n_pos": 20,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.48333333333333334,
+     "n_full_pool": 195,
+     "projected_human_share": 0.5713675213675213
+    },
+    {
+     "review_id": "PMC13570228",
+     "n_pos": 8,
+     "n_neg_sampled": 15,
+     "missed": 0,
+     "spec": 0.26666666666666666,
+     "n_full_pool": 23,
+     "projected_human_share": 0.8695652173913043
+    },
+    {
+     "review_id": "PMC13574621",
+     "n_pos": 17,
+     "n_neg_sampled": 60,
+     "missed": 0,
+     "spec": 0.4666666666666667,
+     "n_full_pool": 192,
+     "projected_human_share": 0.579861111111111
+    },
+    {
+     "review_id": "PMC13718292",
+     "n_pos": 5,
+     "n_neg_sampled": 10,
+     "missed": 0,
+     "spec": 0.2,
+     "n_full_pool": 15,
+     "projected_human_share": 0.9333333333333333
+    },
+    {
+     "review_id": "PMC13760232",
+     "n_pos": 14,
+     "n_neg_sampled": 60,
+     "missed": 1,
+     "spec": 0.9166666666666666,
+     "n_full_pool": 1262,
+     "projected_human_share": 0.09508716323296358
+    },
+    {
+     "review_id": "PMC13762694",
+     "n_pos": 13,
+     "n_neg_sampled": 1,
+     "missed": 0,
+     "spec": 0.0,
+     "n_full_pool": 14,
+     "projected_human_share": 1.0714285714285714
+    }
+   ],
+   "pooled_recall": 0.9722222222222222,
+   "pooled_specificity": 0.7033248081841432,
+   "macro_recall": 0.9745189995189995,
+   "includes_missed": 7,
+   "includes": 252,
+   "projected_human_share_pooled": 0.14942667471333734,
+   "reviews_with_recall_ge_095": 18
+  },
+  "B_reg": {
+   "records": 2682,
+   "includes": 267,
+   "negatives": 2415,
+   "thr": 25,
+   "includes_missed": 6,
+   "recall_pooled": 0.9775280898876404,
+   "recall_ci95": [
+    0.9518484063914903,
+    0.9896613173732489
+   ],
+   "recall_macro": 0.9823021885521886,
+   "spec_pooled": 0.9908902691511388,
+   "spec_ci95": [
+    0.9862448803202294,
+    0.9939763958476685
+   ],
+   "spec_macro": 0.9908513892445695,
+   "reviews": 24,
+   "reviews_recall_ge_95": 20,
+   "human_reads_per_1000": 30.47809802963683,
+   "minutes_20s": 10.159366009878942,
+   "minutes_30s": 15.239049014818415,
+   "minutes_60s": 30.47809802963683,
+   "per_review_human_reads_per_1000": {
+    "median": 30.23380867498511,
+    "p25": 22.0,
+    "p75": 32.89301503094603,
+    "max": 62.8333333333333
+   },
+   "success_one_hour": true,
+   "success_99_recall": false
+  },
+  "A_batches_first": [
+   5,
+   35
+  ],
+  "A_batches_second": [
+   2,
+   35
+  ],
+  "C_top_miss": [
+   "CD005566_pub4",
+   9
+  ],
+  "B_corr": {
+   "records": 2682,
+   "distinct": 2582,
+   "includes": 267,
+   "tp": 262,
+   "fn": 5,
+   "fp": 20,
+   "tn": 2395,
+   "neg": 2415,
+   "recall": 98.12734082397004,
+   "ci": [
+    95.69193564942702,
+    99.19752516707138
+   ],
+   "spec": 99.17184265010351,
+   "spec_ci": [
+    98.72424839135407,
+    99.46325336820429
+   ],
+   "macro": 98.64688552188552,
+   "ge95": 21,
+   "reviews": 24,
+   "cochrane": 4,
+   "inc_med": 9.0,
+   "inc_min": 5,
+   "inc_max": 33,
+   "rec_med": 112.5,
+   "rec_min": 87,
+   "rec_max": 130,
+   "reads": 29.741410193779565,
+   "reads_med": 26.11616161616159,
+   "reads_max": 54.30769230769231
+  },
+  "bulk": {
+   "batches": 39,
+   "of": 77,
+   "records": 1119,
+   "includes": 1,
+   "others": 1297,
+   "spec": 98.4579799537394,
+   "reads": 36.73726461814795
+  },
+  "C": {
+   "records": 2328,
+   "distinct": 2309,
+   "includes": 179,
+   "tp": 164,
+   "fn": 15,
+   "fp": 35,
+   "tn": 2114,
+   "neg": 2149,
+   "recall": 91.62011173184358,
+   "ci": [
+    86.63530180362893,
+    94.85606285274997
+   ],
+   "spec": 98.37133550488599,
+   "spec_ci": [
+    97.7434236604904,
+    98.82662293645377
+   ],
+   "macro": 93.37254901960786,
+   "ge95": 15,
+   "reviews": 20,
+   "cochrane": 3,
+   "inc_med": 7.0,
+   "inc_min": 5,
+   "inc_max": 30,
+   "rec_med": 117.0,
+   "rec_min": 95,
+   "rec_max": 142,
+   "reads": 36.28493439848599
+  },
+  "C3": {
+   "records": 2328,
+   "distinct": 2309,
+   "includes": 179,
+   "tp": 166,
+   "fn": 13,
+   "fp": 44,
+   "tn": 2105,
+   "neg": 2149,
+   "recall": 92.73743016759776,
+   "ci": [
+    87.97215338526705,
+    95.70689891289383
+   ],
+   "spec": 97.95253606328525,
+   "spec_ci": [
+    97.26266678185405,
+    98.47127551554945
+   ],
+   "macro": 94.66666666666667,
+   "ge95": 16,
+   "reviews": 20,
+   "cochrane": 3,
+   "inc_med": 7.0,
+   "inc_min": 5,
+   "inc_max": 30,
+   "rec_med": 117.0,
+   "rec_min": 95,
+   "rec_max": 142,
+   "reads": 40.612632613324045
+  },
+  "D": {
+   "records": 2853,
+   "distinct": 2833,
+   "includes": 320,
+   "tp": 317,
+   "fn": 3,
+   "fp": 27,
+   "tn": 2506,
+   "neg": 2533,
+   "recall": 99.0625,
+   "ci": [
+    97.2803625176983,
+    99.68066312883468
+   ],
+   "spec": 98.93407027240427,
+   "spec_ci": [
+    98.45354684347659,
+    99.26639506780063
+   ],
+   "macro": 99.12280701754386,
+   "ge95": 22,
+   "reviews": 25,
+   "cochrane": 0,
+   "inc_med": 9.0,
+   "inc_min": 5,
+   "inc_max": 40,
+   "rec_med": 116.0,
+   "rec_min": 92,
+   "rec_max": 137,
+   "reads": 32.25861133043813
+  },
+  "E": {
+   "records": 1004,
+   "distinct": 1002,
+   "includes": 83,
+   "tp": 82,
+   "fn": 1,
+   "fp": 144,
+   "tn": 777,
+   "neg": 921,
+   "recall": 98.79518072289157,
+   "ci": [
+    93.48641926452311,
+    99.78700225954329
+   ],
+   "spec": 84.36482084690553,
+   "spec_ci": [
+    81.87702915367741,
+    86.5671343211832
+   ],
+   "macro": 97.61904761904762,
+   "ge95": 6,
+   "reviews": 7,
+   "cochrane": 0,
+   "inc_med": 7.0,
+   "inc_min": 5,
+   "inc_max": 40,
+   "rec_med": 151.0,
+   "rec_min": 103,
+   "rec_max": 170,
+   "reads": 174.9837918449041
+  },
+  "C_union": {
+   "missed": 13,
+   "recall": 0.9273743016759777,
+   "recall_ci95": [
+    0.8797,
+    0.9571
+   ],
+   "specificity": 0.9776640297812936,
+   "spec_ci95": [
+    0.9705,
+    0.9831
+   ],
+   "macro_recall": 0.9466666666666667,
+   "reviews_recall_ge_95": 16,
+   "human_reads_per_1000": 42.4367368478518,
+   "minutes_20s": 14.145578949283932,
+   "minutes_30s": 21.2183684239259,
+   "minutes_60s": 42.4367368478518,
+   "success_99_and_1h": false
+  },
+  "C_reg_check": [
+   15,
+   13
+  ],
+  "D_reg_missed": 3,
+  "D_pooled": {
+   "includes": 754,
+   "missed": 14,
+   "recall": 0.9814323607427056,
+   "ci95": [
+    0.9691,
+    0.9889
+   ],
+   "ci": [
+    96.90760496011681,
+    98.89079607638764
+   ]
+  },
+  "D_missed_pmids": [
+   "24664189",
+   "29766750",
+   "29963733"
+  ],
+  "E_reg_missed": 1,
+  "E_time": {
+   "minutes": [
+    10.300747967479673,
+    33.418730158730156,
+    56.895702127659575,
+    70.44078959810876,
+    131.47739240506334,
+    153.98284210526333,
+    180.14507526881727
+   ],
+   "hits": [
+    256,
+    390,
+    801,
+    1516,
+    2147,
+    3349,
+    8369
+   ],
+   "median": 70.44078959810876,
+   "within20": 3,
+   "within30": 2,
+   "per": [
+    [
+     "PMC12662640",
+     8369,
+     153.98284210526333
+    ],
+    [
+     "PMC13186259",
+     1516,
+     180.14507526881727
+    ],
+    [
+     "PMC13193506",
+     390,
+     33.418730158730156
+    ],
+    [
+     "PMC13220381",
+     3349,
+     131.47739240506334
+    ],
+    [
+     "PMC13341816",
+     2147,
+     70.44078959810876
+    ],
+    [
+     "PMC13418259",
+     801,
+     56.895702127659575
+    ],
+    [
+     "PMC13476264",
+     256,
+     10.300747967479673
+    ]
+   ]
+  },
+  "C_by_source": {
+   "pmc": [
+    133,
+    137
+   ],
+   "cochrane": [
+    31,
+    42
+   ]
+  },
+  "pool_all": {
+   "tp": 825,
+   "n": 849,
+   "pct": 97.17314487632508,
+   "ci": [
+    95.82820670125227,
+    98.09311849448828
+   ],
+   "boot": [
+    94.73011430225985,
+    98.91304347826086
+   ],
+   "reviews": 72
+  },
+  "pool_pmc": {
+   "tp": 741,
+   "n": 752,
+   "pct": 98.5372340425532,
+   "ci": [
+    97.39981543405199,
+    99.18128519523299
+   ],
+   "boot": [
+    97.4539860719466,
+    99.40334128878283
+   ],
+   "reviews": 65
+  },
+  "pool_distinct": {
+   "tp": 705,
+   "n": 729,
+   "pct": 96.70781893004116,
+   "ci": [
+    95.14812556243103,
+    97.77783976703687
+   ],
+   "shared_rows": 86,
+   "miss_any": 24,
+   "miss_all": 24
+  },
+  "pool_all_regB": {
+   "tp": 824,
+   "n": 849,
+   "pct": 97.05535924617196,
+   "ci": [
+    95.68918768483891,
+    97.99762733563138
+   ]
+  },
+  "dev": [
+   {
+    "name": "llm_dev",
+    "records": 586,
+    "includes": 103,
+    "reviews": 8,
+    "diffs": 0,
+    "spec_diff": 0.0,
+    "shared": 0
+   },
+   {
+    "name": "llm_dev_v2",
+    "records": 586,
+    "includes": 103,
+    "reviews": 8,
+    "diffs": 0,
+    "spec_diff": 0.0,
+    "shared": 0
+   },
+   {
+    "name": "pool_dev",
+    "records": 1434,
+    "includes": 50,
+    "reviews": 4,
+    "diffs": 0,
+    "spec_diff": 0.0007225433526011349,
+    "shared": 3
+   }
+  ],
+  "per_review": [
+   [
+    "CD003331_pub6",
+    "20/20",
+    "26/60",
+    "20/20",
+    "26/60",
+    "32/33",
+    "96/97",
+    "32/33",
+    "96/97"
+   ],
+   [
+    "CD009752_pub3",
+    "5/5",
+    "3/6",
+    "5/5",
+    "3/6",
+    "5/5",
+    "113/115",
+    "5/5",
+    "113/115"
+   ],
+   [
+    "CD011197_pub3",
+    "8/9",
+    "3/13",
+    "8/9",
+    "2/13",
+    "8/9",
+    "105/105",
+    "8/9",
+    "105/105"
+   ],
+   [
+    "CD014808_pub2",
+    "8/8",
+    "0/3",
+    "8/8",
+    "0/3",
+    "8/8",
+    "79/79",
+    "8/8",
+    "79/79"
+   ],
+   [
+    "PMC12550003",
+    "6/6",
+    "4/8",
+    "6/6",
+    "4/8",
+    "6/6",
+    "108/108",
+    "6/6",
+    "108/108"
+   ],
+   [
+    "PMC12604377",
+    "18/20",
+    "6/13",
+    "20/20",
+    "1/13",
+    "18/20",
+    "101/101",
+    "18/20",
+    "101/101"
+   ],
+   [
+    "PMC12604903",
+    "10/11",
+    "2/15",
+    "11/11",
+    "4/15",
+    "11/11",
+    "109/109",
+    "11/11",
+    "109/109"
+   ],
+   [
+    "PMC12663531",
+    "9/10",
+    "6/10",
+    "10/10",
+    "6/10",
+    "9/10",
+    "110/110",
+    "10/10",
+    "110/110"
+   ],
+   [
+    "PMC12751766",
+    "11/12",
+    "3/14",
+    "11/12",
+    "2/14",
+    "11/12",
+    "98/99",
+    "11/12",
+    "98/99"
+   ],
+   [
+    "PMC12849425",
+    "9/9",
+    "52/60",
+    "9/9",
+    "52/60",
+    "9/9",
+    "101/102",
+    "9/9",
+    "101/102"
+   ],
+   [
+    "PMC13033078",
+    "5/5",
+    "6/11",
+    "5/5",
+    "5/11",
+    "5/5",
+    "99/99",
+    "5/5",
+    "99/99"
+   ],
+   [
+    "PMC13056668",
+    "7/7",
+    "2/3",
+    "7/7",
+    "2/3",
+    "7/7",
+    "118/119",
+    "7/7",
+    "118/119"
+   ],
+   [
+    "PMC13134098",
+    "10/10",
+    "58/60",
+    "10/10",
+    "58/60",
+    "10/10",
+    "91/91",
+    "10/10",
+    "91/91"
+   ],
+   [
+    "PMC13209865",
+    "9/9",
+    "60/60",
+    "9/9",
+    "60/60",
+    "9/9",
+    "95/96",
+    "9/9",
+    "95/96"
+   ],
+   [
+    "PMC13276276",
+    "6/6",
+    "46/60",
+    "6/6",
+    "46/60",
+    "6/6",
+    "101/102",
+    "6/6",
+    "102/102"
+   ],
+   [
+    "PMC13374707",
+    "14/14",
+    "49/60",
+    "14/14",
+    "49/60",
+    "14/14",
+    "86/87",
+    "14/14",
+    "86/87"
+   ],
+   [
+    "PMC13418259",
+    "9/9",
+    "60/60",
+    "9/9",
+    "60/60",
+    "9/9",
+    "85/85",
+    "9/9",
+    "85/85"
+   ],
+   [
+    "PMC13487462",
+    "4/5",
+    "51/60",
+    "5/5",
+    "52/60",
+    "5/5",
+    "115/117",
+    "5/5",
+    "115/117"
+   ],
+   [
+    "PMC13511761",
+    "20/20",
+    "19/60",
+    "20/20",
+    "19/60",
+    "22/22",
+    "92/96",
+    "22/22",
+    "93/96"
+   ],
+   [
+    "PMC13570228",
+    "8/8",
+    "9/15",
+    "8/8",
+    "9/15",
+    "8/8",
+    "88/91",
+    "8/8",
+    "88/91"
+   ],
+   [
+    "PMC13574621",
+    "17/17",
+    "21/60",
+    "17/17",
+    "11/60",
+    "17/17",
+    "100/103",
+    "17/17",
+    "100/103"
+   ],
+   [
+    "PMC13718292",
+    "5/5",
+    "2/10",
+    "5/5",
+    "2/10",
+    "5/5",
+    "121/121",
+    "5/5",
+    "121/121"
+   ],
+   [
+    "PMC13760232",
+    "13/14",
+    "56/60",
+    "14/14",
+    "54/60",
+    "14/14",
+    "92/92",
+    "14/14",
+    "92/92"
+   ],
+   [
+    "PMC13762694",
+    "13/13",
+    "0/1",
+    "13/13",
+    "0/1",
+    "13/13",
+    "90/91",
+    "13/13",
+    "90/91"
+   ]
+  ],
+  "lexical": {
+   "excluded": 2,
+   "records": 9942,
+   "missed": 0,
+   "includes": 267
+  },
+  "AI": {
+   "records": 1744,
+   "included": {
+    "n": 177,
+    "kept": 175,
+    "share": 0.9887005649717514,
+    "ci95": [
+     0.9691358024691358,
+     1.0
+    ],
+    "paper": 0.9689,
+    "reviews_with_any": 35,
+    "reviews_keeping_all": 33
+   },
+   "excluded_after_full_text": {
+    "n": 676,
+    "kept": 271,
+    "share": 0.40088757396449703,
+    "ci95": [
+     0.3113666139818307,
+     0.4985251821967725
+    ],
+    "paper": 0.7564,
+    "reviews_with_any": 39,
+    "reviews_keeping_all": 3
+   },
+   "other_cited": {
+    "n": 891,
+    "kept": 32,
+    "share": 0.03591470258136925,
+    "ci95": [
+     0.01525012979439146,
+     0.060891076493388326
+    ],
+    "paper": 0.068,
+    "reviews_with_any": 40,
+    "reviews_keeping_all": 1
+   },
+   "reviews": 40
+  },
+  "AK": {
+   "records": 1740,
+   "included": {
+    "n": 158,
+    "kept": 155,
+    "share": 0.9810126582278481,
+    "ci95": [
+     0.9558823529411765,
+     1.0
+    ],
+    "paper": 0.9689,
+    "reviews_with_any": 37,
+    "reviews_keeping_all": 34
+   },
+   "excluded_after_full_text": {
+    "n": 598,
+    "kept": 297,
+    "share": 0.49665551839464883,
+    "ci95": [
+     0.3970577260755048,
+     0.6014427319477831
+    ],
+    "paper": 0.7564,
+    "reviews_with_any": 39,
+    "reviews_keeping_all": 7
+   },
+   "other_cited": {
+    "n": 984,
+    "kept": 70,
+    "share": 0.07113821138211382,
+    "ci95": [
+     0.04886598807783152,
+     0.09906268505246317
+    ],
+    "paper": 0.068,
+    "reviews_with_any": 40,
+    "reviews_keeping_all": 0
+   }
+  },
+  "AIAK": {
+   "records": 3484,
+   "included": {
+    "n": 335,
+    "kept": 330,
+    "share": 0.9850746268656716,
+    "ci95": [
+     0.970198451156697,
+     0.9969233128834356
+    ],
+    "paper": 0.9689,
+    "reviews_with_any": 72,
+    "reviews_keeping_all": 67
+   },
+   "excluded_after_full_text": {
+    "n": 1274,
+    "kept": 568,
+    "share": 0.44583987441130296,
+    "ci95": [
+     0.37302925853233176,
+     0.5190865957869634
+    ],
+    "paper": 0.7564,
+    "reviews_with_any": 78,
+    "reviews_keeping_all": 10
+   },
+   "other_cited": {
+    "n": 1875,
+    "kept": 102,
+    "share": 0.0544,
+    "ci95": [
+     0.037908462403682064,
+     0.07266822679512484
+    ],
+    "paper": 0.068,
+    "reviews_with_any": 80,
+    "reviews_keeping_all": 1
+   }
+  },
+  "U": {
+   "batches": 28,
+   "records": 885,
+   "includes": 155,
+   "includes_lost": 3,
+   "recall": 0.9806,
+   "recall_lower95": 0.9507,
+   "A_only_recall": 0.871,
+   "B_only_recall": 0.9806,
+   "pool_share": 0.5017,
+   "pool_noninclude_read_share": 0.3299,
+   "real_search_pooled": {
+    "hits": 19329,
+    "reads": 6195,
+    "share": 0.3205,
+    "noninclude_share": 0.3126,
+    "reads_per_include": 40.8
+   }
+  },
+  "W": {
+   "band_records": 186,
+   "band_includes": 33,
+   "C_excluded": 138,
+   "C_excluded_includes": 2,
+   "additional_includes_lost": 2,
+   "bar1_zero_additional_loss": false,
+   "pool_share_U": 0.5017,
+   "pool_share_W": 0.3458,
+   "real_share_W": 0.1512,
+   "real_noninclude_share_W": 0.1434,
+   "reads_per_include_W": 19.5
+  },
+  "X": {
+   "evidence_records": 311,
+   "evidence_includes": 128,
+   "D_excluded": 65,
+   "D_excluded_includes": 1,
+   "additional_includes_lost": 1,
+   "bar1_zero_additional_loss": false,
+   "pool_share_U": 0.5017,
+   "pool_share_X": 0.4282,
+   "real_share_X": 0.2421,
+   "real_noninclude_share_X": 0.2343,
+   "reads_per_include_X": 31.0
+  },
+  "Y": {
+   "reviewed_records": 444,
+   "reviewed_includes": 152,
+   "E_excluded": 126,
+   "E_excluded_includes": 2,
+   "additional_includes_lost": 2,
+   "bar1_zero_additional_loss": false,
+   "pool_share_U": 0.5017,
+   "pool_share_Y": 0.3593,
+   "real_share_Y": 0.1336,
+   "real_noninclude_share_Y": 0.1258,
+   "reads_per_include_Y": 17.2
+  },
+  "aa_file": {
+   "records": 354,
+   "includes": 32,
+   "hits": 16386,
+   "recall75": 62.5
+  },
+  "ab": {
+   "recall": 62.5,
+   "share": 2.2987100324020298
+  },
+  "ad": {
+   "targets": 24,
+   "with_prior": 15,
+   "extracted_dates": 15,
+   "fallback_dates": 0,
+   "includes_in_targets_with_prior": 153,
+   "covered": 60,
+   "new_after": 29,
+   "missed_before": 64,
+   "recoverable_share": 0.5817,
+   "hits_after_share_pooled": 0.349,
+   "bar1_recoverable_ge_0.98": false,
+   "bar2_hits_after_le_0.50": true
+  },
+  "al": {
+   "scored": 258,
+   "D_excluded": 95,
+   "D_excluded_includes": 3,
+   "lost_includes_not_flagged": 3,
+   "U": {
+    "kept": 416,
+    "pool_share": 0.44587352625937837,
+    "includes_kept": 99,
+    "reads_per_include": 4.202020202020202
+   },
+   "X": {
+    "kept": 321,
+    "pool_share": 0.3440514469453376,
+    "includes_kept": 96,
+    "reads_per_include": 3.34375
+   },
+   "relative_fall_in_share": 0.2283653846153846,
+   "pool_includes": 99,
+   "by_tier": {
+    "methods": {
+     "records": 73,
+     "includes": 8,
+     "excluded": 37,
+     "excluded_includes": 0
+    },
+    "registry": {
+     "records": 128,
+     "includes": 48,
+     "excluded": 41,
+     "excluded_includes": 2
+    },
+    "registry+methods": {
+     "records": 57,
+     "includes": 13,
+     "excluded": 17,
+     "excluded_includes": 1
+    }
+   },
+   "adopted": false
+  },
+  "wilson_n_for_99": 381
+ },
+ "heads": {
+  "screener": "217aba7"
+ }
+}

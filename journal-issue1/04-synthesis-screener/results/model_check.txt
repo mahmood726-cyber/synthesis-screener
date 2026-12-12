@@ -1,0 +1,4 @@
+Model identifiers counted in the local Claude Code session records of the screener project session 90a43036 (main and sub-agent files), 12 December 2026. Counts are log lines, not records screened.
+     70 "model":"claude-haiku-5-5"
+    980 "model":"claude-opus-5-5"
+  12020 "model":"claude-sonnet-5-5"

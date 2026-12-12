@@ -8,22 +8,14 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from cardiotitan.runscores import load_run_scores  # noqa: E402
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 AUDIT = 0.002
 
 
-def load_scores(d, patterns):
-    sc = {}
-    for pat in patterns:
-        for f in sorted(glob.glob(str(Path(d) / pat))):
-            for k, v in json.load(open(f, encoding="utf-8")).items():
-                sc[str(k)] = float(v[0] if isinstance(v, list) else v)
-    return sc
-
-
 def evaluate(key, sc, thr, full_n):
-    k = key[key.pmid.isin(sc)].copy()
-    k["s"] = k.pmid.map(sc)
+    k = key.merge(sc, on=["rid", "pmid"])              # sc: (rid, pmid, s); one PMID can be scored once per review
     out = dict(thr=thr, n_scored=len(k), n_expected=len(key), reviews=[])
     tot_h = tot_n = 0.0
     for rid, g in k.groupby("rid"):
@@ -51,9 +43,8 @@ def main(d):
     key = pd.read_csv(Path(d) / "key_DO_NOT_READ.csv", dtype={"pmid": str})
     corpus = pd.read_parquet(ROOT / "data/processed/corpus.parquet", columns=["review_id", "pmid"])
     full_n = corpus.groupby("review_id").size().to_dict()
-    faithful = load_scores(d, ["out_*.json"])
-    trunc = dict(faithful)
-    trunc.update(load_scores(d, ["trunc_out_*.json"]))   # replace batches 14-23 with the original truncated outputs
+    faithful = load_run_scores(d, key)
+    trunc = load_run_scores(d, key, override_prefix="trunc_")   # replace batches 14-23 with the original truncated outputs
     res = {}
     for name, sc in (("faithful_primary", faithful), ("truncated_disclosed", trunc)):
         res[name] = {f"thr{t}": evaluate(key, sc, t, full_n) for t in (25, 30)}

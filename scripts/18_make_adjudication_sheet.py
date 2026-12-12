@@ -8,16 +8,15 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from cardiotitan.runscores import load_run_scores  # noqa: E402
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 
 def main(d):
     d = Path(d)
     key = pd.read_csv(d / "key_DO_NOT_READ.csv", dtype={"pmid": str})
-    sc = {}
-    for f in sorted(glob.glob(str(d / "out_*.json"))):
-        sc.update({k: float(v[0]) for k, v in json.load(open(f, encoding="utf-8")).items()})
-    key["s"] = key.pmid.map(sc)
+    key = key.merge(load_run_scores(d, key), on=["rid", "pmid"], how="left")
     # file -> review mapping: the review whose pmid set contains every record of the batch
     by_rid = key.groupby("rid")["pmid"].apply(set).to_dict()
     recs, crit = {}, {}

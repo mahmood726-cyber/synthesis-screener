@@ -1,11 +1,13 @@
 # How Synthesis Screener compares (honest, 2026-12-03)
 
+**Correction (12 December 2026).** Runs A and B were scored by matching on PMID alone. Re-scored on review and PMID (post hoc), run A recall is **99.2%** (registered 96.8%) and run B **98.1%** (registered 97.75%). The figures in the comparison table, "Reading it", caveat 2 and the run B table are corrected below. The threshold tables and other passages that derive from runs A or B were computed with the faulty matching and have **not** been recomputed. The original goal (99% recall with at most 1-3% of records read by a human) is **still not met**. See the README and `journal-issue1/04-synthesis-screener/`.
+
 **Workflow evaluated:** AI first pass auto-excludes records scoring below 25; a human second reviewer screens only the records the AI passes.
 All Synthesis Screener numbers are from the one pre-registered sealed run (24 cardiology reviews, 1,034 sampled records, 252 included trials). Caveats at the bottom.
 
 | System / setting | Recall (sensitivity) | Specificity / workload | Notes & source |
 |---|---|---|---|
-| **Synthesis Screener Claude screener, 1st pass + human on AI-includes** | **96.8%** pooled (8/252 missed); true value plausibly 96.8-98.4% | **69.6%** of negatives excluded; **~15%** of all records reach a human (projected at real pool sizes) | proxy pools, noisy labels; goal of 99% not met |
+| **Synthesis Screener Claude screener, 1st pass + human on AI-includes** | **99.2%** pooled (2/252 missed; registered 96.8%) | **67.4%** of negatives excluded; **~16%** of all records reach a human (projected at real pool sizes) | proxy pools, noisy labels; goal of 99% not met |
 | Synthesis Screener lexical + MedCPT model | 100% but only because it excludes ~nothing | 0.02% excluded | not useful alone |
 | TITAN-SR (BERT ensemble) | ~99% (threshold choice) | **median specificity ~90.2% at 99% recall** over 3,434 test reviews; AUC 0.976 (unverified, snippet-level) | [PubMed 42767575](https://pubmed.ncbi.nlm.nih.gov/42767575/); different, larger, real search pools, general medicine |
 | Single human reviewer | **86.6%** (13% missed) in a crowd RCT; ~9-11% missed retrospectively; pooled median 5% missed (range 0-58%) | ~100% of records screened by that person | [Gartlehner 2020 via RTI](https://www.rti.org/publication/single-reviewer-abstract-screening-missed-13-percent-relevant-studies), [Waffenschmidt 2019](https://link.springer.com/article/10.1186/s12874-019-0782-0) |
@@ -14,14 +16,14 @@ All Synthesis Screener numbers are from the one pre-registered sealed run (24 ca
 | Hybrid ML/LLM and small trained LM (literature) | 95.3% (hybrid); >95% avg (small LM) | 95% / >70% specificity | [TUM thesis](https://www.cs.cit.tum.de/fileadmin/w00cfj/sebis/_my_direct_uploads/260128_Salonico_Thesis.pdf), [dataset paper PMC12527522](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12527522/) |
 
 ## Reading it
-- **Against humans:** a first-pass recall of 96.8% sits above single-reviewer screening (86.6%, or 91-95% in other studies) and just under dual screening (97.5%), while the second reviewer only reads about 15% of the records. That is the defensible claim. It is *not* "99% screened by AI".
-- **Against TITAN-SR:** on its own published numbers (about 90% specificity at 99% recall) TITAN-SR is better than Synthesis Screener (about 70% specificity at 96.8% recall). The two are not directly comparable (different pools, labels, and reviews), but nothing here shows Synthesis Screener beats it.
-- **Against other LLM screeners:** Synthesis Screener is in the same class (recall mid-90s). It did not reach the 99% that the literature says is rarely met.
+- **Against humans:** a first-pass recall of 99.2% (corrected, post hoc) is above the single-reviewer figures (86.6%, or 91-95% in other studies) and the dual-screening figure (97.5%), which come from other reviews, while the second reviewer only reads about 16% of the records. It is *not* "99% screened by AI".
+- **Against TITAN-SR:** on its own published numbers (about 90% specificity at 99% recall) TITAN-SR is better than Synthesis Screener (about 67% specificity at 99.2% recall). The two are not directly comparable (different pools, labels, and reviews), but nothing here shows Synthesis Screener beats it.
+- **Against other LLM screeners:** 99% recall is not demonstrated: run A's corrected point estimate is 99.2%, but its lower 95% limit is 97.2%.
 - **What is distinctive:** cardiology-only scope, a stored universe of 24,898 CT.gov interventional RCTs with PICO, and a pre-registered, leakage-guarded evaluation.
 
 ## Caveats
 1. Negatives are topical PubMed pools, not real search results; they contain unlabeled eligible trials, so specificity is a lower bound.
-2. Positives came from meta-analysis tables and author-year matches. Of the 8 "missed" includes, 4 are confirmed in their review's own characteristics table (real misses); 3 belong to reviews with no such table (unverified); 1 is a Cochrane author-year match.
+2. Positives came from meta-analysis tables and author-year matches. Of the 8 includes "missed" under the registered scoring (2 after correction; this breakdown was not redone), 4 are confirmed in their review's own characteristics table (real misses); 3 belong to reviews with no such table (unverified); 1 is a Cochrane author-year match.
 3. Human share is projected, not measured on real search results. The sealed set is 24 reviews / 13 clusters, below the pre-registered bar of 30. The Cohen gold pools were never scored.
 4. Human miss rates come from other review types and reviewers; they are context, not a head-to-head with Synthesis Screener.
 5. The TITAN-SR figures are from snippets and are unverified.
@@ -52,7 +54,7 @@ I could not open RAISE papers 2 and 3 (building/evaluating and selecting/using t
 - Therefore a design with **no human** (pure 99%-AI screening) does not fit current RAISE/Cochrane positions, whatever its accuracy.
 - Where Synthesis Screener stands: human second review of AI-passed records (oversight: yes); full reporting via the pre-registration and sealed-run report (transparency: yes);
   validation on held-out reviews (partial: 24 reviews, proxy negatives, no real search pools, no clinician adjudication); a 0.2% audit sample is too small to validate misses.
-- A cited review of AI screening reported incorrect inclusion decisions of 0-29% (median 10%); Synthesis Screener's measured miss rate (3.2% of includes) is within that range.
+- A cited review of AI screening reported incorrect inclusion decisions of 0-29% (median 10%); Synthesis Screener's measured miss rate (0.8% of includes in run A after correction; registered 3.2%) is within that range.
 
 ## Target implied by the user's search sizes (user, 2026-12-03: cardiology searches run 100-5,000 records, usually ~1,000; total human work < 1 hour)
 Human budget = 3,600 s / (20-30 s per record) = 120-180 records. For a typical 1,000-record search (~20 includes):
@@ -70,16 +72,16 @@ So the v2 screener's concrete bar for the typical case is specificity >= ~84% (2
 
 | Metric | Result |
 |---|---|
-| Recall (pooled) | **97.75%** (95% CI 95.2-99.0%); 6 of 267 includes missed; macro 98.2%; 20 of 24 reviews >= 95% |
-| Specificity (pooled) | **99.1%** (95% CI 98.6-99.4%) |
+| Recall (pooled) | **98.1%** (95% CI 95.7-99.2%); 5 of 267 includes missed; macro 98.6%; 21 of 24 reviews >= 95% (registered: 97.75%, 6 missed, 98.2%, 20 of 24) |
+| Specificity (pooled) | **99.2%** (95% CI 98.7-99.5%) (registered 99.1%) |
 | Human reads per 1,000-record search (2% includes, +0.2% audit) | **~30 records**: 10 min at 20 s, 15 min at 30 s, 30 min at 60 s per record |
 | Per-review spread of human reads per 1,000 | median 30, IQR 22-33, max 63 |
 | One-hour goal (recall >= 97% and <= 60 min at 20 s) | **met** |
-| 99%-recall goal | **not met** (97.75%; the CI upper bound just reaches 99.0%) |
+| 99%-recall goal | **not met** (98.1%; registered 97.75%) |
 
 Caveats that matter:
 1. **The pools may be easier than a librarian-built search.** A broad OR of three MeSH terms returns thousands of loosely related records; a random 150-record sample is mostly off-topic, which is easy to exclude.
-   On the earlier tight *topical* pools the same screener excluded only 70% of negatives (recall 96.8%). A real focused search sits somewhere between, so ~30 human reads per 1,000 is optimistic;
+   On the earlier tight *topical* pools the same screener excluded only 67% of negatives (recall 99.2%; registered 70% and 96.8%). A real focused search sits somewhere between, so ~30 human reads per 1,000 is optimistic;
    the 4-review dev run on the same construction gave ~148 reads per 1,000 (49 min at 20 s), driven by one broad Cochrane review (statins for VTE) that excluded only 54% of negatives.
 2. **Criteria-text bug (disclosed):** in 17 of 24 sealed reviews (and 2 of 4 dev reviews) the criteria shown to the screener still contained the review's Results (effect sizes, trial counts), because the
    builder only stripped *labeled* sections and many PMC abstracts are single-line HTML. It leaks aggregate findings, not which trials were included. Fixed afterwards in `cardiotitan/criteria.py` (0 of 88 reviews now show effect sizes); effect on the result not yet quantified.

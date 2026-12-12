@@ -57,3 +57,11 @@ One drug and about 20 studies: passing cannot certify any recall level (598 stud
 ## Amendment 4 (2026-12-12, AFTER the first HF1/HF2 results; owner: take trials from forest plots, demographic tables and other parts of the papers)
 First results (kept as the pre-registered ones): B2 168/212 (79.2%, fail); B3 median 26.6% (pass); T1 64/72 (fail); T2 median 23.9% (pass).
 Second pass, post hoc and labelled as such: for the same 36 reviews, read every forest plot, characteristics/demographic table, outcome table, flow diagram and supplement figure; list each study as printed with its reference number and PubMed number from the review's reference list. Studies added this way are reported separately. Rules, queries and bars are unchanged.
+
+## HF3 (pre-registered 2026-12-12, before any ARNI review is opened or ARNI query run by us): one frozen design filter on an untouched module
+**Filter F, frozen:** the union of every term HF2's greedy cover chose on the three modules: "Randomized Controlled Trial"[pt] OR "Clinical Trial"[pt] OR random*[tiab] OR placebo[tiab] OR trial[ti]. Not adjusted again.
+**Module:** HF-04 ARNI, with the protocol's Q-broad verbatim. Q-mesh adds: sacubitril[nm] OR "sacubitril and valsartan sodium hydrate drug combination"[nm] OR "Neprilysin/antagonists and inhibitors"[Mesh] OR sacubitril[ot] OR LCZ696[ot].
+**Reference:** HF RCTs in the included lists, figures and tables of up to 12 eligible reviews (same eligibility and cap rules), ceiling at the latest review's search date.
+- F1: Q-mesh AND F retrieves every reference study that Q-mesh retrieves. F2: it holds at most 50% of Q-broad records.
+- Reported: studies missed by Q-broad and Q-mesh, studies without a PubMed number, and the same F1/F2 on the three development modules (labelled development, not evidence).
+- The protocol's anticipated ARNI trial names were seen in the protocol text; no ARNI result of the other session is known to us.

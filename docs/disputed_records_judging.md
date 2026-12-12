@@ -1,0 +1,5 @@
+# Owner judgement of disputed records: scoring rule, written 2026-12-12 before any judgement
+
+Items: every record dropped by reviewer D (AL, 3), by the HF2 tight search (8) or by the HF3 frozen filter on ARNI (2), mixed with 13 controls (reference studies the filters kept, and records reviewer D dropped or kept), shuffled with a fixed seed. The judge sees the question, title, abstract and a PubMed link only.
+Rule: a dropped record is a **real loss** if judged Eligible or Unsure; it is not if judged Not eligible. Controls are reported as agreement with the reference label.
+The original verdicts (AL failed, HF2 T1 failed, HF3 F1 failed) do not change. This is a post-result, single-judge reading; it can motivate a new pre-registered test with a fixed eligibility definition, not rescue an old one.

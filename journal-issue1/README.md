@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 04-synthesis-screener
-- **Status:** REVISED 12 Dec after AI referee (major revision); not re-reviewed
-- **Done:** Corrected run A/B recall (99.2%, 98.1%, post hoc) beside registered 96.8% and 97.75%; goal not met. Run E reused screened reviews: without the development review recall is 42/43, unused reviews only 12/13. Review results or conclusions also reached the model in some reviews of runs C, D and E (AI reading, unchecked). Includes a failed third-reviewer test whose files were not yet on GitHub when written.
-- **Open:** Re-review; human adjudication and checking of leaked text (HUMAN_STEPS.md); data deposit; journal (JATS) build; owner facts; push the third-reviewer test files.
+- **Status:** REVISED 12 Dec after AI review (major revision); fixes not yet re-reviewed
+- **Done:** Adds the later tests that had been left out: on 24 further unused reviews the first prompt kept 225 of 254 included studies (88.6%; 93.8% without three suspect batches); with two prompts 98.8% but only 61.1% of other records excluded. Goal not met. Do not quote the run A to E figures without these. Also corrects the description of the sampled record pool.
+- **Open:** Re-review; second-screener comparison withheld pending that person agreement; data deposit; owner facts.
 

@@ -8,3 +8,6 @@ fresh_B: 12 agent(s) claude-sonnet-5-5
 pmc_strict: 6 agent(s) claude-sonnet-5-5
 real_search: 3 agent(s) claude-sonnet-5-5
 heart samples (two later sessions, both samples together): 19 agent(s) claude-sonnet-5-5
+later new reviews, set 1 (u_A, u_B): 9 agent(s) claude-sonnet-5-5; prompt files read by path
+later new reviews, set 2 (u2_A, u2_B): 16 agent(s) claude-sonnet-5-5; prompt rules restated in the instructions
+later new reviews, set 3 (ab4_A, ab4_B): 9 agent(s) claude-sonnet-5-5; prompt rules restated in the instructions

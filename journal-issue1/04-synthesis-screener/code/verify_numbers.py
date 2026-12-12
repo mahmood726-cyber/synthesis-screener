@@ -142,16 +142,15 @@ RU, EN, EU = S["reuse"], S["E_nodev"], S["E_unused"]
 must(len(RU["reused"]) == 5 and len(RU["unused"]) == 2 and RU["earlier"]["PMC13186259"] == ["dev"], "run E reuse")
 must([RU["earlier"][r] for r in ("PMC13418259", "PMC13341816", "PMC12662640", "PMC13476264")] == [["A", "B"], ["C"], ["D"], ["D"]], "reuse by run")
 must(RU["held_back_before_A"] == RU["c_before"] == RU["d_before"] == 0, "no other reuse")
-c(f"five of the seven reviews in E had been screened before, one while the method was being developed. Without that one, recall in E was {f1(EN['recall'])}% ({EN['tp']} of {EN['includes']}); on the two unused reviews, {f1(EU['recall'])}% ({EU['tp']} of {EU['includes']}).", E_RAW)
+c(f"Five of the seven reviews in E had been screened before; on the other two, recall was {f1(EU['recall'])}% ({EU['tp']} of {EU['includes']}).", E_RAW)
 spec_b = [100 * B0["spec_pooled"], C["spec"], C3["spec"], D["spec"]]
 c(f"Specificity was {pc(a0tn, a0neg)}% in A, {f1(min(spec_b))}% to {f1(max(spec_b))}% in B to D and {f1(E['spec'])}% in E.", A_REG + B_REG + C3_RAW + D_RAW + E_RAW)
 c(f"corrected recall was {f1(Ac['recall'])}% and {f1(Bc['recall'])}%.", A_RAW + B_RAW)
 pn = S["pool_nodev"]
-c(f"Combining B to E afterwards, without the development review, gave {f1(pn['pct'])}% ({pn['tp']} of {pn['n']}).", B_RAW + C_RAW + D_RAW + E_RAW)
 ph = S["AIAK"]["included"]
-c(f"In the heart samples recall was {f1(100*ph['share'])}% ({ph['kept']} of {ph['n']}).", AIAK)
+c(f"On 80 Cochrane heart reviews with fuller criteria, recall was {f1(100*ph['share'])}% ({ph['kept']} of {ph['n']}).", AIAK)
 al = S["al"]
-c(f"used {Ac['reviews']} reviews set aside before testing, with small same-topic samples of records (run A) and larger search-like samples (B); {C['reviews']} new reviews (C); {D['reviews']} more (D);", A_RAW + C_RAW + D_RAW)
+c(f"used {Ac['reviews']} held-back reviews with small (run A) and larger (B) samples of records, {C['reviews']} and {D['reviews']} new reviews (C, D),", A_RAW + C_RAW + D_RAW)
 c(f"Adding a second model as a check lost {al['D_excluded_includes']} of {al['pool_includes']} included studies.", AL)
 
 # ------------------------------------------------------------ methods
@@ -161,7 +160,7 @@ c(f"24 held-back reviews; up to 20 included studies and up to 60 randomly drawn 
 c(f"sampled to at most 150 records; included studies were guaranteed to be present; {n_(Bc['records'])} records, {Bc['includes']} included.", B_RAW + [P_B])
 c(f"20 reviews never screened before; {n_(C['records'])} records, {C['includes']} included.", C_RAW)
 c(f"25 PMC meta-analyses never screened before; {n_(D['records'])} records, {D['includes']} included.", D_RAW)
-c(f"plus a random sample of other hits, {n_(E['records'])} records, {E['includes']} included.", E_RAW)
+c(f"; {n_(E['records'])} records, {E['includes']} included. These reviews were not all new", E_RAW)
 rec("returned 100 to 20,000 records and retrieved at least 60% of the table-listed trials; included studies retrieved by the search (cap 40)", P_E, r"60%", r"40")
 rec("cut at 2,200 characters", "src/cardiotitan/criteria.py", r"2200|2_200")
 rec("claude-sonnet-5-5", ROOT / "results" / "model_check.txt", r"claude-sonnet-5-5")
@@ -179,7 +178,7 @@ rec("run C, recall of at least 99% when a record is excluded only if both prompt
 rec("whether the lower interval limit supported 99% recall", P_D, r"99")
 rec("recall of at least 99% (pooled and averaged over reviews), at least 95% of reviews reaching 95% recall, and at most 3% of records read by a person, on at least 30 held-back reviews and 500 included studies", PROG, r"99%", r"95%", r"3%", r"30", r"500")
 rec("the project record states the human share as 1% to 3%; 3% is used here", README, r"1-3%")
-rec("of at least 99% with people reading at most 3% of records", README, r"99%", r"3%")
+rec("keeping at least 99% of a review's included studies (recall) with people reading at most 3% of records", README, r"99%", r"3%")
 rec("reviews reaching 95% recall", PROG, r"95%")
 rec("assuming 2% of records are includes plus a 0.2% audit of exclusions", P_B, r"2%", r"0\.2%")
 rec("Time per record (20 seconds) is an assumption", P_B, r"20 ?s")
@@ -204,7 +203,7 @@ rec("The run E protocol noted that some had been screened before.", P_E, r"scree
 rec("in 17 of 24 reviews the text still contained some results", COMP, r"17 of 24 sealed reviews")
 READ = ROOT / "results" / "criteria_text_reading.txt"
 rec("in 6 of 20 reviews in run C, 8 of 25 in run D and 6 of 7 in run E", READ, r"TOTAL run C: 6 of 20", r"TOTAL run D: 8 of 25", r"TOTAL run E: 6 of 7")
-rec("every screening agent identified for runs A to E and the heart samples recorded claude-sonnet-5-5 and no other model", ROOT / "results" / "screener_agents.txt", r"claude-sonnet-5-5")
+rec("every screening agent identified for runs A to E, the heart samples and the later new reviews recorded claude-sonnet-5-5 and no other model", ROOT / "results" / "screener_agents.txt", r"claude-sonnet-5-5")
 rec("at most 50 records were drawn at random for each review, and abstracts were cut at 2,500 characters", "scripts/58_heart_batches.py", r"PER_REVIEW, PER_FILE, SEED = 40, 50", r"\[:2500\]")
 rec("The project record reports 36 batches and 1,097 records", COMP, r"36 of 77", r"1,097")
 rec("it sampled 8, and 3 were unusable because their screening agent had filled records it did not score with a default score of 2", COMP, r"Three of the 8 sampled reviews were unusable", r"default score of 2")
@@ -248,7 +247,7 @@ rec("the 99% goal was not met", README, r"99%")
 cu = S["C_union"]
 c(f"recall was {f1(100*cu['recall'])}% ({C3['fn']} missed), specificity {f1(100*cu['specificity'])}%, about {cu['human_reads_per_1000']:.0f} reads per 1,000.", [OUT + "fresh_ab_report.json"])
 must(S["C_top_miss"] == ["CD005566_pub4", 9], "nine misses in one review")
-rec("Nine of the misses with prompt 1 came from one Cochrane review and were not trials of its intervention", COMP, r"not corticosteroid trials", r"CD005566")
+rec("Nine of the misses with prompt 1 came from one Cochrane review and, on an unchecked reading of titles, were not trials of its intervention", COMP, r"not corticosteroid trials", r"CD005566")
 s0 = S["C_by_source"]
 c(f"recall with prompt 1 was {pc(*s0['pmc'])}% ({s0['pmc'][0]} of {s0['pmc'][1]}) on included studies taken from PMC tables and {pc(*s0['cochrane'])}% ({s0['cochrane'][0]} of {s0['cochrane'][1]})", C_RAW)
 c(f"recall {f1(D['recall'])}%, but the lower interval limit of {f1(D['ci'][0])}% does not support recall of 99% or more. There were about {D['reads']:.0f} reads per 1,000 ({D['reads']/10:.1f}%), and {100*D['ge95']/D['reviews']:.0f}% of reviews reached 95% recall, against a requirement of 95%.", D_RAW)
@@ -272,7 +271,7 @@ rec("about 85 studies matched from Cochrane labels were retained and 12 others r
 pa = S["pool_all"]
 pn, pb, pm, pd_ = S["pool_nodev"], S["pool_nodev_regB"], S["pool_nodev_pmc"], S["pool_nodev_distinct"]
 POOL = B_RAW + C_RAW + D_RAW + E_RAW
-c(f"{pn['tp']} of {pn['n']} were kept ({f1(pn['pct'])}%; Wilson {f1(pn['ci'][0])}% to {f1(pn['ci'][1])}%; bootstrap over {pn['reviews']} reviews {f1(pn['boot'][0])}% to {f1(pn['boot'][1])}%); with run B as recorded it was {pb['tp']} of {pb['n']} ({f1(pb['pct'])}%; Wilson {f1(pb['ci'][0])}% to {f1(pb['ci'][1])}%). With the development review included, as first drafted, it was {pa['tp']} of {pa['n']} ({f1(pa['pct'])}%).", POOL + B_REG)
+c(f"{pn['tp']} of {pn['n']} were kept ({f1(pn['pct'])}%; Wilson {f1(pn['ci'][0])}% to {f1(pn['ci'][1])}%; bootstrap over {pn['reviews']} reviews {f1(pn['boot'][0])}% to {f1(pn['boot'][1])}%); with run B as recorded it was {pb['tp']} of {pb['n']} ({f1(pb['pct'])}%; Wilson {f1(pb['ci'][0])}% to {f1(pb['ci'][1])}%). With the development review included it was {pa['tp']} of {pa['n']} ({f1(pa['pct'])}%).", POOL + B_REG)
 c(f"gave {pm['tp']} of {pm['n']} ({f1(pm['pct'])}%; Wilson {f1(pm['ci'][0])}% to {f1(pm['ci'][1])}%; bootstrap over {pm['reviews']} reviews {f1(pm['boot'][0])}% to {f1(pm['boot'][1])}%).", POOL)
 c(f"The {pn['n']} included-study entries are not {pn['n']} different studies: {pd_['shared_rows']} entries sit on records that appear in more than one review or run ({pd_['n']} distinct PubMed records). Counting each record once, {pd_['tp']} of {pd_['n']} were kept ({f1(pd_['pct'])}%; Wilson {f1(pd_['ci'][0])}% to {f1(pd_['ci'][1])}%)", POOL)
 must(pd_["miss_any"] == pd_["miss_all"], "missed everywhere")
@@ -301,7 +300,7 @@ c(f"{f1(100*S['ad']['recoverable_share'])}% of includes recoverable", [OUT + "ad
 c(f"on two further pools | Failed: {al['D_excluded_includes']} of {al['pool_includes']} included studies lost", AL)
 c(f"The third reviewer scored {al['scored']} records, excluded {al['D_excluded']} of them and lost {al['D_excluded_includes']} of the {al['pool_includes']} included studies", AL)
 must(al["lost_includes_not_flagged"] == al["D_excluded_includes"] and al["adopted"] is False, "AL verdict")
-rec("two further pools (933 records, 99 included studies)", P_AL, r"579", r"354")
+rec("sets 2 and 3 of Table 5 (933 records, 99 included studies)", P_AL, r"579", r"354")
 ITEMS.append(("record", "99 included studies (third-reviewer pools)", AL))
 must(579 + 354 == 933, "AL pool size")
 rec("with a protocol of 10 December 2026", P_AL, r"2026-12-10")
@@ -314,14 +313,13 @@ for lab, key, src in (("First", "AI", AI), ("Second", "AK", AK), ("Both", "AIAK"
 c(f"was {f1(100*ph['share'])}% (bootstrap over reviews {f1(100*ph['ci95'][0])}% to {f1(100*ph['ci95'][1])}%). This met the protocol's 98% bar", AIAK + [P_H2])
 rec("two random samples of 40 reviews each", P_H2, r"40 different|40 new reviews")
 rec("Two random samples of 40 Cochrane heart reviews", P_H2, r"40 different|40 new reviews")
-rec("Two samples of 40 Cochrane heart reviews", P_H2, r"40")
 rec("the paper's reported 96.9% and a bar of 98%", P_H2, r"96\.9%", r"98%")
 rec("8 and 10 December 2026", P_H2, r"2026-12-10")
 rec("six batches were first read with shortened abstracts", P_H2, r"Batches 54-59")
 rec("the second sample alone was close to 98%, and the goal of 99% was not reached", README, r"99%")
 rec("at least 17 records had an abstract belonging to another study", P_H1, r"at least 17 records")
 rec("The comparison with the paper's 96.9%", P_H2, r"96\.9%")
-c(f"the two heart samples gave {pc(S['AI']['included']['kept'], S['AI']['included']['n'])}% and {pc(S['AK']['included']['kept'], S['AK']['included']['n'])}%", AI + AK)
+
 
 # ------------------------------------------------------------ outside checks, discussion
 rec("On the 403 records of a separate GLP-1", COMP, r"the 403 unique records")
@@ -331,8 +329,9 @@ must(f1(compute.wil(9, 9)[0]) == "70.1", "GLP-1 lower limit")
 c("a point estimate of 99% or more was seen only in run D (and, post hoc, in run A after correction)", D_RAW + A_RAW)
 must(all(x["ci"][0] < 99 for x in (Ac, Bc, C, C3, D, E)), "no lower limit reaches 99")
 rec("no run had a lower interval limit near 99%", README, r"99%")
-c(f"run C fell to about {C['recall']:.0f}%, pooled estimates were about {S['pool_nodev']['pct']:.0f}% to {100*(d_['includes']-d_['missed'])/d_['includes']:.0f}%", POOL)
-c(f"about {Bc['reads']/10:.0f}% on broad sample pools that are easy to separate, {share:.0f}% on narrow topic pools and about {E['reads']/10:.0f}% on the authors' real searches", B_RAW + A_REG + E_RAW)
+c(f"run C fell to about {C['recall']:.0f}%", C_RAW)
+c(f"Pooled estimates from runs B to E and the heart samples (about {S['pool_nodev']['pct']:.0f}% to {f1(100*ph['share'])}%)", POOL + AIAK)
+c(f"about {Bc['reads']/10:.0f}% on broad sample pools in runs B and D, {share:.0f}% on narrow topic pools, about {E['reads']/10:.0f}% on the authors' real searches", B_RAW + A_REG + E_RAW)
 c(f"specificity from {100*A0['pooled_specificity']:.0f}% to {100*B0['spec_pooled']:.0f}%", A_REG + B_REG)
 c(f"changed {A0['includes']-a0tp} misses to {Ac['fn']} in one run", A_REG + A_RAW)
 rec("AI-written searches (Table 3) they retrieved as little as 18% of a review's trials", COMP, r"Search recall by review 0\.18-1\.00")
@@ -347,7 +346,7 @@ rec("Python 3.13.13, scikit-learn 1.9.0, LightGBM 4.7.0, pandas 2.3.3, NumPy 2.4
 rec("CC BY 4.0", P_H1, r"CC BY 4\.0")
 rec("24 held-back reviews (runs A and B)", P_A, r"24")
 rec("The goal of 99% recall with at most 3% human reading was not met", README, r"99%", r"3%")
-c(f"run A {pc(a0tp, A0['includes'])}%, run B {pc(b0tp, B0['includes'])}%, run C {f1(C['recall'])}% and {f1(C3['recall'])}%, run D {f1(D['recall'])}%, run E {f1(E['recall'])}%, heart samples {pc(S['AI']['included']['kept'], S['AI']['included']['n'])}% and {pc(S['AK']['included']['kept'], S['AK']['included']['n'])}%. Diamonds show higher post hoc corrected figures for runs A ({f1(Ac['recall'])}%) and B ({f1(Bc['recall'])}%). A dashed line marks 99%", A_REG + B_REG + C_RAW + C3_RAW + D_RAW + E_RAW + AI + AK + A_RAW + B_RAW)
+c(f"run A {pc(a0tp, A0['includes'])}%, run B {pc(b0tp, B0['includes'])}%, run C {f1(C['recall'])}% and {f1(C3['recall'])}%, run D {f1(D['recall'])}%, run E {f1(E['recall'])}%, heart samples {pc(S['AI']['included']['kept'], S['AI']['included']['n'])}% and {pc(S['AK']['included']['kept'], S['AK']['included']['n'])}%. Diamonds show higher post hoc corrected figures for runs A ({f1(Ac['recall'])}%) and B ({f1(Bc['recall'])}%).", A_REG + B_REG + C_RAW + C3_RAW + D_RAW + E_RAW + AI + AK + A_RAW + B_RAW)
 rec("The dashed line is the 99% goal", README, r"99%")
 mins = [f"{m:.0f}" for m in et["minutes"]]
 c(f"seven real searches of {n_(et['hits'][0])} to {n_(et['hits'][-1])} records: {', '.join(mins[:-1])} and {mins[-1]} minutes.", [OUT + "real_search_report.json"])
@@ -357,6 +356,79 @@ rec("Goal required 30 reviews and 500 included studies", PROG, r"30", r"500")
 for r_ in S["per_review"]:
     c("| " + " | ".join(r_) + " |", A_REG + B_REG + A_RAW + B_RAW)
 must(len(S["per_review"]) == 24, "24 rows")
+
+# ------------------------------------------------------------ passages added after the panel review
+L, EB, FL = S["later"], S["E_bounds"], S["filtered"]
+LU = [RUN + x for x in ("u_A", "u_B", "u2_A", "u2_B", "ab4_A", "ab4_B")]
+LA, W3, T3 = L["all"], L["without_faulty"], L["set3_truncated"]
+must(L["used_before"] == 0 and L["between_sets"] == 0, "later reviews unused")
+c(f"On the {LA['reviews']} further reviews, recall with the first prompt was {f1(LA['recall'])}% ({LA['kept']} of {LA['includes']}) and specificity {f1(LA['spec'])}%; without three apparently mis-scored batches, recall was {f1(W3['recall'])}% ({W3['kept']} of {W3['includes']}). Excluding only records that two prompts both rejected kept {LA['both']} of {LA['includes']} ({f1(LA['both_recall'])}%; specificity {f1(LA['both_spec'])}%).", LU)
+for lab, key in (("1", "1"), ("2", "2"), ("3 (large searches)", "3"), ("All", "all"), ("All, without three suspect batches", "without_faulty")):
+    x = L[key]
+    c(f"| {lab} | {x['reviews']} | {n_(x['records'])} | {x['includes']} | {x['kept']} | {f1(x['recall'])} ({ci(x['ci'])}) | {f1(x['spec'])} | {x['both']} | {f1(x['both_spec'])} |", LU)
+c(f"(bootstrap over the {LA['reviews']} reviews {f1(LA['boot'][0])}% to {f1(LA['boot'][1])}%)", LU)
+fa = L["faulty"]
+must(fa["kept"] == 0 and fa["second"] == fa["includes"] and fa["batches"] == 3, "suspect batches")
+c(f"three batches ({fa['records']} records from two reviews) had no first-prompt score above {fa['max_score']} and held {fa['includes']} included studies", LU)
+lb = [x for x in L["low_batches_with_includes"] if x[0] == "ab4"]
+must(lb == [["ab4", 8, 12.0, 1]] and len(L["low_batches_with_includes"]) == 4, "low batches")
+c("A small batch in set 3 (8 records, highest score 12) held one included study", LU)
+c(f"kept {LA['both']} of {LA['includes']} ({f1(LA['both_recall'])}%; Wilson {f1(LA['both_ci'][0])}% to {f1(LA['both_ci'][1])}%), but excluded only {f1(LA['both_spec'])}% of other records.", LU)
+U1 = L["1"]
+must(U1["both"] == S["U"]["includes"] - S["U"]["includes_lost"] and U1["includes"] == S["U"]["includes"], "set 1 equals saved report")
+c(f"it kept {U1['both']} of {U1['includes']} ({f1(U1['both_recall'])}%); the one-sided 95% lower limit was {f1(100*S['U']['recall_lower95'])}%, so 99% recall was not claimed.", [OUT + "u_report.json"])
+must(L["2"]["both"] + L["3"]["both"] == 99, "sets 2 and 3")
+c(f"In sets 2 and 3 it kept all 99 included studies (lower Wilson limit {f1(compute.wil(99, 99)[0])}%).", LU)
+c(f"The pools held {LA['retrieved']} of {LA['eligible']} eligible trials; the other {LA['eligible']-LA['retrieved']}, all in set 1, were not retrieved or exceeded the cap", [OUT + "u_search_survey.csv", OUT + "u2_search_survey.csv", OUT + "ab_search_survey.csv"])
+must(LA["eligible"] - LA["retrieved"] == U1["eligible"] - U1["retrieved"], "all losses in set 1")
+rec("search recall in set 1 ranged from 0.18 to 1.00 by review", COMP, r"Search recall by review 0\.18-1\.00")
+c(f"both prompts would have kept {T3['both']} of {T3['includes']} in set 3 (specificity {f1(T3['both_spec'])}%)", [RUN + "ab4_B"])
+must(T3["batches"] == 3, "three truncated batches")
+rec("some agents read large input files in pieces, and one second-prompt agent at first omitted records in two batches", COMP, r"in pieces", r"omitted records in two batches")
+rec("in set 2 one omitted record was scored separately", COMP, r"omitted one record")
+c(f"({f1(LA['removed'])}% of those sampled: {f1(L['1']['removed'])}%, {f1(L['2']['removed'])}% and {f1(L['3']['removed'])}% in sets 1 to 3)", LU)
+c(f"**Set 1:** {L['1']['reviews']} drug reviews", LU)
+c(f"**Set 2:** {L['2']['reviews']} reviews of devices", LU)
+c(f"**Set 3:** {L['3']['reviews']} reviews whose search returned at least 2,000 records, the only four of {L['mined_set3']} searched that did; the other {L['mined_set3']-L['3']['reviews']} were not scored.", [OUT + "ab_search_survey.csv", "docs/llm_large_search_preregistration.md"])
+rec("pools of up to 100 records per review", "docs/COMPARISON.md", r"cap 100/review")
+rec("Pools of up to 150 records", "docs/llm_large_search_preregistration.md", r"total cap 150")
+rec("pools of up to 150 records", "docs/llm_stopping_rule_preregistration.md", r"total cap 150")
+rec("limited to 2016 up to one year after the latest included trial", "scripts/40_fresh_pools.py", r'mindate="2016/01/01"', r"\+ 1\), cap=20000")
+rec("published from 2016 (at most 40 per review)", "scripts/40_fresh_pools.py", r">= 2016", r"\[:40\]")
+rec("a claim of 99% only if the one-sided 95% lower limit reached 99%", "docs/llm_fresh_validation_preregistration.md", r"99%", r"95%")
+# publication-type filter and run E bounds
+c(f"{f1(FL['E']['removed'])}% of the sample ({f1(FL['E']['lo'])}% to {f1(FL['E']['hi'])}% by review)", E_RAW)
+rec("up to 200 records per review in total", P_E, r"cap 200 records")
+c(f"({f1(FL['B']['removed'])}%, {f1(FL['C']['removed'])}% and {f1(FL['D']['removed'])}% of those sampled, including any that could not be retrieved)", B_RAW + C_RAW + D_RAW)
+c(f"the median would be about {EB['first']['median']:.0f} minutes (four of seven within one hour); if instead every record of the removed types had to be read, it would be about {EB['read']['median']:.0f} minutes (one of seven).", E_RAW + [OUT + "real_search_report.json"])
+must(EB["first"]["within"] == 4 and EB["read"]["within"] == 1, "bounds within one hour")
+# methods additions
+rec("the nine primary trial reports with a PubMed identifier in its file", COMP, r"0 / 9")
+rec("The second used 10 recent meta-analyses", COMP, r"10 recent topic")
+rec("The first used the 403 records", COMP, r"403 unique records")
+# later tests without screening
+rec("to 22 AI-written searches recovered all 5 missed included studies but added 24.6% more records (bar 20%)", "docs/llm_search_widening2_preregistration.md", r"The 22 reviews", r"5 of 5 recovered", r"\+24\.6%", r"bar 20%")
+rec("was right for 338 of 350 links (96.6%; bar 98%)", "docs/known_trials_preregistration.md", r"338 of 350", r"96\.6%", r"98%")
+rec("reached 168 of 212 study and review pairs (79.2%; bar 98%; 164 of 207 after removing two wrong identifiers)", COMP, r"168/212 \(79\.2%\)", r"164/207", r">=98%")
+rec("retrieved 64 of 72 (bar: all)", COMP, r"64/72")
+rec("kept 32 of 34 reference studies at 28.2% of records (bar: all)", COMP, r"32/34", r"28\.2%")
+# human checks
+rec("passed 6 of 30 randomly chosen records that the review authors had read in full and the screener had rejected, and 9 of 10 that it had kept; this met the rule set beforehand (8 or fewer of 30)", P_H1, r"6 passed", r"9 Y, 1 N", r"8 or fewer")
+# discussion and figure text
+c(f"the first prompt kept {f1(LA['recall'])}% of included studies, or {f1(W3['recall'])}% without three batches", LU)
+c(f"A second prompt raised recall on them to {f1(LA['both_recall'])}%", LU)
+c(f"specificity was {f1(LA['spec'])}% with one prompt and {f1(LA['both_spec'])}% with two", LU)
+c(f"On 24 further new reviews: first prompt {f1(LA['recall'])}%, or {f1(W3['recall'])}% without three suspect batches; both prompts {f1(LA['both_recall'])}%.", LU)
+
+rec("A dashed line marks 99%; every interval", P_A, r"99%")
+rec("used the first prompt and cut-off 25", P_A, r"25")
+rec("that both prompts scored below 25", "docs/llm_fresh_validation_preregistration.md", r"25")
+rec('"Both prompts" excludes a record only if both score it below 25', "docs/llm_fresh_validation_preregistration.md", r"25")
+rec("to trials from 2016", "scripts/40_fresh_pools.py", r">= 2016")
+c(f"After runs A to E, the model scored {LA['reviews']} further reviews", LU)
+c(f"None of the {LA['reviews']} had been screened before.", LU)
+c(f"seven review authors' own searches (E). Later tests scored {LA['reviews']} further new reviews.", LU)
+c(f"and run C fell to about {C['recall']:.0f}%. On {LA['reviews']} further new reviews", LU + C_RAW)
 
 # cited figures, checked against PubMed abstracts by verify_references.py
 cited = json.loads((ROOT / "results" / "cited_numbers.json").read_text(encoding="utf-8"))
@@ -385,7 +457,7 @@ words = len(re.sub(r"\*\*[A-Za-z ]+:\*\*", "", ab).split())
 must(words <= 350, f"abstract {words} words")
 
 # ------------------------------------------------------------ coverage
-STRIP = [r"\*\*ORCID:\*\*.*", r"\[\d+(?:,\s?\d+)*\]", r"\]\(figures/[^)]*\)", r"(?:Table|Figure|Appendix)s? A?\d+(?: and \d+)?",
+STRIP = [r"Tables 1, 4 and 5|Tables 1 and 5", r"[Ss]ets? [123](?: to 3| and 3)?\b", r"\*\*ORCID:\*\*.*", r"\[\d+(?:,\s?\d+)*\]", r"\]\(figures/[^)]*\)", r"(?:Table|Figure|Appendix)s? A?\d+(?: and \d+)?",
          r"STARD 2015", r"GPT-3\.5", r"GLP-1", r"Heart sample [12]", r"95% (?:Wilson )?[Ii]nterval", r"Wilson 95%",
          r"95% interval", r"version [13]\b", r"prompt [13]\b", r"December 2026", r"Appendix [12]"]
 for p in STRIP:

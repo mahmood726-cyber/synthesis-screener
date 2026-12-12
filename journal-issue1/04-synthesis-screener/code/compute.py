@@ -269,6 +269,7 @@ def screening():
     out["wilson_n_for_99"] = next(n for n in range(1, 5000) if wil(n, n)[0] >= 99)
     out["AI"]["reviews"] = jload(SCR / "outputs" / "ai_heart_report.json")["reviews"]
     after_review(out, runs)
+    after_panel(out, runs)
     return out
 
 
@@ -360,6 +361,137 @@ def after_review(out, runs):
     tp = out["pool_nodev"]["tp"] - out["B_corr"]["tp"] + (reg_b["includes"] - reg_b["includes_missed"])
     n = out["pool_nodev"]["n"]
     out["pool_nodev_regB"] = dict(tp=tp, n=n, pct=100 * tp / n, ci=wil(tp, n))
+
+
+# ---------------------------------------------------------------- additions after the panel review (12 December 2026)
+# Later tests on reviews not used before (sets 1 to 3 = project runs U, AA, AB) and the publication-type filter.
+SETS = (("1", "u", "u", "u"), ("2", "u2", "u2", "u2"), ("3", "ab4", "ab4", "ab"))  # label, pool tag, run tag, survey tag
+FAULTY = (("u", 17), ("u", 18), ("u", 19))  # batches judged after the results to be scored wrongly (no score above 8)
+
+
+def later_batches(P, tag):
+    """(batch number, review, chunk) in the order of scripts/41, 48 and 49: per review, shuffled, cut into 40s."""
+    k = 0
+    for rid, g in P.groupby("review_id"):
+        g = g.sample(frac=1, random_state=0)
+        for c0 in range(0, len(g), 40):
+            yield k, rid, g.iloc[c0:c0 + 40]
+            k += 1
+
+
+def later_scores():
+    rows, truncated = [], []
+    for label, pool_tag, run_tag, _ in SETS:
+        P = pd.read_parquet(SCR / "data" / "processed" / f"pools_{pool_tag}.parquet")
+        for k, rid, ch in later_batches(P, pool_tag):
+            inp = [json.loads(x)["pmid"] for x in
+                   (RUNS / f"{run_tag}_A" / f"in_{k:02d}.jsonl").read_text(encoding="utf-8").splitlines()[1:]]
+            assert inp == [str(x) for x in ch.pmid], (label, k)
+            a = jload(RUNS / f"{run_tag}_A" / f"out_{k:02d}.json")
+            b = jload(RUNS / f"{run_tag}_B" / f"out_{k:02d}.json")
+            assert set(a) == set(inp) == set(b), (label, k)
+            tf = RUNS / f"{run_tag}_B" / f"out_{k:02d}_truncated_read.json"
+            t = jload(tf) if tf.exists() else None
+            if t:
+                truncated.append((label, k))
+            for x in ch.itertuples():
+                q = str(x.pmid)
+                rows.append(dict(set=label, tag=run_tag, batch=k, rid=rid, pmid=q, label=int(x.label),
+                                 s=float(a[q][0]), b=float(b[q][0]), bt=float((t or b)[q][0])))
+    return pd.DataFrame(rows), truncated
+
+
+def later_counts(d):
+    inc, neg = d[d.label == 1], d[d.label == 0]
+    k1 = int((inc.s >= 25).sum())
+    both = int(((inc.s >= 25) | (inc.b >= 25)).sum())
+    n = len(inc)
+    return dict(reviews=int(d.rid.nunique()), records=len(d), includes=n, kept=k1, recall=100 * k1 / n, ci=wil(k1, n),
+                boot=boot(inc), others=len(neg), tn=int((neg.s < 25).sum()), spec=100 * float((neg.s < 25).mean()),
+                both=both, both_recall=100 * both / n, both_ci=wil(both, n),
+                both_spec=100 * float(((neg.s < 25) & (neg.b < 25)).mean()),
+                second=int((inc.b >= 25).sum()))
+
+
+def later():
+    d, truncated = later_scores()
+    out = {label: later_counts(d[d.set == label]) for label, *_ in SETS}
+    out["all"] = later_counts(d)
+    bad = pd.Series([(t, b) in FAULTY for t, b in zip(d.tag, d.batch)], index=d.index)
+    out["faulty"] = dict(batches=len(FAULTY), records=int(bad.sum()), includes=int(d[bad].label.sum()),
+                         kept=int(((d[bad].label == 1) & (d[bad].s >= 25)).sum()),
+                         second=int(((d[bad].label == 1) & (d[bad].b >= 25)).sum()),
+                         max_score=int(d[bad].s.max()), reviews=int(d[bad].rid.nunique()))
+    out["without_faulty"] = later_counts(d[~bad])
+    low = d.groupby(["tag", "batch"]).agg(m=("s", "max"), inc=("label", "sum"))
+    out["low_batches_with_includes"] = [[t, int(b), float(r.m), int(r.inc)] for (t, b), r in
+                                        low[(low.m <= 12) & (low.inc > 0)].iterrows()]
+    s3 = d[d.set == "3"].assign(b=d[d.set == "3"].bt)
+    out["set3_truncated"] = dict(batches=len(truncated), **later_counts(s3))
+    # search recall, sample sizes and the publication-type filter
+    for label, pool_tag, _, survey in SETS:
+        sv = pd.read_csv(SCR / "outputs" / f"{survey}_search_survey.csv")
+        g = d[d.set == label]
+        sv = sv[sv.review_id.isin(g.rid)]
+        out[label].update(eligible=int(sv.n_pos.sum()), retrieved=int(sv.n_retrieved.sum()),
+                          sampled=int(sv.n_sampled.sum()))
+        out[label]["removed"] = 100 * (1 - out[label]["others"] / out[label]["sampled"])
+    out["all"].update({k: sum(out[x][k] for x in "123") for k in ("eligible", "retrieved", "sampled")})
+    out["all"]["removed"] = 100 * (1 - out["all"]["others"] / out["all"]["sampled"])
+    # no later review had been scored before
+    earlier = set().union(*(review_ids(n) for names in RUN_DIRS.values() for n in names))
+    for f in ("pools_topics", "pools_dev", "pools_sealed", "pools_fresh", "pools_pmcstrict", "pools_real"):
+        earlier |= set(pd.read_parquet(SCR / "data" / "processed" / f"{f}.parquet", columns=["review_id"]).review_id)
+    out["used_before"] = len(set(d.rid) & earlier)
+    out["between_sets"] = int((d.groupby("rid").set.nunique() > 1).sum())
+    out["mined_set3"] = int(pd.read_parquet(SCR / "data" / "processed" / "pools_ab.parquet", columns=["review_id"]).review_id.nunique())
+    return out
+
+
+def filtered(runs, pools):
+    """Share of the sampled other hits removed by the publication-type filter (or not retrieved) in runs B to E."""
+    out = {}
+    for run, (tag, cap) in pools.items():
+        df = runs[run]
+        per = []
+        for rid, g in df.groupby("rid"):
+            drawn = cap - int((g.label == 1).sum())
+            kept = int((g.label == 0).sum())
+            assert kept <= drawn, (run, rid)
+            per.append((rid, drawn, kept))
+        d, k = sum(x[1] for x in per), sum(x[2] for x in per)
+        sh = [100 * (1 - x[2] / x[1]) for x in per]
+        out[run] = dict(drawn=d, kept=k, removed=100 * (1 - k / d), lo=min(sh), hi=max(sh),
+                        per={x[0]: 1 - x[2] / x[1] for x in per})
+    return out
+
+
+def e_bounds(runs, share):
+    """Run E reading time if the filter were applied to the whole search first, or every removed record were read."""
+    rep = jload(SCR / "outputs" / "real_search_report.json")["per_review"]
+    sv = pd.read_csv(SCR / "outputs" / "real_search_survey.csv").set_index("review_id")
+    out = dict(first=[], read=[], same=[])
+    for r in rep:
+        rid = r["review_id"]
+        g = runs["E"][runs["E"].rid == rid]
+        hits = r["hits"]
+        npos = int(round(float(sv.loc[rid, "search_recall"]) * float(sv.loc[rid, "n_pos"])))
+        rec, sp, f = r["recall"], r["spec"], share[rid]
+        rest = max(0, hits - npos)
+        assert len(g)
+        out["same"].append((rec * npos + (1 - sp) * rest + 0.002 * hits) / 3)
+        out["first"].append((rec * npos + (1 - sp) * rest * (1 - f) + 0.002 * hits * (1 - f)) / 3)
+        out["read"].append((rec * npos + rest * (f + (1 - f) * (1 - sp)) + 0.002 * hits) / 3)
+    assert max(abs(a - r["minutes_20s"]) for a, r in zip(out["same"], rep)) < 1e-6
+    return {k: dict(median=float(np.median(v)), within=int(sum(x <= 60 for x in v)), of=len(v))
+            for k, v in out.items() if k != "same"}
+
+
+def after_panel(out, runs):
+    out["later"] = later()
+    f = filtered(runs, dict(B=("pool_sealed", 150), C=("fresh_A", 150), D=("pmc_strict", 150), E=("real_search", 200)))
+    out["E_bounds"] = e_bounds(runs, f["E"]["per"])
+    out["filtered"] = {k: {a: b for a, b in v.items() if a != "per"} for k, v in f.items()}
 
 
 def build():

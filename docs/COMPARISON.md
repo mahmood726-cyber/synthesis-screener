@@ -496,3 +496,14 @@ For the 153 includes in those 15 targets: 60 (39%) are in the previous review's 
 ## AL. Full-evidence reviewer D on fresh pools (pre-registration AL: FAILED, not adopted)
 Pools u2 + ab4, 933 records, 99 includes. Rule U kept 416 (44.6%) and lost 0 includes. Reviewer D (Opus, blind) scored the 258 kept records with registry or OA-Methods evidence and excluded 95, of which **3 were includes** (bar: 0). Rule X would keep 321 (34.4%; share down 22.8%, above the 10% bar) with 96/99 includes. None of the 3 was flagged non-meta-analysable. Prompt deviation: the X prompt was not saved and was rebuilt (docs/llm_full_evidence_prompt_AL.md).
 Post hoc, from titles and abstracts only (verdict unchanged): the 3 lost records are an observational diabetes cohort (PMID 29540325) in a dapagliflozin HF review, an open-label single-arm extension (38591260) in an RCT-only mavacamten review, and a vein bypass graft trial (30092443) in a femoropopliteal review. They look outside the stated criteria, i.e. citation-list noise; not checked against the reviews' included tables. Script scripts/68_al_report.py, outputs/al_report.json.
+
+## HF1/HF2. Earlier meta-analyses as a guide (docs/hf_ivabradine_pilot_preregistration.md; 36 reviews: ivabradine, SGLT2, IV iron; ordering only, no AI scoring of records)
+| Bar | First run | Without 2 wrong PMIDs | Verdict |
+|---|---|---|---|
+| B2 earlier lists + newer records reach >=98% of study-target pairs | 168/212 (79.2%) | 164/207 (79.2%) | FAIL |
+| B3 those tiers hold <=50% of records (median) | 26.6% | 26.6% | pass |
+| T1 tight search (design terms learnt from earlier reviews) loses no new study | 64/72 | 64/72 | FAIL (8 distinct studies) |
+| T2 tight search holds <=50% of broad records (median) | 23.9% | 23.9% | pass |
+
+B1 (broad search finds every reference study with a PMID): SGLT2 29/29 and IV iron 20/20 met (iron not blind); ivabradine misses 3 (first run 4; one was a wrong PMID). Adding MeSH/substance/keyword terms (Q-mesh) finds all 3. 87 of 119 ivabradine studies have no PMID and are untested.
+Second pass over forest plots and tables (amendment 4, post hoc): by the harvesters' counts it added little (no new PMIDs for ivabradine; SGLT2 and iron nearly complete already) and caught the two wrong PMIDs; scripts/69 flags the same two out of 232. It was not merged into the analysis. Harvest content beyond PMID existence/drug mention is unverified.

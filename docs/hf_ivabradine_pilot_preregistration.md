@@ -29,3 +29,10 @@ Reported with no bar: reference studies gained by Q-mesh over Q-broad; position 
 
 ## Limits fixed now
 One drug and about 20 studies: passing cannot certify any recall level (598 studies with none missed would be needed for a 99.5% lower bound). Reviews copy from each other and share databases, so agreement is not independent evidence of completeness. Included lists are reference judgements of those authors, not adjudicated by us. If no eligible target or earlier review exists, that is the result; the rules are not relaxed.
+
+## Amendment 1 (2026-12-12, before any query was run or review opened; owner: the ideas are not being tried deeply enough)
+- Modules: HF-09 ivabradine, HF-07 SGLT2 inhibitors, HF-14 intravenous iron, each with its own HF-09-style queries from the protocol. Same eligibility and bars, reported per module and pooled; a module that fails is not dropped.
+- Chains: every eligible review with at least one eligible review of an earlier search date is a target in turn (supersedes "one target"). Bars B2/B3 are judged on all target-review pairs: B2 pooled over unique study-target pairs, B3 as the median tier 1+2 share. B1 uses each module's latest target.
+- Harvest per review: search end date per database, exact queries, registration/protocol (PROSPERO, Cochrane) and its eligibility criteria, departures from it, included studies with all reports, excluded studies with reasons, outcome tables, supplements. Every item carries the source and a verbatim quote or location; PMIDs are looked up, never recalled; not found stays blank.
+- To keep the work bounded: at most 12 eligible reviews per module, taken as the Cochrane reviews plus the latest search date in each calendar year then the next latest, until 12.
+- Phase 2 (not covered here, needs its own pre-registration): use the harvested criteria and human include/exclude labels to test the AI screener.

@@ -20,7 +20,7 @@
 
 **Results:** Recall was 96.8% (244 of 252) in run A, 97.8% (261 of 267) in B, 91.6% (164 of 179) in C, 99.1% (317 of 320) in D and 98.8% (82 of 83) in E. Five of the seven reviews in E had been screened before; on the other two, recall was 92.3% (12 of 13). On the 24 further reviews, recall with the first prompt was 88.6% (225 of 254) and specificity 73.6%; without three apparently mis-scored batches, recall was 93.8% (225 of 240). Excluding only records that two prompts both rejected kept 251 of 254 (98.8%; specificity 61.1%). Specificity was 69.6% in A, 98.0% to 99.1% in B to D and 84.4% in E. In B to E and the further reviews, reviews, editorials and similar types had been removed from the sampled non-included records. A later-found scoring error affected A and B; corrected recall was 99.2% and 98.1%. On 80 Cochrane heart reviews with fuller criteria, recall was 98.5% (330 of 335). Adding a second model as a check lost 3 of 99 included studies.
 
-**Conclusions:** The aim was not met. This research prototype has not been shown to keep 99% of included studies and should not replace human screening. Nobody checked the reference lists or misses by hand, and the model may have seen these reviews in training.
+**Conclusions:** The aim was not met. This research prototype has not been shown to keep 99% of included studies and should not replace human screening. Reference lists and misses were not hand-checked, and the model may have seen these reviews in training.
 
 **Registration and funding:** Not registered externally; protocols were committed to the authors' own repository. Funding: [OWNER TO CONFIRM].
 

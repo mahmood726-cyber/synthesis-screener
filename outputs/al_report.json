@@ -1,0 +1,58 @@
+{
+ "scored": 258,
+ "D_excluded": 95,
+ "D_excluded_includes": 3,
+ "lost_includes_not_flagged": 3,
+ "lost": [
+  {
+   "id": "PMC13354381|38591260",
+   "D": 10,
+   "tier": "registry+methods"
+  },
+  {
+   "id": "PMC9560511|30092443",
+   "D": 15,
+   "tier": "registry"
+  },
+  {
+   "id": "PMC12577940|29540325",
+   "D": 10,
+   "tier": "registry"
+  }
+ ],
+ "U": {
+  "kept": 416,
+  "pool_share": 0.44587352625937837,
+  "includes_kept": 99,
+  "reads_per_include": 4.202020202020202
+ },
+ "X": {
+  "kept": 321,
+  "pool_share": 0.3440514469453376,
+  "includes_kept": 96,
+  "reads_per_include": 3.34375
+ },
+ "relative_fall_in_share": 0.2283653846153846,
+ "pool_includes": 99,
+ "by_tier": {
+  "methods": {
+   "records": 73,
+   "includes": 8,
+   "excluded": 37,
+   "excluded_includes": 0
+  },
+  "registry": {
+   "records": 128,
+   "includes": 48,
+   "excluded": 41,
+   "excluded_includes": 2
+  },
+  "registry+methods": {
+   "records": 57,
+   "includes": 13,
+   "excluded": 17,
+   "excluded_includes": 1
+  }
+ },
+ "adopted": false
+}

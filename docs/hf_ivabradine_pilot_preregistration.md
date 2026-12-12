@@ -53,3 +53,7 @@ One drug and about 20 studies: passing cannot certify any recall level (598 stud
 - T2: Tight holds at most 50% of Q-broad records (median over targets).
 - Reported: all target studies reached by (earlier lists) + (Tight after the cutoff), and that reading load against Q-broad. A measurement only; HF1's no-exclusion rule stands.
 - IV iron is **not blind** for HF2 either: the peer session reported a tight filtered search (191 records) that found all 25 randomised reports.
+
+## Amendment 4 (2026-12-12, AFTER the first HF1/HF2 results; owner: take trials from forest plots, demographic tables and other parts of the papers)
+First results (kept as the pre-registered ones): B2 168/212 (79.2%, fail); B3 median 26.6% (pass); T1 64/72 (fail); T2 median 23.9% (pass).
+Second pass, post hoc and labelled as such: for the same 36 reviews, read every forest plot, characteristics/demographic table, outcome table, flow diagram and supplement figure; list each study as printed with its reference number and PubMed number from the review's reference list. Studies added this way are reported separately. Rules, queries and bars are unchanged.

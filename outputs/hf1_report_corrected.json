@@ -1,0 +1,1523 @@
+{
+ "ivabradine": {
+  "rct_rows": 389,
+  "studies": 198,
+  "pmids": 90,
+  "pmids_not_found": [],
+  "reviews": 12,
+  "big_groups": [
+   [
+    "BEAUTIFUL",
+    "BEAUTIFUL (Fox 2008)",
+    "Fox 2008",
+    "Fox 2008 (R20)"
+   ],
+   [
+    "Ekman 2011",
+    "Reil 2012",
+    "SHIFT",
+    "SHIFT (Swedberg 2010)",
+    "Swedberg 2010",
+    "Swedberg 2010 (R21)"
+   ],
+   [
+    "ETHIC-AHF",
+    "ETHIC-AHF (Hidalgo 2016)",
+    "Hidalgo 2016",
+    "Hidalgo 2016a"
+   ],
+   [
+    "Wang 2017 (R102)",
+    "Wang 2017 (R104)",
+    "Wang 2017 (R106)",
+    "Wang 2017 (R107)"
+   ]
+  ],
+  "targets": [
+   {
+    "review": "28454527",
+    "search_end": "2016-01-31",
+    "cutoff": "2012-10-28",
+    "earlier_reviews": 1,
+    "q_broad": 316,
+    "q_mesh": 359,
+    "ref_studies": 1,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 1,
+    "n": 1,
+    "tier12_records": 200,
+    "tier12_share": 0.5571030640668524,
+    "train_reports": 30,
+    "train_uncovered": 1,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]"
+    ],
+    "tight_records": 81,
+    "tight_share_of_broad": 0.2563291139240506,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 44,
+    "missed_by_tight": []
+   },
+   {
+    "review": "28289533",
+    "search_end": "2016-08-31",
+    "cutoff": "2015-01-28",
+    "earlier_reviews": 2,
+    "q_broad": 366,
+    "q_mesh": 413,
+    "ref_studies": 3,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "CARVIVA HF (Volterrani 2011)",
+      "CARVIVA-HF",
+      "Volterrani 2011"
+     ]
+    ],
+    "reached": 2,
+    "n": 3,
+    "tier12_records": 139,
+    "tier12_share": 0.3365617433414044,
+    "train_reports": 30,
+    "train_uncovered": 1,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]"
+    ],
+    "tight_records": 93,
+    "tight_share_of_broad": 0.2540983606557377,
+    "test_studies": 2,
+    "test_in_mesh": 2,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 2,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 26,
+    "missed_by_tight": []
+   },
+   {
+    "review": "30462437",
+    "search_end": "2017-04-19",
+    "cutoff": "2015-08-28",
+    "earlier_reviews": 3,
+    "q_broad": 410,
+    "q_mesh": 463,
+    "ref_studies": 1,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 1,
+    "n": 1,
+    "tier12_records": 164,
+    "tier12_share": 0.3542116630669546,
+    "train_reports": 32,
+    "train_uncovered": 1,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]"
+    ],
+    "tight_records": 100,
+    "tight_share_of_broad": 0.24390243902439024,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 31,
+    "missed_by_tight": []
+   },
+   {
+    "review": "31308326",
+    "search_end": "2017-08-31",
+    "cutoff": "2016-04-19",
+    "earlier_reviews": 4,
+    "q_broad": 441,
+    "q_mesh": 495,
+    "ref_studies": 19,
+    "ref_without_pmid": 10,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 2,
+    "new_in_window": 3,
+    "tier3": [
+     [
+      "Abdel-Salam 2014 (R27)",
+      "Abdel-Salam 2015"
+     ],
+     [
+      "J-SHIFT",
+      "Tsutsui 2016",
+      "Tsutsui 2016 (R93)"
+     ],
+     [
+      "Sarullo 2010",
+      "Sarullo 2010 (R82)"
+     ],
+     [
+      "Kosmala 2013",
+      "Kosmala 2013 (R56)"
+     ]
+    ],
+    "reached": 5,
+    "n": 9,
+    "tier12_records": 157,
+    "tier12_share": 0.31717171717171716,
+    "train_reports": 32,
+    "train_uncovered": 1,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]"
+    ],
+    "tight_records": 105,
+    "tight_share_of_broad": 0.23809523809523808,
+    "test_studies": 7,
+    "test_in_mesh": 7,
+    "test_in_tight": 6,
+    "test_in_mesh_when_tight_built": 7,
+    "lists_plus_tight_window": 4,
+    "tight_window_records": 22,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "Zugck 2017"
+      ],
+      "pmids": [
+       "28408104"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "34636643",
+    "search_end": "2019-04-04",
+    "cutoff": "2016-08-28",
+    "earlier_reviews": 5,
+    "q_broad": 548,
+    "q_mesh": 612,
+    "ref_studies": 13,
+    "ref_without_pmid": 1,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 8,
+    "new_in_window": 2,
+    "tier3": [
+     [
+      "Pal 2015",
+      "Pal 2015 (R76)"
+     ],
+     [
+      "Cocco 2013"
+     ]
+    ],
+    "reached": 10,
+    "n": 12,
+    "tier12_records": 256,
+    "tier12_share": 0.41830065359477125,
+    "train_reports": 39,
+    "train_uncovered": 2,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]"
+    ],
+    "tight_records": 120,
+    "tight_share_of_broad": 0.21897810218978103,
+    "test_studies": 4,
+    "test_in_mesh": 4,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 4,
+    "lists_plus_tight_window": 9,
+    "tight_window_records": 31,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "Cocco 2013"
+      ],
+      "pmids": [
+       "24765517"
+      ]
+     },
+     {
+      "labels": [
+       "Hidalgo 2017"
+      ],
+      "pmids": [
+       "28342497"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "33147368",
+    "search_end": "2020-06-11",
+    "cutoff": "2018-04-04",
+    "earlier_reviews": 6,
+    "q_broad": 602,
+    "q_mesh": 669,
+    "ref_studies": 18,
+    "ref_without_pmid": 9,
+    "missed_by_q_broad": [
+     [
+      "Potapenko 2011",
+      "Potapenko 2011 (R78)"
+     ],
+     [
+      "Tatarchenko 2008",
+      "Tatarchenko 2008 (R92)"
+     ]
+    ],
+    "gained_by_q_mesh": 2,
+    "in_earlier_lists": 6,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "Potapenko 2011",
+      "Potapenko 2011 (R78)"
+     ],
+     [
+      "Tatarchenko 2008",
+      "Tatarchenko 2008 (R92)"
+     ]
+    ],
+    "reached": 7,
+    "n": 9,
+    "tier12_records": 184,
+    "tier12_share": 0.2750373692077728,
+    "train_reports": 43,
+    "train_uncovered": 3,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]",
+     "random*[tiab]"
+    ],
+    "tight_records": 181,
+    "tight_share_of_broad": 0.30066445182724255,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 3,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 7,
+    "tight_window_records": 39,
+    "missed_by_tight": []
+   },
+   {
+    "review": "34789473",
+    "search_end": "2021-05-31",
+    "cutoff": "2019-06-11",
+    "earlier_reviews": 7,
+    "q_broad": 670,
+    "q_mesh": 740,
+    "ref_studies": 91,
+    "ref_without_pmid": 74,
+    "missed_by_q_broad": [
+     [
+      "CONSTATHE-DHF",
+      "Lofrano-Alves 2016",
+      "Lofrano-Alves 2016 (R63)"
+     ],
+     [
+      "Potapenko 2011",
+      "Potapenko 2011 (R78)"
+     ],
+     [
+      "Tatarchenko 2008",
+      "Tatarchenko 2008 (R92)"
+     ]
+    ],
+    "gained_by_q_mesh": 3,
+    "in_earlier_lists": 11,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "Barilla 2016",
+      "Barill\u00e0 2016 (R35)"
+     ],
+     [
+      "CONSTATHE-DHF",
+      "Lofrano-Alves 2016",
+      "Lofrano-Alves 2016 (R63)"
+     ],
+     [
+      "Raja 2011",
+      "Raja 2018",
+      "Raja 2018 (R80)"
+     ],
+     [
+      "Ordu 2015",
+      "Ordu 2015 (R75)"
+     ],
+     [
+      "Sallam 2016",
+      "Sallam 2016 (R81)"
+     ]
+    ],
+    "reached": 12,
+    "n": 17,
+    "tier12_records": 176,
+    "tier12_share": 0.23783783783783785,
+    "train_reports": 46,
+    "train_uncovered": 3,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "placebo[tiab]",
+     "trial[ti]",
+     "random*[tiab]"
+    ],
+    "tight_records": 201,
+    "tight_share_of_broad": 0.3,
+    "test_studies": 6,
+    "test_in_mesh": 6,
+    "test_in_tight": 6,
+    "test_in_mesh_when_tight_built": 6,
+    "lists_plus_tight_window": 12,
+    "tight_window_records": 43,
+    "missed_by_tight": []
+   },
+   {
+    "review": "37808119",
+    "search_end": "2021-07-31",
+    "cutoff": "2020-05-28",
+    "earlier_reviews": 8,
+    "q_broad": 684,
+    "q_mesh": 754,
+    "ref_studies": 23,
+    "ref_without_pmid": 2,
+    "missed_by_q_broad": [
+     [
+      "CONSTATHE-DHF",
+      "Lofrano-Alves 2016",
+      "Lofrano-Alves 2016 (R63)"
+     ],
+     [
+      "Potapenko 2011",
+      "Potapenko 2011 (R78)"
+     ]
+    ],
+    "gained_by_q_mesh": 2,
+    "in_earlier_lists": 15,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "Cavusoglu 2015"
+     ],
+     [
+      "Mentz 2020",
+      "PRIME-HF"
+     ],
+     [
+      "Othman 2019"
+     ],
+     [
+      "Kanorskii 2011"
+     ],
+     [
+      "Tregubov 2015"
+     ],
+     [
+      "TREPPE"
+     ]
+    ],
+    "reached": 15,
+    "n": 21,
+    "tier12_records": 152,
+    "tier12_share": 0.20159151193633953,
+    "train_reports": 52,
+    "train_uncovered": 3,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "random*[tiab]",
+     "trial[ti]",
+     "placebo[tiab]"
+    ],
+    "tight_records": 202,
+    "tight_share_of_broad": 0.2953216374269006,
+    "test_studies": 6,
+    "test_in_mesh": 6,
+    "test_in_tight": 6,
+    "test_in_mesh_when_tight_built": 6,
+    "lists_plus_tight_window": 15,
+    "tight_window_records": 25,
+    "missed_by_tight": []
+   },
+   {
+    "review": "37915740",
+    "search_end": "2022-09-28",
+    "cutoff": "2020-07-28",
+    "earlier_reviews": 9,
+    "q_broad": 753,
+    "q_mesh": 823,
+    "ref_studies": 5,
+    "ref_without_pmid": 1,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 2,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "Bonnet 2017"
+     ],
+     [
+      "Adorisio 2019"
+     ]
+    ],
+    "reached": 2,
+    "n": 4,
+    "tier12_records": 219,
+    "tier12_share": 0.2660996354799514,
+    "train_reports": 59,
+    "train_uncovered": 3,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "random*[tiab]",
+     "trial[ti]",
+     "placebo[tiab]"
+    ],
+    "tight_records": 218,
+    "tight_share_of_broad": 0.28950863213811423,
+    "test_studies": 2,
+    "test_in_mesh": 2,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 2,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 36,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "Adorisio 2019"
+      ],
+      "pmids": [
+       "30686494"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "39425897",
+    "search_end": "2023-02-28",
+    "cutoff": "2021-09-28",
+    "earlier_reviews": 10,
+    "q_broad": 776,
+    "q_mesh": 846,
+    "ref_studies": 11,
+    "ref_without_pmid": 4,
+    "missed_by_q_broad": [
+     [
+      "CONSTATHE-DHF",
+      "Lofrano-Alves 2016",
+      "Lofrano-Alves 2016 (R63)"
+     ]
+    ],
+    "gained_by_q_mesh": 1,
+    "in_earlier_lists": 6,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "Mert 2017"
+     ]
+    ],
+    "reached": 6,
+    "n": 7,
+    "tier12_records": 166,
+    "tier12_share": 0.19621749408983452,
+    "train_reports": 61,
+    "train_uncovered": 4,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "random*[tiab]",
+     "trial[ti]",
+     "placebo[tiab]"
+    ],
+    "tight_records": 227,
+    "tight_share_of_broad": 0.2925257731958763,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 6,
+    "tight_window_records": 26,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "Mert 2017"
+      ],
+      "pmids": [
+       "28541596"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "41347156",
+    "search_end": "2024-09-01",
+    "cutoff": "2022-02-28",
+    "earlier_reviews": 11,
+    "q_broad": 841,
+    "q_mesh": 911,
+    "ref_studies": 1,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 1,
+    "n": 1,
+    "tier12_records": 197,
+    "tier12_share": 0.21624588364434688,
+    "train_reports": 62,
+    "train_uncovered": 5,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]",
+     "random*[tiab]",
+     "trial[ti]",
+     "placebo[tiab]"
+    ],
+    "tight_records": 245,
+    "tight_share_of_broad": 0.291319857312723,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 34,
+    "missed_by_tight": []
+   }
+  ],
+  "excluded_rows_with_reason": 87,
+  "excluded_rows_with_reason_and_pmid": 25,
+  "all_reference": {
+   "studies": 119,
+   "without_pmid": 87,
+   "q_broad": 841,
+   "q_mesh": 911,
+   "missed_by_q_broad": [
+    [
+     "CONSTATHE-DHF",
+     "Lofrano-Alves 2016",
+     "Lofrano-Alves 2016 (R63)"
+    ],
+    [
+     "Potapenko 2011",
+     "Potapenko 2011 (R78)"
+    ],
+    [
+     "Tatarchenko 2008",
+     "Tatarchenko 2008 (R92)"
+    ]
+   ],
+   "missed_by_q_mesh": []
+  }
+ },
+ "sglt2": {
+  "rct_rows": 87,
+  "studies": 39,
+  "pmids": 67,
+  "pmids_not_found": [],
+  "reviews": 12,
+  "big_groups": [],
+  "targets": [
+   {
+    "review": "35800782",
+    "search_end": "2021-12-31",
+    "cutoff": "2019-11-28",
+    "earlier_reviews": 1,
+    "q_broad": 1713,
+    "q_mesh": 1847,
+    "ref_studies": 5,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 4,
+    "new_in_window": 1,
+    "tier3": [],
+    "reached": 5,
+    "n": 5,
+    "tier12_records": 1297,
+    "tier12_share": 0.7022198159177044,
+    "train_reports": 12,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "placebo[tiab]"
+    ],
+    "tight_records": 410,
+    "tight_share_of_broad": 0.23934617629889082,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 5,
+    "tight_window_records": 285,
+    "missed_by_tight": []
+   },
+   {
+    "review": "39801811",
+    "search_end": "2022-12-31",
+    "cutoff": "2020-12-28",
+    "earlier_reviews": 2,
+    "q_broad": 2514,
+    "q_mesh": 2692,
+    "ref_studies": 3,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 0,
+    "new_in_window": 3,
+    "tier3": [],
+    "reached": 3,
+    "n": 3,
+    "tier12_records": 1715,
+    "tier12_share": 0.6370728083209509,
+    "train_reports": 13,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "placebo[tiab]"
+    ],
+    "tight_records": 583,
+    "tight_share_of_broad": 0.2319013524264121,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 3,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 3,
+    "tight_window_records": 371,
+    "missed_by_tight": []
+   },
+   {
+    "review": "40443580",
+    "search_end": "2023-12-31",
+    "cutoff": "2021-12-28",
+    "earlier_reviews": 3,
+    "q_broad": 3380,
+    "q_mesh": 3576,
+    "ref_studies": 2,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 1,
+    "tier3": [],
+    "reached": 2,
+    "n": 2,
+    "tier12_records": 1873,
+    "tier12_share": 0.5237695749440716,
+    "train_reports": 17,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "placebo[tiab]"
+    ],
+    "tight_records": 755,
+    "tight_share_of_broad": 0.22337278106508876,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 371,
+    "missed_by_tight": []
+   },
+   {
+    "review": "40656174",
+    "search_end": "2024-12-20",
+    "cutoff": "2022-12-28",
+    "earlier_reviews": 4,
+    "q_broad": 4326,
+    "q_mesh": 4565,
+    "ref_studies": 4,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "Lee 2021"
+     ],
+     [
+      "Omar 2021"
+     ]
+    ],
+    "reached": 2,
+    "n": 4,
+    "tier12_records": 2009,
+    "tier12_share": 0.4400876232201533,
+    "train_reports": 18,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "placebo[tiab]"
+    ],
+    "tight_records": 897,
+    "tight_share_of_broad": 0.2073509015256588,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 334,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "Afshani 2024"
+      ],
+      "pmids": [
+       "38511517"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "43069059",
+    "search_end": "2025-12-25",
+    "cutoff": "2023-12-20",
+    "earlier_reviews": 5,
+    "q_broad": 5452,
+    "q_mesh": 5720,
+    "ref_studies": 3,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 0,
+    "new_in_window": 3,
+    "tier3": [],
+    "reached": 3,
+    "n": 3,
+    "tier12_records": 2298,
+    "tier12_share": 0.40174825174825174,
+    "train_reports": 21,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1499,
+    "tight_share_of_broad": 0.27494497432134996,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 3,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 3,
+    "tight_window_records": 599,
+    "missed_by_tight": []
+   },
+   {
+    "review": "42952754",
+    "search_end": "2026-04-30",
+    "cutoff": "2024-12-25",
+    "earlier_reviews": 6,
+    "q_broad": 5959,
+    "q_mesh": 6231,
+    "ref_studies": 7,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 3,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "CANONICAL"
+     ],
+     [
+      "DELIVER"
+     ],
+     [
+      "EMPA-REG OUTCOME"
+     ],
+     [
+      "EMPEROR-Preserved"
+     ]
+    ],
+    "reached": 3,
+    "n": 7,
+    "tier12_records": 1819,
+    "tier12_share": 0.2919274594768095,
+    "train_reports": 24,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1657,
+    "tight_share_of_broad": 0.27806678972982046,
+    "test_studies": 4,
+    "test_in_mesh": 4,
+    "test_in_tight": 4,
+    "test_in_mesh_when_tight_built": 4,
+    "lists_plus_tight_window": 3,
+    "tight_window_records": 494,
+    "missed_by_tight": []
+   },
+   {
+    "review": "42729808",
+    "search_end": "2026-05-31",
+    "cutoff": "2025-04-28",
+    "earlier_reviews": 7,
+    "q_broad": 6056,
+    "q_mesh": 6330,
+    "ref_studies": 1,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 0,
+    "new_in_window": 1,
+    "tier3": [],
+    "reached": 1,
+    "n": 1,
+    "tier12_records": 1584,
+    "tier12_share": 0.2502369668246445,
+    "train_reports": 42,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1684,
+    "tight_share_of_broad": 0.27807133421400265,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 424,
+    "missed_by_tight": []
+   },
+   {
+    "review": "43104316",
+    "search_end": "2026-06-01",
+    "cutoff": "2025-05-28",
+    "earlier_reviews": 8,
+    "q_broad": 6068,
+    "q_mesh": 6342,
+    "ref_studies": 6,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 5,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "Lin 2024"
+     ]
+    ],
+    "reached": 5,
+    "n": 6,
+    "tier12_records": 1505,
+    "tier12_share": 0.23730684326710816,
+    "train_reports": 43,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1687,
+    "tight_share_of_broad": 0.27801582069874753,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 5,
+    "tight_window_records": 401,
+    "missed_by_tight": []
+   },
+   {
+    "review": "43090917",
+    "search_end": "2026-07-01",
+    "cutoff": "2025-06-01",
+    "earlier_reviews": 9,
+    "q_broad": 6157,
+    "q_mesh": 6431,
+    "ref_studies": 9,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 3,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "PRESERVED-HF program"
+     ],
+     [
+      "CAMEO-DAPA"
+     ],
+     [
+      "DETERMINE-Preserved"
+     ],
+     [
+      "EMPERIAL-Preserved"
+     ],
+     [
+      "Empagliflozin HFpEF+T2DM open-label RCT"
+     ]
+    ],
+    "reached": 4,
+    "n": 9,
+    "tier12_records": 1537,
+    "tier12_share": 0.23899860052868915,
+    "train_reports": 44,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1722,
+    "tight_share_of_broad": 0.2796816631476368,
+    "test_studies": 6,
+    "test_in_mesh": 6,
+    "test_in_tight": 6,
+    "test_in_mesh_when_tight_built": 6,
+    "lists_plus_tight_window": 4,
+    "tight_window_records": 418,
+    "missed_by_tight": []
+   },
+   {
+    "review": "42984665",
+    "search_end": "2026-07-21",
+    "cutoff": "2025-07-01",
+    "earlier_reviews": 10,
+    "q_broad": 6218,
+    "q_mesh": 6494,
+    "ref_studies": 3,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "Abou Warda et al."
+     ]
+    ],
+    "reached": 2,
+    "n": 3,
+    "tier12_records": 1508,
+    "tier12_share": 0.2322143517092701,
+    "train_reports": 53,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1734,
+    "tight_share_of_broad": 0.27886780315213894,
+    "test_studies": 2,
+    "test_in_mesh": 2,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 2,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 406,
+    "missed_by_tight": []
+   },
+   {
+    "review": "42926911",
+    "search_end": "2026-07-31",
+    "cutoff": "2025-07-21",
+    "earlier_reviews": 11,
+    "q_broad": 6252,
+    "q_mesh": 6529,
+    "ref_studies": 2,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 2,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 2,
+    "n": 2,
+    "tier12_records": 1510,
+    "tier12_share": 0.23127584622453667,
+    "train_reports": 55,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 1745,
+    "tight_share_of_broad": 0.2791106845809341,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 405,
+    "missed_by_tight": []
+   }
+  ],
+  "excluded_rows_with_reason": 6,
+  "excluded_rows_with_reason_and_pmid": 6,
+  "all_reference": {
+   "studies": 29,
+   "without_pmid": 0,
+   "q_broad": 6252,
+   "q_mesh": 6529,
+   "missed_by_q_broad": [],
+   "missed_by_q_mesh": []
+  }
+ },
+ "iron": {
+  "rct_rows": 111,
+  "studies": 41,
+  "pmids": 40,
+  "pmids_not_found": [],
+  "reviews": 12,
+  "big_groups": [
+   [
+    "Toblli 2007",
+    "Toblli 2007 (ref 34)",
+    "Toblli 2007 (subset of Toblli 2015)",
+    "Toblli NT-proBNP (2007)"
+   ]
+  ],
+  "targets": [
+   {
+    "review": "21942989",
+    "search_end": "2011-02-28",
+    "cutoff": "2009-11-28",
+    "earlier_reviews": 1,
+    "q_broad": 155,
+    "q_mesh": 199,
+    "ref_studies": 1,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 1,
+    "n": 1,
+    "tier12_records": 44,
+    "tier12_share": 0.22110552763819097,
+    "train_reports": 4,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]"
+    ],
+    "tight_records": 9,
+    "tight_share_of_broad": 0.05806451612903226,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 1,
+    "tight_window_records": 3,
+    "missed_by_tight": []
+   },
+   {
+    "review": "29174251",
+    "search_end": "2016-08-31",
+    "cutoff": "2010-02-28",
+    "earlier_reviews": 2,
+    "q_broad": 351,
+    "q_mesh": 416,
+    "ref_studies": 2,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 1,
+    "new_in_window": 1,
+    "tier3": [],
+    "reached": 2,
+    "n": 2,
+    "tier12_records": 255,
+    "tier12_share": 0.6129807692307693,
+    "train_reports": 4,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]"
+    ],
+    "tight_records": 23,
+    "tight_share_of_broad": 0.06552706552706553,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 16,
+    "missed_by_tight": []
+   },
+   {
+    "review": "30782220",
+    "search_end": "2017-12-31",
+    "cutoff": "2015-08-28",
+    "earlier_reviews": 3,
+    "q_broad": 429,
+    "q_mesh": 501,
+    "ref_studies": 7,
+    "ref_without_pmid": 1,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 4,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "IRON-HF",
+      "IRON-HF (Beck-da-Silva 2013; IV and oral arms)"
+     ]
+    ],
+    "reached": 5,
+    "n": 6,
+    "tier12_records": 145,
+    "tier12_share": 0.2894211576846307,
+    "train_reports": 5,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Randomized Controlled Trial\"[pt]"
+    ],
+    "tight_records": 25,
+    "tight_share_of_broad": 0.05827505827505827,
+    "test_studies": 2,
+    "test_in_mesh": 2,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 2,
+    "lists_plus_tight_window": 4,
+    "tight_window_records": 4,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "EFFECT-HF",
+       "EFFECT-HF (van Veldhuisen 2017)"
+      ],
+      "pmids": [
+       "28701470"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "33755777",
+    "search_end": "2020-12-05",
+    "cutoff": "2016-12-28",
+    "earlier_reviews": 4,
+    "q_broad": 660,
+    "q_mesh": 739,
+    "ref_studies": 7,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 5,
+    "new_in_window": 2,
+    "tier3": [],
+    "reached": 7,
+    "n": 7,
+    "tier12_records": 325,
+    "tier12_share": 0.4397834912043302,
+    "train_reports": 7,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 51,
+    "tight_share_of_broad": 0.07727272727272727,
+    "test_studies": 2,
+    "test_in_mesh": 2,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 2,
+    "lists_plus_tight_window": 7,
+    "tight_window_records": 20,
+    "missed_by_tight": []
+   },
+   {
+    "review": "38558909",
+    "search_end": "2021-10-31",
+    "cutoff": "2019-12-05",
+    "earlier_reviews": 5,
+    "q_broad": 770,
+    "q_mesh": 852,
+    "ref_studies": 7,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 7,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 7,
+    "n": 7,
+    "tier12_records": 212,
+    "tier12_share": 0.24882629107981222,
+    "train_reports": 9,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 58,
+    "tight_share_of_broad": 0.07532467532467532,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 7,
+    "tight_window_records": 12,
+    "missed_by_tight": []
+   },
+   {
+    "review": "36975880",
+    "search_end": "2022-12-31",
+    "cutoff": "2020-10-28",
+    "earlier_reviews": 6,
+    "q_broad": 908,
+    "q_mesh": 992,
+    "ref_studies": 12,
+    "ref_without_pmid": 2,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 7,
+    "new_in_window": 3,
+    "tier3": [],
+    "reached": 10,
+    "n": 10,
+    "tier12_records": 287,
+    "tier12_share": 0.28931451612903225,
+    "train_reports": 9,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 71,
+    "tight_share_of_broad": 0.07819383259911894,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 3,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 10,
+    "tight_window_records": 21,
+    "missed_by_tight": []
+   },
+   {
+    "review": "39727669",
+    "search_end": "2023-12-31",
+    "cutoff": "2021-12-28",
+    "earlier_reviews": 7,
+    "q_broad": 1057,
+    "q_mesh": 1144,
+    "ref_studies": 5,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 4,
+    "new_in_window": 1,
+    "tier3": [],
+    "reached": 5,
+    "n": 5,
+    "tier12_records": 302,
+    "tier12_share": 0.263986013986014,
+    "train_reports": 13,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 81,
+    "tight_share_of_broad": 0.07663197729422895,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 5,
+    "tight_window_records": 22,
+    "missed_by_tight": []
+   },
+   {
+    "review": "40896039",
+    "search_end": "2024-12-31",
+    "cutoff": "2022-12-28",
+    "earlier_reviews": 8,
+    "q_broad": 1185,
+    "q_mesh": 1276,
+    "ref_studies": 3,
+    "ref_without_pmid": 1,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 2,
+    "new_in_window": 0,
+    "tier3": [],
+    "reached": 2,
+    "n": 2,
+    "tier12_records": 312,
+    "tier12_share": 0.2445141065830721,
+    "train_reports": 14,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 88,
+    "tight_share_of_broad": 0.07426160337552742,
+    "test_studies": 0,
+    "test_in_mesh": 0,
+    "test_in_tight": 0,
+    "test_in_mesh_when_tight_built": 0,
+    "lists_plus_tight_window": 2,
+    "tight_window_records": 17,
+    "missed_by_tight": []
+   },
+   {
+    "review": "41711738",
+    "search_end": "2025-04-15",
+    "cutoff": "2023-12-28",
+    "earlier_reviews": 9,
+    "q_broad": 1221,
+    "q_mesh": 1312,
+    "ref_studies": 11,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [
+     [
+      "FAIR-HF2"
+     ]
+    ],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 7,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "FCM-HF-IN",
+      "FCM-HF-IN (Dhoot)"
+     ],
+     [
+      "FAIR-HF2"
+     ],
+     [
+      "Mollace 2022"
+     ]
+    ],
+    "reached": 8,
+    "n": 11,
+    "tier12_records": 210,
+    "tier12_share": 0.1600609756097561,
+    "train_reports": 14,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "\"Clinical Trial\"[pt]"
+    ],
+    "tight_records": 90,
+    "tight_share_of_broad": 0.07371007371007371,
+    "test_studies": 4,
+    "test_in_mesh": 3,
+    "test_in_tight": 2,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 8,
+    "tight_window_records": 12,
+    "missed_by_tight": [
+     {
+      "labels": [
+       "FCM-HF-IN",
+       "FCM-HF-IN (Dhoot)"
+      ],
+      "pmids": [
+       "32518682"
+      ]
+     }
+    ]
+   },
+   {
+    "review": "41896739",
+    "search_end": "2026-01-01",
+    "cutoff": "2024-04-15",
+    "earlier_reviews": 10,
+    "q_broad": 1352,
+    "q_mesh": 1443,
+    "ref_studies": 8,
+    "ref_without_pmid": 0,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 7,
+    "new_in_window": 0,
+    "tier3": [
+     [
+      "Toblli 2015",
+      "Toblli Echo (table says 2014)"
+     ]
+    ],
+    "reached": 7,
+    "n": 8,
+    "tier12_records": 291,
+    "tier12_share": 0.20166320166320167,
+    "train_reports": 19,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 255,
+    "tight_share_of_broad": 0.1886094674556213,
+    "test_studies": 1,
+    "test_in_mesh": 1,
+    "test_in_tight": 1,
+    "test_in_mesh_when_tight_built": 1,
+    "lists_plus_tight_window": 7,
+    "tight_window_records": 54,
+    "missed_by_tight": []
+   },
+   {
+    "review": "43003473",
+    "search_end": "2026-10-18",
+    "cutoff": "2025-01-01",
+    "earlier_reviews": 11,
+    "q_broad": 1447,
+    "q_mesh": 1538,
+    "ref_studies": 19,
+    "ref_without_pmid": 1,
+    "missed_by_q_broad": [],
+    "gained_by_q_mesh": 0,
+    "in_earlier_lists": 15,
+    "new_in_window": 1,
+    "tier3": [
+     [
+      "FERRIC-HF II",
+      "FERRIC-HF II (Charles-Edwards)"
+     ],
+     [
+      "FAIR-HFpEF"
+     ]
+    ],
+    "reached": 16,
+    "n": 18,
+    "tier12_records": 289,
+    "tier12_share": 0.18790637191157347,
+    "train_reports": 20,
+    "train_uncovered": 0,
+    "tight_terms": [
+     "random*[tiab]"
+    ],
+    "tight_records": 271,
+    "tight_share_of_broad": 0.18728403593642018,
+    "test_studies": 3,
+    "test_in_mesh": 3,
+    "test_in_tight": 3,
+    "test_in_mesh_when_tight_built": 3,
+    "lists_plus_tight_window": 16,
+    "tight_window_records": 49,
+    "missed_by_tight": []
+   }
+  ],
+  "excluded_rows_with_reason": 13,
+  "excluded_rows_with_reason_and_pmid": 13,
+  "all_reference": {
+   "studies": 23,
+   "without_pmid": 3,
+   "q_broad": 1447,
+   "q_mesh": 1538,
+   "missed_by_q_broad": [],
+   "missed_by_q_mesh": []
+  }
+ },
+ "pooled": {
+  "targets": 33,
+  "B2_reached": 164,
+  "B2_pairs": 207,
+  "B3_median_share": 0.2660996354799514,
+  "T1_kept": 64,
+  "T1_in_mesh": 72,
+  "T2_median_share": 0.23934617629889082,
+  "lists_plus_tight_window": 160,
+  "lists_pairs": 207,
+  "median_window_share_of_broad": 0.05656934306569343
+ }
+}

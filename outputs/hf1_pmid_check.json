@@ -1,0 +1,29 @@
+{
+ "ivabradine": {
+  "checked": 102,
+  "flagged": [
+   {
+    "pmid": "7682045",
+    "title": "Pacemaker mechanisms in cardiac tissue.",
+    "labels": [
+     "Darabantiu 2016"
+    ]
+   },
+   {
+    "pmid": "7869391",
+    "title": "L-type calcium currents of human myocytes from ventricle of non-failing and failing hearts and from atrium.",
+    "labels": [
+     "Mansour 2011"
+    ]
+   }
+  ]
+ },
+ "sglt2": {
+  "checked": 81,
+  "flagged": []
+ },
+ "iron": {
+  "checked": 49,
+  "flagged": []
+ }
+}

@@ -1,7 +1,7 @@
 """HF1/HF2 (docs/hf_ivabradine_pilot_preregistration.md): earlier meta-analyses as a screening-order guide and as training data for a tight search.
 Reads data/raw/hf1/<module>/{studies.csv,reviews.json}; queries PubMed (counts and PMIDs only; no key, no personal details). Writes outputs/hf1_report.json.
 No AI scoring. Usage: python scripts/67_hf1_analysis.py"""
-import csv, json, re, statistics, time
+import csv, json, re, statistics, sys, time
 from datetime import date
 from pathlib import Path
 import requests
@@ -10,6 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 H = ROOT / "data/raw/hf1"
 E = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 CACHE = H / "esearch_cache.json"
+WRONG = {"7682045", "7869391"}                      # cited by review 34636643 but are other papers (scripts/69)
+FIXED = "--corrected" in sys.argv
 cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
 
 MODULES = {"ivabradine": "HF-09", "sglt2": "HF-07", "iron": "HF-14"}
@@ -86,6 +88,10 @@ def is_rct_row(mod, x):
 def studies(mod):
     """Group report rows into studies: shared PMID or same normalised label."""
     rows = [x for x in csv.DictReader(open(H / mod / "studies.csv", encoding="utf-8-sig")) if is_rct_row(mod, x)]
+    if FIXED:
+        for x in rows:
+            if x["report_pmid"].strip() in WRONG:
+                x["report_pmid"] = ""
     parent = list(range(len(rows)))
 
     def find(i):
@@ -196,7 +202,7 @@ def main():
                          T2_median_share=statistics.median(t["tight_share_of_broad"] for t in built),
                          lists_plus_tight_window=sum(t["lists_plus_tight_window"] for t in built), lists_pairs=sum(t["n"] for t in built),
                          median_window_share_of_broad=statistics.median(t["tight_window_records"] / t["q_broad"] for t in built))
-    (ROOT / "outputs/hf1_report.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
+    (ROOT / ("outputs/hf1_report_corrected.json" if FIXED else "outputs/hf1_report.json")).write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out["pooled"], indent=1))
 
 

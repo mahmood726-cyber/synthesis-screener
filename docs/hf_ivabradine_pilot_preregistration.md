@@ -40,3 +40,16 @@ One drug and about 20 studies: passing cannot certify any recall level (598 stud
 ## Disclosure and amendment 2 (2026-12-12, after harvest counts for IV iron and SGLT2; before we ran any query)
 - Seen: another session of the same owner (hf-living-atlas) ran HF-14 searches with no date ceiling and reported that Q-broad (1,467 records) found all 31 HF trial reports listed as included in hf1/iron/studies.csv. **B1 for IV iron is therefore not blind**; it is re-run with the date ceiling and labelled "confirmatory only, result already known". It also reported two included-labelled records not eligible for an HF IV-iron question (PMID 28510680 oral iron; 20466657 design paper, not HF); the HF-eligibility rule already excludes these.
 - Change: reviews named in the protocol's prior-review register for a module are harvested in addition to the 12 (reason: the cap dropped the 2025 Nature Medicine IV-iron review, PMID 40159279). Results are reported with and without them.
+
+## Amendment 3 (2026-12-12, after all three harvests, before we ran any primary-study query)
+**Q-mesh for the other modules** (added to the module's Q-broad drug block with OR):
+- SGLT2: "Sodium-Glucose Transporter 2 Inhibitors"[Mesh] OR "Sodium-Glucose Transporter 2 Inhibitors"[Pharmacological Action] OR dapagliflozin[nm] OR empagliflozin[nm] OR canagliflozin[nm] OR ertugliflozin[nm] OR sotagliflozin[nm] OR dapagliflozin[ot] OR empagliflozin[ot] OR sotagliflozin[ot]
+- IV iron: "ferric carboxymaltose"[nm] OR "ferric derisomaltose"[nm] OR "Iron-Dextran Complex"[Mesh] OR "Ferric Oxide, Saccharated"[Mesh] OR "Anemia, Iron-Deficiency"[Mesh] OR "Iron Deficiencies"[Mesh] OR "intravenous iron"[ot] OR "iron deficiency"[ot] OR "ferric carboxymaltose"[ot]
+
+**Study grouping and filtering:** reports are one study if they share a PMID or a normalised study label (lower case, brackets and punctuation removed). Non-randomised, observational, meta-analysis, pooled and cross-trial rows are dropped, using each harvest's own markings; SGLT2 keeps only rows marked sglt2_study=yes.
+
+**HF2, tight search built from earlier reviews (owner's idea).** For each target, the training set is the PubMed reports of HF studies included in any earlier review. Tight = Q-mesh AND D, where D is an OR of design terms chosen by greedy set cover of the training reports from this fixed list: "Randomized Controlled Trial"[pt], "Controlled Clinical Trial"[pt], "Clinical Trial"[pt], randomized[tiab], randomised[tiab], randomly[tiab], random*[tiab], placebo[tiab], "double-blind"[tiab], "Double-Blind Method"[mh], trial[ti], trial[tiab]. Coverage is decided by PubMed itself; ties go to the term giving fewer hits, then list order. Nothing from the target is used to build it. Test set = the target's HF studies not included in any earlier review.
+- T1: Tight retrieves every test study that Q-mesh retrieves (pooled over unique study-target pairs).
+- T2: Tight holds at most 50% of Q-broad records (median over targets).
+- Reported: all target studies reached by (earlier lists) + (Tight after the cutoff), and that reading load against Q-broad. A measurement only; HF1's no-exclusion rule stands.
+- IV iron is **not blind** for HF2 either: the peer session reported a tight filtered search (191 records) that found all 25 randomised reports.

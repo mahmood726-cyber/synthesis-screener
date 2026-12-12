@@ -13,14 +13,28 @@ def boxes(path,w,h,items,arrows,size=7.0):
         ax.text(x+bw/2,y+bh/2,t,ha="center",va="center",fontsize=size,linespacing=1.35)
     for a,b in arrows: ax.annotate("",xy=b,xytext=a,arrowprops=dict(arrowstyle="-|>",color=MUTE,lw=1))
     fig.savefig(path,bbox_inches="tight",pad_inches=.04); plt.close(fig)
-# ---- screener fig1
-boxes(A/"figure1_design.png",7.4,5.6,[
- (18,89,64,10,"Published meta-analyses with identifiable included trials\n(Cochrane and PubMed Central); split by hashed review ID",MUTE),
- (0,70,30,11,"Development reviews\nprompt and cut-off (score < 25)\nchosen here",MUTE),
- (35,70,30,11,"24 held-back reviews",BLUE),
- (70,70,30,11,"Reviews never screened\nin an earlier run",BLUE),
- (35,48,30,15,"Run A: narrow topic pools\n1,034 records\nRun B: broad search-like pools\n2,682 records (same reviews)",BLUE),
- (70,48,30,15,"Run C: 20 reviews, two prompts\nRun D: 25 reviews\nRun E: authors' own PubMed\nsearches, 7 reviews",BLUE),
- (35,27,65,12,"Each record scored 0 to 100 from the review's title and methods text;\nexcluded if score < 25; otherwise left for a person to read",MUTE),
- (35,6,65,13,"Recall, specificity and projected reading compared with the goal:\nrecall of at least 99% with at most 3% of records read by a person.\nNot met.",ORG)],
- [((35,89),(15,81.5)),((50,89),(50,81.5)),((65,89),(85,81.5)),((50,70),(50,63.5)),((85,70),(85,63.5)),((50,48),(55,39.5)),((85,48),(80,39.5)),((67.5,27),(67.5,19.5))])
+# ---- screener fig1: design and flow of records (counts read from results/values.json)
+import json
+S=json.loads((A.parent/"results/values.json").read_text(encoding="utf-8"))["screen"]
+def flow(name, tp, fn, fp, tn):
+    return f"{name}\n{tp+fn+fp+tn:,} records scored\n{tp+fp:,} kept, {fn+tn:,} excluded\n(included missed: {fn})"
+def reg(r, neg, spec_key, total_neg):
+    tn=round(r[spec_key]*total_neg); tp=r["includes"]-r["includes_missed"]
+    return tp, r["includes_missed"], total_neg-tn, tn
+a=reg(S["A_reg"],None,"pooled_specificity",S["A_corr"]["neg"])
+b=reg(S["B_reg"],None,"spec_pooled",S["B_reg"]["negatives"])
+c4=lambda x:(x["tp"],x["fn"],x["fp"],x["tn"])
+n_reused=len(S["reuse"]["reused"]); n_unused=len(S["reuse"]["unused"])
+boxes(A/"figure1_design.png",7.4,6.4,[
+ (12,90,76,9,"Published meta-analyses with identifiable included trials\n(Cochrane and PubMed Central); split by hashed review ID",MUTE),
+ (0,71,23,13,"Development\nreviews: prompt\nand cut-off\n(score < 25) chosen",MUTE),
+ (25.5,71,23,13,"24 held-back\nreviews",BLUE),
+ (51,71,23,13,"New reviews\n(not screened\nbefore)",BLUE),
+ (76.5,71,23,13,f"Real searches:\n7 reviews\n{n_reused} screened before\n{n_unused} not",ORG),
+ (25.5,34,23,33,flow("Run A: narrow pools",*a)+"\n\n"+flow("Run B: broad pools",*b),BLUE),
+ (51,34,23,33,flow("Run C: 20 reviews",*c4(S["C"]))+"\n\n"+flow("Run D: 25 reviews",*c4(S["D"])),BLUE),
+ (76.5,52,23,15,flow("Run E",*c4(S["E"])),ORG),
+ (14,17,72,11,"Each record scored 0 to 100 from the review's title and abstract text;\nexcluded if score < 25; otherwise left for a person to read",MUTE),
+ (14,0,72,13,"Recall, specificity and projected reading compared with the goal:\nrecall of at least 99% with at most 3% of records read by a person.\nNot met.",ORG)],
+ [((20,90),(11.5,84.5)),((40,90),(37,84.5)),((60,90),(62.5,84.5)),((80,90),(88,84.5)),((37,71),(37,67.5)),((62.5,71),(62.5,67.5)),((88,71),(88,67.5)),
+  ((37,34),(40,28.5)),((62.5,34),(60,28.5)),((88,52),(80,28.5)),((50,17),(50,13.5))], size=6.5)

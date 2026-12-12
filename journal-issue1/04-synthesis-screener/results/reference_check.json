@@ -188,6 +188,91 @@
  },
  {
   "n": 12,
+  "doi": "10.7326/ANNALS-24-02189",
+  "pmid": "39993313",
+  "sha": "5f751c49beccdf98",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Development of Prompt Templates for Large Language Model–Driven Screening in Systematic Reviews",
+  "first_author": "Cao",
+  "years": [
+   2025
+  ],
+  "volume": "178",
+  "page": "389-401",
+  "pubmed_title": "Development of Prompt Templates for Large Language Model-Driven Screening in Systematic Reviews.",
+  "notes": []
+ },
+ {
+  "n": 13,
+  "doi": "10.1093/jamia/ocaf050",
+  "pmid": "40119675",
+  "sha": "8c6dd290cb44d3ae",
+  "problems": [],
+  "source": "Crossref",
+  "title": "High-performance automated abstract screening with large language model ensembles",
+  "first_author": "Sanghera",
+  "years": [
+   2025
+  ],
+  "volume": "32",
+  "page": "893-904",
+  "pubmed_title": "High-performance automated abstract screening with large language model ensembles.",
+  "notes": []
+ },
+ {
+  "n": 14,
+  "doi": "10.2196/67488",
+  "pmid": "40068152",
+  "sha": "7c732890eaa79a03",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Accuracy of Large Language Models for Literature Screening in Thoracic Surgery: Diagnostic Study",
+  "first_author": "Dai",
+  "years": [
+   2025
+  ],
+  "volume": "27",
+  "page": "e67488",
+  "pubmed_title": "Accuracy of Large Language Models for Literature Screening in Thoracic Surgery: Diagnostic Study.",
+  "notes": []
+ },
+ {
+  "n": 15,
+  "doi": "10.1186/s13643-024-02609-x",
+  "pmid": "39169386",
+  "sha": "c0f925d2b4764870",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Evaluating the effectiveness of large language models in abstract screening: a comparative analysis",
+  "first_author": "Li",
+  "years": [
+   2024
+  ],
+  "volume": "13",
+  "page": "219",
+  "pubmed_title": "Evaluating the effectiveness of large language models in abstract screening: a comparative analysis.",
+  "notes": []
+ },
+ {
+  "n": 16,
+  "doi": "10.1016/j.jclinepi.2026.112221",
+  "pmid": "41831731",
+  "sha": "5042913f4d6e66b6",
+  "problems": [],
+  "source": "Crossref",
+  "title": "Large language models show promising performance for some systematic review tasks but call for cautious implementation: a systematic review",
+  "first_author": "Laignelot",
+  "years": [
+   2026
+  ],
+  "volume": "194",
+  "page": "112221",
+  "pubmed_title": "Large language models show promising performance for some systematic review tasks but call for cautious implementation: a systematic review.",
+  "notes": []
+ },
+ {
+  "n": 17,
   "doi": "10.1136/bmj.h5527",
   "pmid": "26511519",
   "sha": "6d14d31985b267bb",
@@ -204,7 +289,7 @@
   "notes": []
  },
  {
-  "n": 13,
+  "n": 18,
   "doi": "10.1080/01621459.1927.10502953",
   "pmid": null,
   "sha": "0388e4da2eb3fd10",
@@ -219,7 +304,7 @@
   "page": "209-212"
  },
  {
-  "n": 14,
+  "n": 19,
   "doi": "10.1093/bioinformatics/btad651",
   "pmid": "37930897",
   "sha": "55985a99f7c68d8e",
@@ -235,7 +320,7 @@
   "pubmed_title": "MedCPT: Contrastive Pre-trained Transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval."
  },
  {
-  "n": 15,
+  "n": 20,
   "doi": "10.1017/rsm.2025.1",
   "pmid": "41626972",
   "sha": "c724991c0d6f91cf",
@@ -252,7 +337,7 @@
   "notes": []
  },
  {
-  "n": 16,
+  "n": 21,
   "doi": "10.17632/7sgmg89zb6.1",
   "pmid": null,
   "sha": "58f3e43625001bf5",

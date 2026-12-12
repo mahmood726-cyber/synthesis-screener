@@ -1,21 +1,41 @@
 # Numbers traced to project files or commits that are not on GitHub
 
-Compared with origin/master 1bb3e23; local HEAD 217aba7. Made by code/verify_numbers.py.
+Compared with origin/master 1bb3e23; local HEAD 8780fce. Made by code/verify_numbers.py.
 
 Sources not on GitHub: PROGRESS.md (not on GitHub); README.md (differs from GitHub); data/processed/corpus.parquet (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/fresh_A (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/fresh_B (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/llm_dev (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/llm_dev_v2 (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/llm_sealed (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/pmc_strict (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/pool_dev (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/pool_sealed (not on GitHub); data/raw/llm_runs_scratchpad_90a43036/real_search (not on GitHub); docs/COMPARISON.md (differs from GitHub); outputs/al_report.json (not on GitHub)
 
-## A. Not stated anywhere on GitHub (4 passages)
+## A. Not stated anywhere on GitHub (14 passages)
 
-- lost 3 of 99 included studies and failed.  
+- five of the seven reviews in E had been screened before, one while the method was being developed. Without that one, recall in E was 97.7% (42 of 43); on the two unused reviews, 92.3% (12 of 13).  
+  from: data/raw/llm_runs_scratchpad_90a43036/real_search
+- Combining B to E afterwards, without the development review, gave 97.0% (785 of 809).  
+  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search
+- Adding a second model as a check lost 3 of 99 included studies.  
   from: outputs/al_report.json
+- Of 383 table-cited PMIDs in the 25 reviews, 320 were counted; 10 were dropped as non-trial types, 49 for lack of a trial label and 4 for other reasons.  
+  from: data/raw/llm_runs_scratchpad_90a43036/pmc_strict
+- The development review, used to choose the cut-off, supplied 40 of the 83 included studies, all kept. Without it (post hoc), recall was 97.7% (42 of 43) and specificity 87.1%; on the two reviews not screened before it was 92.3% (12 of 13; Wilson 66.7% to 98.6%) and specificity 82.7%  
+  from: data/raw/llm_runs_scratchpad_90a43036/real_search
+- | E without the development review (post hoc) | 6 | 42 | 1 | 103 | 694 | 97.7 (87.9 to 99.6) | 97.2 | 87.1 (84.6 to 89.2) | 5 of 6 |  
+  from: data/raw/llm_runs_scratchpad_90a43036/real_search
+- | E, two reviews not screened before (post hoc) | 2 | 12 | 1 | 49 | 235 | 92.3 (66.7 to 98.6) | 91.7 | 82.7 (77.9 to 86.7) | 1 of 2 |  
+  from: data/raw/llm_runs_scratchpad_90a43036/real_search
+- 785 of 809 were kept (97.0%; Wilson 95.6% to 98.0%; bootstrap over 71 reviews 94.5% to 98.9%); with run B as recorded it was 784 of 809 (96.9%; Wilson 95.5% to 97.9%). With the development review included, as first drafted, it was 825 of 849 (97.2%).  
+  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search
+- gave 701 of 712 (98.5%; Wilson 97.3% to 99.1%; bootstrap over 64 reviews 97.3% to 99.4%).  
+  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search
+- The 809 included-study entries are not 809 different studies: 84 entries sit on records that appear in more than one review or run (691 distinct PubMed records). Counting each record once, 667 of 691 were kept (96.5%; Wilson 94.9% to 97.7%)  
+  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search
 - on two further pools | Failed: 3 of 99 included studies lost  
   from: outputs/al_report.json
 - The third reviewer scored 258 records, excluded 95 of them and lost 3 of the 99 included studies  
   from: outputs/al_report.json
 - 99 included studies (third-reviewer pools)  
   from: outputs/al_report.json
+- (691 distinct records among 809 entries, leaving out the development review)  
+  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search
 
-## B. Computed from non-public files, but every number also appears in a public file (96 passages)
+## B. Computed from non-public files, but every number also appears in a public file (95 passages)
 
 The match is by number only, within one public file; it does not prove the file states the same thing.
 
@@ -31,14 +51,14 @@ The match is by number only, within one public file; it does not prove the file 
   from: data/raw/llm_runs_scratchpad_90a43036/pmc_strict; public: journal-issue1/04-synthesis-screener/manuscript.md
 - | E, registered | 7 | 82 | 1 | 144 | 777 | 98.8 (93.5 to 99.8) | 97.6 | 84.4 (81.9 to 86.6) | 6 of 7 |  
   from: data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- 91.6% (164 of 179) on 20 new reviews, 99.1% (317 of 320) on 25 further reviews, and 98.8% (82 of 83) on seven real searches.  
+- Recall was 96.8% (244 of 252) in run A, 97.8% (261 of 267) in B, 91.6% (164 of 179) in C, 99.1% (317 of 320) in D and 98.8% (82 of 83) in E.  
   from: data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- Specificity was 69.6% on narrow pools, 98.0% to 99.1% on broad sample pools and 84.4% on real searches.  
+- Specificity was 69.6% in A, 98.0% to 99.1% in B to D and 84.4% in E.  
   from: data/raw/llm_runs_scratchpad_90a43036/fresh_B, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: README.md
-- corrected figures (post hoc) were 99.2% and 98.1%.  
+- corrected recall was 99.2% and 98.1%.  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet, data/raw/llm_runs_scratchpad_90a43036/pool_sealed; public: README.md
-- Post hoc pooling of runs B to E gave 825 of 849 (97.2%).  
-  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
+- used 24 reviews set aside before testing, with small same-topic samples of records (run A) and larger search-like samples (B); 20 new reviews (C); 25 more (D);  
+  from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict; public: README.md
 - 24 held-back reviews; up to 20 included studies and up to 60 randomly drawn topic records per review; 1,034 records (760 different PMIDs), 252 included.  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet; public: journal-issue1/04-synthesis-screener/manuscript.md
 - sampled to at most 150 records; included studies were guaranteed to be present; 2,682 records, 267 included.  
@@ -55,14 +75,22 @@ The match is by number only, within one public file; it does not prove the file 
   from: PROGRESS.md; public: journal-issue1/04-synthesis-screener/manuscript.md
 - the project record states the human share as 1% to 3%; 3% is used here  
   from: README.md; public: README.md
-- keep at least 99% of included studies while leaving at most 3% of records  
+- of at least 99% with people reading at most 3% of records  
   from: README.md; public: README.md
 - reviews reaching 95% recall  
   from: PROGRESS.md; public: README.md
-- The screener did not demonstrate 99% recall, and on real searches it left far more than 3% of records  
+- This research prototype has not been shown to keep 99% of included studies  
   from: README.md; public: README.md
 - Reviews with recall of 95% or more  
   from: PROGRESS.md; public: README.md
+- Of 148 table-cited PMIDs in the seven reviews, 83 were counted; 1 was a non-trial type, 45 had no trial label and 19 others were not retrieved or fell outside the cap.  
+  from: data/raw/llm_runs_scratchpad_90a43036/real_search; public: docs/COMPARISON.md
+- in 17 of 24 reviews the text still contained some results  
+  from: docs/COMPARISON.md; public: README.md
+- The project record reports 36 batches and 1,097 records  
+  from: docs/COMPARISON.md; public: docs/COMPARISON.md
+- it sampled 8, and 3 were unusable because their screening agent had filled records it did not score with a default score of 2  
+  from: docs/COMPARISON.md; public: README.md
 - three stored development runs (eight reviews, 586 records, 103 included, screened twice; four reviews, 1,434 records, 50 included)  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_dev, data/raw/llm_runs_scratchpad_90a43036/llm_dev_v2, data/raw/llm_runs_scratchpad_90a43036/pool_dev; public: journal-issue1/04-synthesis-screener/manuscript.md
 - changed no count of missed included studies at any cut-off from 15 to 40, and specificity by at most 0.001  
@@ -71,7 +99,7 @@ The match is by number only, within one public file; it does not prove the file 
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet; public: README.md
 - In the set used, two of 35 batches had an identical score and reason for more than 60% of records.  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed; public: docs/COMPARISON.md
-- this affected 39 of 77 batches (1,119 records, including one included study). On the 1,297 other-record decisions outside these batches, specificity was 98.5%, or about 37 reads per 1,000  
+- this affected 39 of 77 batches (1,119 records, including one included study). The project record reports 36 batches and 1,097 records; we could not reproduce that count from a stated rule. On the 1,297 other-record decisions outside these batches, specificity was 98.5%, or about 37 reads per 1,000  
   from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed; public: journal-issue1/04-synthesis-screener/manuscript.md
 - in 17 of 24 reviews the criteria text still contained some of the review's results  
   from: docs/COMPARISON.md; public: README.md
@@ -93,25 +121,19 @@ The match is by number only, within one public file; it does not prove the file 
   from: data/raw/llm_runs_scratchpad_90a43036/pmc_strict; public: docs/COMPARISON.md
 - (PMID 29766750), a follow-up of the New Nordic Diet (PMID 24664189) and an interval-training trial in sedentary older people (PMID 29963733)  
   from: data/raw/llm_runs_scratchpad_90a43036/pmc_strict; public: journal-issue1/04-synthesis-screener/manuscript.md
-- specificity fell to 84.4%, or about 175 reads per 1,000 records. Projected reading at 20 seconds per record ranged from 10 to 180 minutes (median 70) and fitted within one hour for three of seven reviews (two at 30 seconds)  
+- On all seven searches specificity was 84.4%, or about 175 reads per 1,000 records. Projected reading at 20 seconds per record ranged from 10 to 180 minutes (median 70) and fitted within one hour for three of seven reviews (two at 30 seconds)  
   from: data/raw/llm_runs_scratchpad_90a43036/real_search; public: docs/COMPARISON.md
 - about 85 studies matched from Cochrane labels were retained and 12 others removed  
   from: PROGRESS.md; public: docs/COMPARISON.md
-- gave 825 of 849 (97.2%; Wilson 95.8% to 98.1%; bootstrap over 72 reviews 94.7% to 98.9%); with run B as recorded it was 824 of 849 (97.1%; Wilson 95.7% to 98.0%).  
-  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- gave 741 of 752 (98.5%; Wilson 97.4% to 99.2%; bootstrap over 65 reviews 97.5% to 99.4%).  
-  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- The 849 included-study entries are not 849 different studies: 86 entries sit on records that appear in more than one review or run (729 distinct PubMed records). Counting each record once, 705 of 729 were kept (96.7%; Wilson 95.1% to 97.8%)  
-  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- | A | 24 (4 / 20) | 1,034 | 760 | 252 | 9 (5 to 20) | 30 (10 to 80) |  
+- | A | 24 (4 / 20) | 1,034 | 760 | 252 | 9 (5 to 20) | 30 (10 to 80) | 0 |  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet; public: journal-issue1/04-synthesis-screener/manuscript.md
-- | B | 24 (4 / 20) | 2,682 | 2,582 | 267 | 9 (5 to 33) | 112 (87 to 130) |  
+- | B | 24 (4 / 20) | 2,682 | 2,582 | 267 | 9 (5 to 33) | 112 (87 to 130) | 24 (run A) |  
   from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed; public: journal-issue1/04-synthesis-screener/manuscript.md
-- | C | 20 (3 / 17) | 2,328 | 2,309 | 179 | 7 (5 to 30) | 117 (95 to 142) |  
+- | C | 20 (3 / 17) | 2,328 | 2,309 | 179 | 7 (5 to 30) | 117 (95 to 142) | 0 |  
   from: data/raw/llm_runs_scratchpad_90a43036/fresh_A; public: journal-issue1/04-synthesis-screener/manuscript.md
-- | D | 25 (0 / 25) | 2,853 | 2,833 | 320 | 9 (5 to 40) | 116 (92 to 137) |  
+- | D | 25 (0 / 25) | 2,853 | 2,833 | 320 | 9 (5 to 40) | 116 (92 to 137) | 0 |  
   from: data/raw/llm_runs_scratchpad_90a43036/pmc_strict; public: journal-issue1/04-synthesis-screener/manuscript.md
-- | E | 7 (0 / 7) | 1,004 | 1,002 | 83 | 7 (5 to 40) | 151 (103 to 170) |  
+- | E | 7 (0 / 7) | 1,004 | 1,002 | 83 | 7 (5 to 40) | 151 (103 to 170) | 5 |  
   from: data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
 - Failed: recall 96.7%, share 5.6%  
   from: docs/COMPARISON.md; public: docs/COMPARISON.md
@@ -147,15 +169,11 @@ The match is by number only, within one public file; it does not prove the file 
   from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/real_search; public: README.md
 - changed 8 misses to 2 in one run  
   from: data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet; public: README.md
-- the AI-written searches retrieved as little as 18% of a review's trials  
-  from: docs/COMPARISON.md; public: README.md
-- in 17 reviews it included some results  
+- AI-written searches (Table 3) they retrieved as little as 18% of a review's trials  
   from: docs/COMPARISON.md; public: README.md
 - (24, in 13 clusters), used twice, and short of the 30 required  
   from: data/processed/corpus.parquet, PROGRESS.md; public: README.md
-- (729 distinct records among 849 entries)  
-  from: data/raw/llm_runs_scratchpad_90a43036/pool_sealed, data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search; public: journal-issue1/04-synthesis-screener/manuscript.md
-- excluded below 25. The goal of 99% recall with at most 3% human reading was not met  
+- The goal of 99% recall with at most 3% human reading was not met  
   from: README.md; public: README.md
 - run A 96.8%, run B 97.8%, run C 91.6% and 92.7%, run D 99.1%, run E 98.8%, heart samples 98.9% and 98.1%. Diamonds show higher post hoc corrected figures for runs A (99.2%) and B (98.1%). A dashed line marks 99%  
   from: data/raw/llm_runs_scratchpad_90a43036/fresh_A, data/raw/llm_runs_scratchpad_90a43036/fresh_B, data/raw/llm_runs_scratchpad_90a43036/pmc_strict, data/raw/llm_runs_scratchpad_90a43036/real_search, data/raw/llm_runs_scratchpad_90a43036/llm_sealed, data/processed/corpus.parquet, data/raw/llm_runs_scratchpad_90a43036/pool_sealed; public: docs/COMPARISON.md

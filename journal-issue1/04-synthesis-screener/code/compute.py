@@ -268,7 +268,98 @@ def screening():
 
     out["wilson_n_for_99"] = next(n for n in range(1, 5000) if wil(n, n)[0] >= 99)
     out["AI"]["reviews"] = jload(SCR / "outputs" / "ai_heart_report.json")["reviews"]
+    after_review(out, runs)
     return out
+
+
+# ---------------------------------------------------------------- additions after the independent review (12 December 2026)
+DEV_REVIEW = "PMC13186259"  # run E review that was also a development review
+RUN_DIRS = dict(dev=("llm_dev", "llm_dev_v2", "pool_dev"), A=("llm_sealed",), B=("pool_sealed",),
+                C=("fresh_A", "fresh_B"), D=("pmc_strict",), E=("real_search",))
+TRIAL = {"Randomized Controlled Trial", "Controlled Clinical Trial", "Clinical Trial", "Pragmatic Clinical Trial",
+         "Equivalence Trial"}  # scripts/26 and 29
+NOT_PRIMARY = {"Meta-Analysis", "Systematic Review", "Review", "Editorial", "Comment", "Letter", "News",
+               "Published Erratum", "Retraction of Publication", "Retracted Publication", "Practice Guideline",
+               "Guideline", "Case Reports"}
+
+
+def review_ids(name):
+    k = pd.read_csv(RUNS / name / "key_DO_NOT_READ.csv", dtype=str)
+    return set(k["rid" if "rid" in k.columns else "review"])
+
+
+def reuse():
+    used = {run: set().union(*(review_ids(n) for n in names)) for run, names in RUN_DIRS.items()}
+    e = used["E"]
+    earlier = {r: [run for run in ("dev", "A", "B", "C", "D") if r in used[run]] for r in sorted(e)}
+    return dict(earlier=earlier, reused=sorted(r for r in e if earlier[r]), unused=sorted(r for r in e if not earlier[r]),
+                held_back_before_A=len(used["A"] & used["dev"]), c_before=len(used["C"] & (used["dev"] | used["A"])),
+                d_before=len(used["D"] & (used["dev"] | used["A"] | used["C"])))
+
+
+def dropped():
+    """Table-cited PMIDs of runs D and E that were not counted as included studies, by reason (cache read only)."""
+    import sqlite3
+    sys.path.insert(0, str(SCR / "src"))
+    from cardiotitan import pubmed
+    from cardiotitan.pmc import extract_strict
+    db = sqlite3.connect((SCR / "data" / "raw" / pubmed.CACHE_FILE).resolve().as_uri() + "?mode=ro", uri=True)
+    out = {}
+    for run, name in (("D", "pmc_strict"), ("E", "real_search")):
+        k = pd.read_csv(RUNS / name / "key_DO_NOT_READ.csv", dtype=str)
+        t = dict(reviews=0, cited=0, counted=0, non_trial_type=0, no_trial_tag=0, other=0)
+        for rid, g in k.groupby("rid"):
+            cited = set(extract_strict((SCR / "data" / "raw" / "pmc" / f"{rid}.xml").read_text(encoding="utf-8"))["pmids"])
+            pos = set(g[g.label == "1"].pmid)
+            assert pos <= cited, rid
+            t["reviews"] += 1
+            t["cited"] += len(cited)
+            t["counted"] += len(pos)
+            for p in cited - pos:
+                row = db.execute("select js from rec where pmid=?", (p,)).fetchone()
+                types = set(json.loads(row[0])["ptypes"]) if row else None
+                if types is not None and types & NOT_PRIMARY:
+                    t["non_trial_type"] += 1
+                elif types is not None and not types & TRIAL:
+                    t["no_trial_tag"] += 1
+                else:
+                    t["other"] += 1
+        assert t["cited"] == t["counted"] + t["non_trial_type"] + t["no_trial_tag"] + t["other"], run
+        out[run] = t
+    db.close()
+    return out
+
+
+def pool(df):
+    inc = df[df.label == 1]
+    tp = int((inc.s >= 25).sum())
+    return dict(tp=tp, n=len(inc), pct=100 * tp / len(inc), ci=wil(tp, len(inc)), boot=boot(inc),
+                reviews=int(df.rid.nunique()))
+
+
+def after_review(out, runs):
+    out["reuse"] = reuse()
+    out["dropped"] = dropped()
+    e = runs["E"]
+    for key, sub in (("E_nodev", e[e.rid != DEV_REVIEW]), ("E_unused", e[e.rid.isin(out["reuse"]["unused"])])):
+        out[key] = summary(sub)
+    rep = jload(SCR / "outputs" / "real_search_report.json")["per_review"]
+    mins = {r["review_id"]: r["minutes_20s"] for r in rep}
+    out["E_unused_minutes"] = sorted(mins[r] for r in out["reuse"]["unused"])
+    allb = pd.concat([runs[k] for k in "BCDE"])
+    nd = allb[allb.rid != DEV_REVIEW]
+    out["pool_nodev"] = pool(nd)
+    out["pool_nodev_pmc"] = pool(nd[nd.rid.str.startswith("PMC")])
+    inc = nd[nd.label == 1]
+    g = inc.assign(miss=inc.s < 25).groupby("pmid").miss.agg(["any", "all", "size"])
+    k = int(len(g) - g["any"].sum())
+    out["pool_nodev_distinct"] = dict(tp=k, n=len(g), pct=100 * k / len(g), ci=wil(k, len(g)),
+                                      shared_rows=int((g["size"] > 1).sum()), miss_any=int(g["any"].sum()),
+                                      miss_all=int(g["all"].sum()))
+    reg_b = jload(SCR / "outputs" / "sealed_realistic_report.json")
+    tp = out["pool_nodev"]["tp"] - out["B_corr"]["tp"] + (reg_b["includes"] - reg_b["includes_missed"])
+    n = out["pool_nodev"]["n"]
+    out["pool_nodev_regB"] = dict(tp=tp, n=n, pct=100 * tp / n, ci=wil(tp, n))
 
 
 def build():

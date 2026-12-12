@@ -137,17 +137,22 @@ for label, x, src in (("C, prompt 1, registered", C, C_RAW), ("C, prompt 3, regi
     row(label, x["reviews"], x["tp"], x["fn"], x["fp"], x["tn"], x["macro"], x["ge95"], src)
 
 # ------------------------------------------------------------ abstract
-c(f"recall was {pc(a0tp, A0['includes'])}% ({a0tp} of {A0['includes']}) and {pc(b0tp, B0['includes'])}% ({b0tp} of {B0['includes']}) on 24 held-back reviews", A_REG + B_REG)
-c(f"{f1(C['recall'])}% ({C['tp']} of {C['includes']}) on 20 new reviews, {f1(D['recall'])}% ({D['tp']} of {D['includes']}) on 25 further reviews, and {f1(E['recall'])}% ({E['tp']} of {E['includes']}) on seven real searches.", C_RAW + D_RAW + E_RAW)
+c(f"Recall was {pc(a0tp, A0['includes'])}% ({a0tp} of {A0['includes']}) in run A, {pc(b0tp, B0['includes'])}% ({b0tp} of {B0['includes']}) in B, {f1(C['recall'])}% ({C['tp']} of {C['includes']}) in C, {f1(D['recall'])}% ({D['tp']} of {D['includes']}) in D and {f1(E['recall'])}% ({E['tp']} of {E['includes']}) in E.", A_REG + B_REG + C_RAW + D_RAW + E_RAW)
+RU, EN, EU = S["reuse"], S["E_nodev"], S["E_unused"]
+must(len(RU["reused"]) == 5 and len(RU["unused"]) == 2 and RU["earlier"]["PMC13186259"] == ["dev"], "run E reuse")
+must([RU["earlier"][r] for r in ("PMC13418259", "PMC13341816", "PMC12662640", "PMC13476264")] == [["A", "B"], ["C"], ["D"], ["D"]], "reuse by run")
+must(RU["held_back_before_A"] == RU["c_before"] == RU["d_before"] == 0, "no other reuse")
+c(f"five of the seven reviews in E had been screened before, one while the method was being developed. Without that one, recall in E was {f1(EN['recall'])}% ({EN['tp']} of {EN['includes']}); on the two unused reviews, {f1(EU['recall'])}% ({EU['tp']} of {EU['includes']}).", E_RAW)
 spec_b = [100 * B0["spec_pooled"], C["spec"], C3["spec"], D["spec"]]
-c(f"Specificity was {pc(a0tn, a0neg)}% on narrow pools, {f1(min(spec_b))}% to {f1(max(spec_b))}% on broad sample pools and {f1(E['spec'])}% on real searches.", A_REG + B_REG + C3_RAW + D_RAW + E_RAW)
-c(f"corrected figures (post hoc) were {f1(Ac['recall'])}% and {f1(Bc['recall'])}%.", A_RAW + B_RAW)
-pa = S["pool_all"]
-c(f"Post hoc pooling of runs B to E gave {pa['tp']} of {pa['n']} ({f1(pa['pct'])}%).", B_RAW + C_RAW + D_RAW + E_RAW)
+c(f"Specificity was {pc(a0tn, a0neg)}% in A, {f1(min(spec_b))}% to {f1(max(spec_b))}% in B to D and {f1(E['spec'])}% in E.", A_REG + B_REG + C3_RAW + D_RAW + E_RAW)
+c(f"corrected recall was {f1(Ac['recall'])}% and {f1(Bc['recall'])}%.", A_RAW + B_RAW)
+pn = S["pool_nodev"]
+c(f"Combining B to E afterwards, without the development review, gave {f1(pn['pct'])}% ({pn['tp']} of {pn['n']}).", B_RAW + C_RAW + D_RAW + E_RAW)
 ph = S["AIAK"]["included"]
-c(f"In the two heart-review samples the screener kept {ph['kept']} of {ph['n']} ({f1(100*ph['share'])}%).", AIAK)
+c(f"In the heart samples recall was {f1(100*ph['share'])}% ({ph['kept']} of {ph['n']}).", AIAK)
 al = S["al"]
-c(f"lost {al['D_excluded_includes']} of {al['pool_includes']} included studies and failed.", AL)
+c(f"used {Ac['reviews']} reviews set aside before testing, with small same-topic samples of records (run A) and larger search-like samples (B); {C['reviews']} new reviews (C); {D['reviews']} more (D);", A_RAW + C_RAW + D_RAW)
+c(f"Adding a second model as a check lost {al['D_excluded_includes']} of {al['pool_includes']} included studies.", AL)
 
 # ------------------------------------------------------------ methods
 dv = S["dev"]
@@ -174,12 +179,12 @@ rec("run C, recall of at least 99% when a record is excluded only if both prompt
 rec("whether the lower interval limit supported 99% recall", P_D, r"99")
 rec("recall of at least 99% (pooled and averaged over reviews), at least 95% of reviews reaching 95% recall, and at most 3% of records read by a person, on at least 30 held-back reviews and 500 included studies", PROG, r"99%", r"95%", r"3%", r"30", r"500")
 rec("the project record states the human share as 1% to 3%; 3% is used here", README, r"1-3%")
-rec("keep at least 99% of included studies while leaving at most 3% of records", README, r"99%", r"3%")
+rec("of at least 99% with people reading at most 3% of records", README, r"99%", r"3%")
 rec("reviews reaching 95% recall", PROG, r"95%")
 rec("assuming 2% of records are includes plus a 0.2% audit of exclusions", P_B, r"2%", r"0\.2%")
 rec("Time per record (20 seconds) is an assumption", P_B, r"20 ?s")
 
-rec("The screener did not demonstrate 99% recall, and on real searches it left far more than 3% of records", README, r"99%", r"3%")
+rec("This research prototype has not been shown to keep 99% of included studies", README, r"99%")
 rec("For run B and later broad pools, reading per 1,000-record search", P_B, r"1,?000")
 rec("Specificity at 99% recall, named in protocol A", P_A, r"99%")
 rec("exclude if score below 25", P_A, r"25")
@@ -187,6 +192,23 @@ rec("Reviews with recall of 95% or more", PROG, r"95%")
 c("Runs A and B used the same 24 held-back reviews", [P_A, P_B])
 rec("the same 24 reviews; a broad PubMed search", P_A, r"24")
 rec("also named specificity at 99% recall (descriptive)", P_A, r"99%")
+
+# ------------------------------------------------------------ passages added after the independent review
+dd, de = S["dropped"]["D"], S["dropped"]["E"]
+PMC_SRC = ["scripts/26_build_pmc_strict_pools.py", "scripts/29_real_search_pools.py"]
+c(f"Of {dd['cited']} table-cited PMIDs in the {dd['reviews']} reviews, {dd['counted']} were counted; {dd['non_trial_type']} were dropped as non-trial types, {dd['no_trial_tag']} for lack of a trial label and {dd['other']} for other reasons.", D_RAW + PMC_SRC)
+c(f"Of {de['cited']} table-cited PMIDs in the seven reviews, {de['counted']} were counted; {de['non_trial_type']} was a non-trial type, {de['no_trial_tag']} had no trial label and {de['other']} others were not retrieved or fell outside the cap.", E_RAW + PMC_SRC)
+rec("the same rule, and the study also had to be retrieved by the search (at most 40 per review)", "scripts/29_real_search_pools.py", r"40")
+rec("Five of the seven had been screened earlier (one in the development runs, one in runs A and B, one in run C and two in run D); only two had not.", ROOT / "results" / "values.json", r'"reused"')
+rec("The run E protocol noted that some had been screened before.", P_E, r"screened in earlier")
+rec("in 17 of 24 reviews the text still contained some results", COMP, r"17 of 24 sealed reviews")
+READ = ROOT / "results" / "criteria_text_reading.txt"
+rec("in 6 of 20 reviews in run C, 8 of 25 in run D and 6 of 7 in run E", READ, r"TOTAL run C: 6 of 20", r"TOTAL run D: 8 of 25", r"TOTAL run E: 6 of 7")
+rec("every screening agent identified for runs A to E and the heart samples recorded claude-sonnet-5-5 and no other model", ROOT / "results" / "screener_agents.txt", r"claude-sonnet-5-5")
+rec("at most 50 records were drawn at random for each review, and abstracts were cut at 2,500 characters", "scripts/58_heart_batches.py", r"PER_REVIEW, PER_FILE, SEED = 40, 50", r"\[:2500\]")
+rec("The project record reports 36 batches and 1,097 records", COMP, r"36 of 77", r"1,097")
+rec("it sampled 8, and 3 were unusable because their screening agent had filled records it did not score with a default score of 2", COMP, r"Three of the 8 sampled reviews were unusable", r"default score of 2")
+rec("but it rests on only five reviews", COMP, r"5 reviews")
 
 # ------------------------------------------------------------ correction and departures
 dp_ = dv[2]
@@ -203,9 +225,10 @@ c(f"recorded recall was {f1(100*tr['pooled_recall'])}% ({tr['includes']-tr['incl
 must(S["A_batches_second"] == [2, 35], f"run A bulk {S['A_batches_second']}")
 c("In the set used, two of 35 batches had an identical score and reason for more than 60% of records.", [RUN + "llm_sealed"])
 bk = S["bulk"]
-c(f"this affected {bk['batches']} of {bk['of']} batches ({n_(bk['records'])} records, including one included study). On the {n_(bk['others'])} other-record decisions outside these batches, specificity was {f1(bk['spec'])}%, or about {bk['reads']:.0f} reads per 1,000", B_RAW)
+c(f"this affected {bk['batches']} of {bk['of']} batches ({n_(bk['records'])} records, including one included study). The project record reports 36 batches and 1,097 records; we could not reproduce that count from a stated rule. On the {n_(bk['others'])} other-record decisions outside these batches, specificity was {f1(bk['spec'])}%, or about {bk['reads']:.0f} reads per 1,000", B_RAW)
 must(bk["includes"] == 1, "one bulk include")
 rec("in 17 of 24 reviews the criteria text still contained some of the review's results", COMP, r"17 of 24 sealed reviews")
+rec("Counting batches in which at least 60% of records had the same score", ROOT / "code" / "compute.py", r">= 0\.6")
 rec("protocol required batches with more than 60% identical outputs", P_AB, r"60%")
 c(f"The held-back set had 24 reviews ({S['clusters_sealed']} independent clusters), not the 30 the goal required.", [CORPUS, RUN + "llm_sealed", PROG])
 
@@ -232,23 +255,33 @@ c(f"recall {f1(D['recall'])}%, but the lower interval limit of {f1(D['ci'][0])}%
 must(S["D_missed_pmids"] == sorted(["29766750", "24664189", "29963733"]), "D missed PMIDs")
 c("(PMID 29766750), a follow-up of the New Nordic Diet (PMID 24664189) and an interval-training trial in sedentary older people (PMID 29963733)", D_RAW)
 et = S["E_time"]
-c(f"specificity fell to {f1(E['spec'])}%, or about {E['reads']:.0f} reads per 1,000 records. Projected reading at 20 seconds per record ranged from {et['minutes'][0]:.0f} to {et['minutes'][-1]:.0f} minutes (median {et['median']:.0f}) and fitted within one hour for three of seven reviews (two at 30 seconds)", E_RAW + [OUT + "real_search_report.json"])
+c(f"On all seven searches specificity was {f1(E['spec'])}%, or about {E['reads']:.0f} reads per 1,000 records. Projected reading at 20 seconds per record ranged from {et['minutes'][0]:.0f} to {et['minutes'][-1]:.0f} minutes (median {et['median']:.0f}) and fitted within one hour for three of seven reviews (two at 30 seconds)", E_RAW + [OUT + "real_search_report.json"])
 must(et["within20"] == 3 and et["within30"] == 2, "three and two of seven")
+
+c(f"The development review, used to choose the cut-off, supplied 40 of the {E['includes']} included studies, all kept. Without it (post hoc), recall was {f1(EN['recall'])}% ({EN['tp']} of {EN['includes']}) and specificity {f1(EN['spec'])}%; on the two reviews not screened before it was {f1(EU['recall'])}% ({EU['tp']} of {EU['includes']}; Wilson {f1(EU['ci'][0])}% to {f1(EU['ci'][1])}%) and specificity {f1(EU['spec'])}%", E_RAW)
+um = S["E_unused_minutes"]
+c(f"For the two unused reviews the projections were {um[0]:.0f} and {um[1]:.0f} minutes.", [OUT + "real_search_report.json"])
+c(f"the two that had not are those projected at {um[0]:.0f} and {um[1]:.0f} minutes.", [OUT + "real_search_report.json"])
+row("E without the development review (post hoc)", 6, EN["tp"], EN["fn"], EN["fp"], EN["tn"], EN["macro"], EN["ge95"], E_RAW)
+row("E, two reviews not screened before (post hoc)", 2, EU["tp"], EU["fn"], EU["fp"], EU["tn"], EU["macro"], EU["ge95"], E_RAW)
 
 # ------------------------------------------------------------ pooled
 d_ = S["D_pooled"]
 c(f"It was {d_['includes']-d_['missed']} of {d_['includes']} ({pc(d_['includes']-d_['missed'], d_['includes'])}%; Wilson {f1(d_['ci'][0])}% to {f1(d_['ci'][1])}%).", [OUT + "pmc_strict_report.json"])
 rec("about 85 studies matched from Cochrane labels were retained and 12 others removed", PROG, r"85", r"12")
-pb, pm, pd_ = S["pool_all_regB"], S["pool_pmc"], S["pool_distinct"]
+pa = S["pool_all"]
+pn, pb, pm, pd_ = S["pool_nodev"], S["pool_nodev_regB"], S["pool_nodev_pmc"], S["pool_nodev_distinct"]
 POOL = B_RAW + C_RAW + D_RAW + E_RAW
-c(f"gave {pa['tp']} of {pa['n']} ({f1(pa['pct'])}%; Wilson {f1(pa['ci'][0])}% to {f1(pa['ci'][1])}%; bootstrap over {pa['reviews']} reviews {f1(pa['boot'][0])}% to {f1(pa['boot'][1])}%); with run B as recorded it was {pb['tp']} of {pb['n']} ({f1(pb['pct'])}%; Wilson {f1(pb['ci'][0])}% to {f1(pb['ci'][1])}%).", POOL + B_REG)
+c(f"{pn['tp']} of {pn['n']} were kept ({f1(pn['pct'])}%; Wilson {f1(pn['ci'][0])}% to {f1(pn['ci'][1])}%; bootstrap over {pn['reviews']} reviews {f1(pn['boot'][0])}% to {f1(pn['boot'][1])}%); with run B as recorded it was {pb['tp']} of {pb['n']} ({f1(pb['pct'])}%; Wilson {f1(pb['ci'][0])}% to {f1(pb['ci'][1])}%). With the development review included, as first drafted, it was {pa['tp']} of {pa['n']} ({f1(pa['pct'])}%).", POOL + B_REG)
 c(f"gave {pm['tp']} of {pm['n']} ({f1(pm['pct'])}%; Wilson {f1(pm['ci'][0])}% to {f1(pm['ci'][1])}%; bootstrap over {pm['reviews']} reviews {f1(pm['boot'][0])}% to {f1(pm['boot'][1])}%).", POOL)
-c(f"The {pa['n']} included-study entries are not {pa['n']} different studies: {pd_['shared_rows']} entries sit on records that appear in more than one review or run ({pd_['n']} distinct PubMed records). Counting each record once, {pd_['tp']} of {pd_['n']} were kept ({f1(pd_['pct'])}%; Wilson {f1(pd_['ci'][0])}% to {f1(pd_['ci'][1])}%)", POOL)
+c(f"The {pn['n']} included-study entries are not {pn['n']} different studies: {pd_['shared_rows']} entries sit on records that appear in more than one review or run ({pd_['n']} distinct PubMed records). Counting each record once, {pd_['tp']} of {pd_['n']} were kept ({f1(pd_['pct'])}%; Wilson {f1(pd_['ci'][0])}% to {f1(pd_['ci'][1])}%)", POOL)
 must(pd_["miss_any"] == pd_["miss_all"], "missed everywhere")
+rec("Four other run E reviews had also been screened before", ROOT / "results" / "values.json", r'"reused"')
 
 # ------------------------------------------------------------ Table 2 (characteristics)
+REUSED = {"A": "0", "B": "24 (run A)", "C": "0", "D": "0", "E": str(len(S["reuse"]["reused"]))}
 for lab, x, src in (("A", Ac, A_RAW), ("B", Bc, B_RAW), ("C", C, C_RAW), ("D", D, D_RAW), ("E", E, E_RAW)):
-    c(f"| {lab} | {x['reviews']} ({x['cochrane']} / {x['reviews']-x['cochrane']}) | {n_(x['records'])} | {n_(x['distinct'])} | {x['includes']} | {x['inc_med']:g} ({x['inc_min']} to {x['inc_max']}) | {x['rec_med']:.0f} ({x['rec_min']} to {x['rec_max']}) |", src)
+    c(f"| {lab} | {x['reviews']} ({x['cochrane']} / {x['reviews']-x['cochrane']}) | {n_(x['records'])} | {n_(x['distinct'])} | {x['includes']} | {x['inc_med']:g} ({x['inc_min']} to {x['inc_max']}) | {x['rec_med']:.0f} ({x['rec_min']} to {x['rec_max']}) | {REUSED[lab]} |", src)
 
 # ------------------------------------------------------------ conventional model and Table 3
 lx = S["lexical"]
@@ -298,14 +331,13 @@ must(f1(compute.wil(9, 9)[0]) == "70.1", "GLP-1 lower limit")
 c("a point estimate of 99% or more was seen only in run D (and, post hoc, in run A after correction)", D_RAW + A_RAW)
 must(all(x["ci"][0] < 99 for x in (Ac, Bc, C, C3, D, E)), "no lower limit reaches 99")
 rec("no run had a lower interval limit near 99%", README, r"99%")
-c(f"run C fell to about {C['recall']:.0f}%, pooled estimates were about {pa['pct']:.0f}% to {100*(d_['includes']-d_['missed'])/d_['includes']:.0f}%", POOL)
+c(f"run C fell to about {C['recall']:.0f}%, pooled estimates were about {S['pool_nodev']['pct']:.0f}% to {100*(d_['includes']-d_['missed'])/d_['includes']:.0f}%", POOL)
 c(f"about {Bc['reads']/10:.0f}% on broad sample pools that are easy to separate, {share:.0f}% on narrow topic pools and about {E['reads']/10:.0f}% on the authors' real searches", B_RAW + A_REG + E_RAW)
 c(f"specificity from {100*A0['pooled_specificity']:.0f}% to {100*B0['spec_pooled']:.0f}%", A_REG + B_REG)
 c(f"changed {A0['includes']-a0tp} misses to {Ac['fn']} in one run", A_REG + A_RAW)
-rec("the AI-written searches retrieved as little as 18% of a review's trials", COMP, r"Search recall by review 0\.18-1\.00")
-c(f"in {17} reviews it included some results", [COMP])
+rec("AI-written searches (Table 3) they retrieved as little as 18% of a review's trials", COMP, r"Search recall by review 0\.18-1\.00")
 c(f"(24, in {S['clusters_sealed']} clusters), used twice, and short of the 30 required", [CORPUS, PROG])
-c(f"({pd_['n']} distinct records among {pa['n']} entries)", POOL)
+c(f"({S['pool_nodev_distinct']['n']} distinct records among {S['pool_nodev']['n']} entries, leaving out the development review)", POOL)
 c("The correction of runs A and B is post hoc", [])
 c(f"at least {S['wilson_n_for_99']} with no misses, for the lower Wilson 95% limit to reach 99%", [])
 
@@ -314,7 +346,7 @@ rec("public commit 1bb3e23", ROOT / "results" / "github_head.txt", r"1bb3e23")
 rec("Python 3.13.13, scikit-learn 1.9.0, LightGBM 4.7.0, pandas 2.3.3, NumPy 2.4.6, SciPy 1.17.1", ROOT / "results" / "software_versions.txt", r"3\.13\.13", r"1\.9\.0", r"4\.7\.0", r"2\.3\.3", r"2\.4\.6", r"1\.17\.1")
 rec("CC BY 4.0", P_H1, r"CC BY 4\.0")
 rec("24 held-back reviews (runs A and B)", P_A, r"24")
-rec("excluded below 25. The goal of 99% recall with at most 3% human reading was not met", README, r"99%", r"3%")
+rec("The goal of 99% recall with at most 3% human reading was not met", README, r"99%", r"3%")
 c(f"run A {pc(a0tp, A0['includes'])}%, run B {pc(b0tp, B0['includes'])}%, run C {f1(C['recall'])}% and {f1(C3['recall'])}%, run D {f1(D['recall'])}%, run E {f1(E['recall'])}%, heart samples {pc(S['AI']['included']['kept'], S['AI']['included']['n'])}% and {pc(S['AK']['included']['kept'], S['AK']['included']['n'])}%. Diamonds show higher post hoc corrected figures for runs A ({f1(Ac['recall'])}%) and B ({f1(Bc['recall'])}%). A dashed line marks 99%", A_REG + B_REG + C_RAW + C3_RAW + D_RAW + E_RAW + AI + AK + A_RAW + B_RAW)
 rec("The dashed line is the 99% goal", README, r"99%")
 mins = [f"{m:.0f}" for m in et["minutes"]]
@@ -331,7 +363,11 @@ cited = json.loads((ROOT / "results" / "cited_numbers.json").read_text(encoding=
 must(all(all(x.values()) for x in cited.values()), "cited numbers present in abstracts")
 for phrase in ("sensitivity of 86.6% and dual screening 97.5%", "median of 5% of studies missed by single screeners, with a range of 0% to 58%",
                "With GPT-3.5 Turbo on five reviews, a sensitivity-oriented rule reached 94.6% to 99.8% sensitivity at 2.2% to 46.6% specificity",
-               "median specificity of 90.2% at 99% recall on 3,434 test reviews"):
+               "median specificity of 90.2% at 99% recall on 3,434 test reviews",
+               "with GPT-4 to 48,425 citations from 10 reviews reached a weighted sensitivity of 97.7% and specificity of 85.2%",
+               "tested on 23 Cochrane reviews with replicated searches of 119,695 records; sensitivity of the best model and prompt combinations ranged from 0.756 to 1.000 and precision from 0.004 to 0.096",
+               "pooled title and abstract sensitivity of 0.73",
+               "A systematic review of 63 studies found a median agreement with human reviewers on included records (analogous to sensitivity) of 0.92"):
     if not mark(phrase):
         BAD.append(f"cited phrase not found: {phrase!r}")
 

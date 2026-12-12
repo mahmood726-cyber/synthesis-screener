@@ -14,13 +14,13 @@
 
 ## Abstract
 
-**Background:** Screening takes much of the time of a systematic review. We set out to build a screener for cardiovascular randomised trials that would keep at least 99% of included studies while leaving at most 3% of records for a person to read.
+**Background:** Screening takes much of the time of a systematic review. We tried to build an automated screener for cardiovascular randomised trials, aiming for recall (the share of a review's included studies kept) of at least 99% with people reading at most 3% of records.
 
-**Methods:** A large language model (Claude Sonnet) scored each record from 0 to 100 against the review's title and methods text; records scoring below 25 were excluded. The reference standard was the list of studies each published review included. Five main runs (A to E), each with a protocol committed before screening, used held-back reviews with narrow and broad record pools, new reviews, and the review authors' own PubMed searches. Two samples of 40 Cochrane heart reviews were also screened. Recall concerns only included studies present in the record pools.
+**Methods:** A large language model (Claude Sonnet) scored each record from 0 to 100 against the review's title and methods text; records scoring below 25 were excluded. The comparison standard was each published review's own list of included studies, limited to PubMed-labelled trials. Five runs, each planned in writing beforehand, used 24 reviews set aside before testing, with small same-topic samples of records (run A) and larger search-like samples (B); 20 new reviews (C); 25 more (D); and samples from seven review authors' own PubMed searches (E). Two samples of 40 Cochrane heart reviews used fuller criteria. Specificity is the share of other records excluded.
 
-**Results:** The goal was not met. As obtained under the protocols, recall was 96.8% (244 of 252) and 97.8% (261 of 267) on 24 held-back reviews, 91.6% (164 of 179) on 20 new reviews, 99.1% (317 of 320) on 25 further reviews, and 98.8% (82 of 83) on seven real searches. Specificity was 69.6% on narrow pools, 98.0% to 99.1% on broad sample pools and 84.4% on real searches. After the results, we found a scoring fault in the first two runs; corrected figures (post hoc) were 99.2% and 98.1%. Post hoc pooling of runs B to E gave 825 of 849 (97.2%). In the two heart-review samples the screener kept 330 of 335 (98.5%). A later test of an added third reviewer on further records lost 3 of 99 included studies and failed. Projected reading fitted within one hour for three of the seven real searches.
+**Results:** Recall was 96.8% (244 of 252) in run A, 97.8% (261 of 267) in B, 91.6% (164 of 179) in C, 99.1% (317 of 320) in D and 98.8% (82 of 83) in E. However, five of the seven reviews in E had been screened before, one while the method was being developed. Without that one, recall in E was 97.7% (42 of 43); on the two unused reviews, 92.3% (12 of 13). Specificity was 69.6% in A, 98.0% to 99.1% in B to D and 84.4% in E. A later-found scoring error affected A and B; corrected recall was 99.2% and 98.1%. Combining B to E afterwards, without the development review, gave 97.0% (785 of 809). In the heart samples recall was 98.5% (330 of 335). Adding a second model as a check lost 3 of 99 included studies.
 
-**Conclusions:** The screener did not demonstrate 99% recall, and on real searches it left far more than 3% of records for a person. The reference standard is the reviews' own lists, not a human screening, and the reviews may be in the model's training data. It is a research prototype and should not replace human screening.
+**Conclusions:** The aim was not met. This research prototype has not been shown to keep 99% of included studies and should not replace human screening. Nobody checked the reference lists or misses by hand, and the model may have seen these published reviews in training.
 
 **Registration and funding:** Not registered externally; protocols were committed to the authors' own repository. Funding: [OWNER TO CONFIRM].
 
@@ -30,21 +30,31 @@ A single human reviewer screening abstracts misses relevant studies. In a random
 
 Large language models can be given a review's eligibility criteria in ordinary language. Reported performance varies with the model, prompt and review. With GPT-3.5 Turbo on five reviews, a sensitivity-oriented rule reached 94.6% to 99.8% sensitivity at 2.2% to 46.6% specificity [7]; other studies report lower sensitivity for included papers [8] or large differences between models and criteria [9]. A purpose-trained encoder ensemble, TITAN-SR, has been reported to reach a median specificity of 90.2% at 99% recall on 3,434 test reviews; its developers declare a commercial interest [10]. A joint position statement of four evidence-synthesis organisations asks that artificial intelligence (AI) be used with human oversight, shown not to compromise rigour, and reported transparently [11].
 
+Larger evaluations than ours have been published. Prompt templates applied with GPT-4 to 48,425 citations from 10 reviews reached a weighted sensitivity of 97.7% and specificity of 85.2% at abstract screening [12]. Six models, including a Claude model, were tested on 23 Cochrane reviews with replicated searches of 119,695 records; sensitivity of the best model and prompt combinations ranged from 0.756 to 1.000 and precision from 0.004 to 0.096 [13]. In six thoracic surgery meta-analyses, screening with two models, one of them Claude, and a third to settle disagreements had a pooled title and abstract sensitivity of 0.73 before the prompts were revised after error analysis [14]. A comparison on three benchmark data sets also included a Claude model [15]. A systematic review of 63 studies found a median agreement with human reviewers on included records (analogous to sensitivity) of 0.92 at title and abstract screening [16]. We did not search the literature systematically and do not claim to be first. What this study adds is narrow: an evaluation of one model on cardiovascular reviews, partly on the review authors' own searches, with a record of faults in the evaluation that could mislead others.
+
 Our goal, fixed before model testing, was a screener for cardiovascular randomised trials, using PubMed and trial registers only, with recall of at least 99% (pooled and averaged over reviews), at least 95% of reviews reaching 95% recall, and at most 3% of records read by a person, on at least 30 held-back reviews and 500 included studies [OWNER TO CONFIRM: the project record states the human share as 1% to 3%; 3% is used here].
 
-The intended use is as a first pass: the model excludes clear non-matches and a person reads everything it keeps. It was not tested as a replacement for full-text screening.
+The intended use is as a first pass: the model excludes clear non-matches and a person reads everything it keeps. It was not tested as a replacement for full-text screening. Later runs also used a practical aim of no more than one hour of reading.
 
 ## Methods
 
 ### Design
 
-This is a retrospective study of screening accuracy using published reviews. Figure 1 shows the design of runs A to E. The index test is the model's decision; the reference standard is inclusion of the study in the published review. The STARD 2015 checklist [12], adapted to a screening tool, is in Appendix 1.
+This is a retrospective study of screening accuracy using published reviews. Figure 1 shows the design of runs A to E. The index test is the model's decision; the reference standard is inclusion of the study in the published review. The STARD 2015 checklist [17], adapted to a screening tool, is in Appendix 1.
 
 ### Reviews and the reference standard
 
 Reviews were cardiovascular meta-analyses from two sources: Cochrane reviews whose included-study labels (author and year) we matched to PubMed records by program, and open-access articles in PubMed Central (PMC) whose tables cite the included studies with PubMed identifiers (PMIDs). Topics were selected by automated rules, and some sit at the edge of cardiology (for example, diet or exercise in older people). For runs D and E only studies cited in a table of characteristics of included studies were counted as included.
 
-Before any model was run, reviews were assigned to development, validation or held-back ("sealed") groups by a hash of an identifier for each cluster of reviews that shared trials. Records of non-trial publication types (for example reviews, editorials and letters) were removed from the record universe. Recall is therefore conditional on the included study being a PubMed record that survived these steps, and, in run E, on the search having retrieved it.
+Before any model was run, reviews were assigned to development, validation or held-back ("sealed") groups by a hash of an identifier for each cluster of reviews that shared trials.
+
+Not every study that a review included could be counted. The rule depended on PubMed publication types (labels that PubMed gives each record):
+
+- **Runs A to C:** records of non-trial types (for example reviews, editorials and letters) were removed from the record universe, which came from a PubMed search for cardiovascular records labelled randomised controlled trial or controlled clinical trial. An included study had to be in that universe.
+- **Run D:** an included study had to be cited in the characteristics table, carry one of five trial labels (randomised controlled trial, controlled clinical trial, clinical trial, pragmatic clinical trial or equivalence trial) and no non-trial type. Of 383 table-cited PMIDs in the 25 reviews, 320 were counted; 10 were dropped as non-trial types, 49 for lack of a trial label and 4 for other reasons.
+- **Run E:** the same rule, and the study also had to be retrieved by the search (at most 40 per review). Of 148 table-cited PMIDs in the seven reviews, 83 were counted; 1 was a non-trial type, 45 had no trial label and 19 others were not retrieved or fell outside the cap.
+
+Recall is therefore conditional on these rules. Studies without a trial label may be harder to recognise (for example secondary reports, or recent papers not yet indexed), so recall may be overstated. The dropped records were not scored.
 
 ### Record pools
 
@@ -52,25 +62,27 @@ Before any model was run, reviews were assigned to development, validation or he
 - **Run B (broad search-like pools):** the same 24 reviews; a broad PubMed search (subject headings joined with OR, plus a trial filter) sampled to at most 150 records; included studies were guaranteed to be present; 2,682 records, 267 included. This was a second look at the same reviews.
 - **Run C (new reviews, two prompts):** 20 reviews never screened before; 2,328 records, 179 included.
 - **Run D (new reviews, table-checked):** 25 PMC meta-analyses never screened before; 2,853 records, 320 included.
-- **Run E (authors' own searches):** seven PMC meta-analyses that printed a PubMed strategy which could be extracted, returned 100 to 20,000 records and retrieved at least 60% of the table-listed trials; included studies retrieved by the search (cap 40) plus a random sample of other hits, 1,004 records, 83 included.
+- **Run E (authors' own searches):** seven PMC meta-analyses that printed a PubMed strategy which could be extracted, returned 100 to 20,000 records and retrieved at least 60% of the table-listed trials; included studies retrieved by the search (cap 40) plus a random sample of other hits, 1,004 records, 83 included. These reviews were not all new: the script's option to exclude reviews used before was not applied. Five of the seven had been screened earlier (one in the development runs, one in runs A and B, one in run C and two in run D); only two had not. The run E protocol noted that some had been screened before. Run E is therefore not a test on unused reviews.
 
 Records not listed as included were counted as excluded. Some of them are probably eligible, so specificity is likely to be underestimated.
 
 ### The screener
 
-The model was Claude Sonnet (model identifier claude-sonnet-5-5), run as agents inside the Claude Code program in December 2026. It was not called through a fixed programming interface, so temperature and other sampling settings were not controlled and runs cannot be repeated exactly. Each agent received batches of records (title and abstract) and the criteria text: the review's title and the methods-side parts of its own abstract, cut at 2,200 characters, with sentences reporting effect sizes removed. Review authors' full eligibility criteria were not used in runs A to E. Publication year was not given.
+The model was Claude Sonnet (model identifier claude-sonnet-5-5), run as agents inside the Claude Code program in December 2026. It was not called through a fixed programming interface, so temperature and other sampling settings were not controlled and runs cannot be repeated exactly. Each agent received batches of records (title and abstract) and the criteria text: the review's title and its own abstract, cut at 2,200 characters, from which the builder was meant to remove results and conclusions. It did so incompletely. In runs A and B the step that removes sentences reporting effect sizes had not yet been added, and in 17 of 24 reviews the text still contained some results. Many abstracts have no headed sections, and in later runs findings or conclusions of the review were still present: by a post hoc reading by the drafting assistant, not checked by a person, in 6 of 20 reviews in run C, 8 of 25 in run D and 6 of 7 in run E. Review authors' full eligibility criteria were not otherwise used in runs A to E; a few reviews' abstracts in runs A to C contained them. Publication year was not given.
 
 The model returned a score from 0 to 100 (its judgement of the chance a careful screener would pass the record to full text) and a short reason. The prompt (version 1) told it that missing a relevant study is far worse than passing an irrelevant one. A second, more inclusive prompt (version 3) was added in run C. Both prompts are in the repository. The cut-off (exclude below 25) was chosen on eight development reviews (586 records, 103 included) and then fixed.
+
+We confirmed the model from the saved logs of the screening agents: every screening agent identified for runs A to E and the heart samples recorded claude-sonnet-5-5 and no other model. Other models appear elsewhere in the project's logs, in other tasks.
 
 Agents were given files without labels and were told not to open the answer file. Access was not technically prevented. A search of the saved agent transcripts found no tool call that read an answer file in the screening runs for which transcripts exist.
 
 ### Protocols written in advance
 
-Each run had a written protocol, committed to the version-control history before its first screening agent started. These are not external registrations. The public repository was created after runs A and B had started, so a reader can check the order of those two only from the commit history supplied by the author. The dates written inside the files for runs A to E are one day later than the commit timestamps [OWNER TO CONFIRM: reason]. The success rules were: run A, pooled recall of at least 99% and at most 3% of records read; run B, pooled recall of at least 97% and at most 60 minutes of reading (at 20 seconds a record) for a 1,000-record search; run C, recall of at least 99% when a record is excluded only if both prompts exclude it, and at most 60 minutes; run D, no goal claimed in advance, the question being whether the lower interval limit supported 99% recall; run E, no pass mark. "Registered" below means the result as obtained under these protocols.
+Each run had a written protocol, committed to the version-control history before its first screening agent started. These are not external registrations. The public repository was created after runs A and B had started, so a reader can check the order of those two only from the commit history supplied by the author. The dates written inside the files for runs A to E are one day later than the commit timestamps [OWNER TO CONFIRM: reason]. The success rules were: run A, pooled recall of at least 99% and at most 3% of records read; run B, pooled recall of at least 97% and at most 60 minutes of reading (at 20 seconds a record) for a 1,000-record search; run C, recall of at least 99% when a record is excluded only if both prompts exclude it, and at most 60 minutes; run D, no goal claimed in advance, the question being whether the lower interval limit supported 99% recall; run E, no pass mark. The sequence was adaptive: each protocol was written after the results of the earlier runs, with its own success rule and its own rule for which studies counted, so the runs are not repetitions of one test. "Registered" below means the result as obtained under these protocols.
 
 ### Measures and analysis
 
-Recall (sensitivity) is the share of included studies kept; specificity is the share of other records excluded. We give Wilson 95% intervals [13]; they ignore clustering of studies within reviews and so are too narrow. For pooled estimates we also give a bootstrap interval that resamples whole reviews. For run B and later broad pools, reading per 1,000-record search was projected assuming 2% of records are includes plus a 0.2% audit of exclusions. For run A it was projected to each review's full pool size. For run E the sample pass rate was applied to each search's actual number of hits. Time per record (20 seconds) is an assumption; no person was timed.
+Recall (sensitivity) is the share of included studies kept; specificity is the share of other records excluded. We give Wilson 95% intervals [18]; they ignore clustering of studies within reviews and so are too narrow. For pooled estimates we also give a bootstrap interval that resamples whole reviews. For run B and later broad pools, reading per 1,000-record search was projected assuming 2% of records are includes plus a 0.2% audit of exclusions. For run A it was projected to each review's full pool size. For run E the sample pass rate was applied to each search's actual number of hits. Time per record (20 seconds) is an assumption; no person was timed.
 
 ### Correction to the scoring of runs A and B (post hoc)
 
@@ -80,18 +92,18 @@ While preparing this report we found that the scoring scripts for runs A and B m
 
 - Run A: the agent screening ten batches reported reading shortened abstracts. Before any score was examined, those batches were screened again; the second set is used. The addendum required both to be reported: with the first, shortened-abstract outputs, recorded recall was 97.2% (245 of 252) and specificity 70.3%. In the set used, two of 35 batches had an identical score and reason for more than 60% of records.
 - Run A: the protocol also named specificity at 99% recall (descriptive); the scoring script did not produce it and it is not reported.
-- Run B: in many batches most records received an identical score and reason, consistent with an agent labelling off-topic records in bulk. By our count this affected 39 of 77 batches (1,119 records, including one included study). On the 1,297 other-record decisions outside these batches, specificity was 98.5%, or about 37 reads per 1,000.
-- Runs A and B: in 17 of 24 reviews the criteria text still contained some of the review's results, such as effect sizes. A check recorded in the project, on five reviews, found the same recall with and without them. Which trials were included was not shown.
+- Run B: in many batches most records received an identical score and reason, consistent with an agent labelling off-topic records in bulk. Counting batches in which at least 60% of records had the same score and the same reason (compared without regard to capitals), this affected 39 of 77 batches (1,119 records, including one included study). The project record reports 36 batches and 1,097 records; we could not reproduce that count from a stated rule. On the 1,297 other-record decisions outside these batches, specificity was 98.5%, or about 37 reads per 1,000.
+- Runs A and B: in 17 of 24 reviews the criteria text still contained some of the review's results, such as effect sizes. A check recorded in the project found the same recall with and without them, but it rests on only five reviews: it sampled 8, and 3 were unusable because their screening agent had filled records it did not score with a default score of 2, a failure of the agent to follow its task. The check did not cover the results text in runs C to E.
 - Run C: the protocol required batches with more than 60% identical outputs to be screened again; none was found.
 - The held-back set had 24 reviews (13 independent clusters), not the 30 the goal required.
 
 ### A third reviewer and other attempts
 
-We also tested a conventional model (word features and MedCPT embeddings [14] with gradient boosting) once on the held-back reviews, and several two-reviewer, adjudicator, third-reviewer and stopping rules. The last was a confirmation test with a protocol of 10 December 2026. It used two further pools (933 records, 99 included studies) on which the two prompts had been scored but the third reviewer had not. A third reviewer (Claude Opus) rescored records that the two-prompt rule had kept and for which a trial registry entry or open full-text methods were available. It was to be adopted only if it lost no further meta-analysable included study.
+We also tested a conventional model (word features and MedCPT embeddings [19] with gradient boosting) once on the held-back reviews, and several two-reviewer, adjudicator, third-reviewer and stopping rules. The last was a confirmation test with a protocol of 10 December 2026. It used two further pools (933 records, 99 included studies) on which the two prompts had been scored but the third reviewer had not. A third reviewer (Claude Opus) rescored records that the two-prompt rule had kept and for which a trial registry entry or open full-text methods were available. It was to be adopted only if it lost no further meta-analysable included study.
 
 ### Heart reviews from an outside data set
 
-Separately from runs A to E, the screener was applied with the first prompt to two random samples of 40 reviews each from the heart test set of Chan and colleagues [15,16]; the second sample was drawn from reviews not used in the first. Each had a protocol in the repository (8 and 10 December 2026), with the same cut-off. The primary question was the share of included studies kept, with the paper's reported 96.9% and a bar of 98% as reference points. In the second sample, six batches were first read with shortened abstracts and were screened again before any label was opened.
+Separately from runs A to E, the same model and first prompt were applied to two random samples of 40 reviews each from the heart test set of Chan and colleagues [20,21]; the second sample was drawn from reviews not used in the first. The input was richer than in runs A to E: the review's title, objective and full selection criteria. Only reviews whose selection criteria mention randomisation were eligible, at most 50 records were drawn at random for each review, and abstracts were cut at 2,500 characters. These figures are therefore not comparable with runs A to E. Each sample had a protocol in the repository (8 and 10 December 2026), with the same cut-off. The primary question was the share of included studies kept, with the paper's reported 96.9% and a bar of 98% as reference points. In the second sample, six batches were first read with shortened abstracts and were screened again before any label was opened.
 
 ## Results
 
@@ -111,6 +123,8 @@ Table 1 gives the counts and Figure 2 the recall estimates. Rows marked "registe
 | C, prompt 3, registered | 20 | 166 | 13 | 44 | 2105 | 92.7 (88.0 to 95.7) | 94.7 | 98.0 (97.3 to 98.5) | 16 of 20 |
 | D, registered | 25 | 317 | 3 | 27 | 2506 | 99.1 (97.3 to 99.7) | 99.1 | 98.9 (98.5 to 99.3) | 22 of 25 |
 | E, registered | 7 | 82 | 1 | 144 | 777 | 98.8 (93.5 to 99.8) | 97.6 | 84.4 (81.9 to 86.6) | 6 of 7 |
+| E without the development review (post hoc) | 6 | 42 | 1 | 103 | 694 | 97.7 (87.9 to 99.6) | 97.2 | 87.1 (84.6 to 89.2) | 5 of 6 |
+| E, two reviews not screened before (post hoc) | 2 | 12 | 1 | 49 | 235 | 92.3 (66.7 to 98.6) | 91.7 | 82.7 (77.9 to 86.7) | 1 of 2 |
 
 **Run A** failed its success rule: recall 96.8% and projected reading 15.0% of records. At the secondary cut-off of 30, recall was 96.0% (242 of 252), specificity 75.2% and projected reading 12.9%. With corrected scoring (post hoc) recall at 25 was 99.2% and projected reading 15.6%, so the 3% limit was still missed.
 
@@ -120,13 +134,13 @@ Table 1 gives the counts and Figure 2 the recall estimates. Rows marked "registe
 
 **Run D** came closest to the goal: recall 99.1%, but the lower interval limit of 97.3% does not support recall of 99% or more. There were about 32 reads per 1,000 (3.2%), and 88% of reviews reached 95% recall, against a requirement of 95%. The three misses were reports from the POINT trial of clopidogrel and aspirin (PMID 29766750), a follow-up of the New Nordic Diet (PMID 24664189) and an interval-training trial in sedentary older people (PMID 29963733).
 
-**Run E.** On the authors' own searches specificity fell to 84.4%, or about 175 reads per 1,000 records. Projected reading at 20 seconds per record ranged from 10 to 180 minutes (median 70) and fitted within one hour for three of seven reviews (two at 30 seconds) (Figure 3).
+**Run E.** Five of its seven reviews had been screened before (Methods). The development review, used to choose the cut-off, supplied 40 of the 83 included studies, all kept. Without it (post hoc), recall was 97.7% (42 of 43) and specificity 87.1%; on the two reviews not screened before it was 92.3% (12 of 13; Wilson 66.7% to 98.6%) and specificity 82.7% (Table 1). Two reviews are far too few to estimate performance on new real searches. On all seven searches specificity was 84.4%, or about 175 reads per 1,000 records. Projected reading at 20 seconds per record ranged from 10 to 180 minutes (median 70) and fitted within one hour for three of seven reviews (two at 30 seconds) (Figure 3). For the two unused reviews the projections were 33 and 131 minutes.
 
 ### Pooled estimates
 
 The protocol for run D named one pooled estimate: its results with the "strictly verified" included studies of runs B and C (prompt 1). The script for this pooled set matched scores on review and PMID, so the fault described above does not affect it. It was 740 of 754 (98.1%; Wilson 96.9% to 98.9%). Its earlier part had been assembled after the results of runs B and C were seen: about 85 studies matched from Cochrane labels were retained and 12 others removed by a matching rule added then. It also ignores clustering within reviews.
 
-Further pooling was post hoc, and the runs share some reviews and studies. Pooling every included study in runs B (corrected), C (prompt 1), D and E gave 825 of 849 (97.2%; Wilson 95.8% to 98.1%; bootstrap over 72 reviews 94.7% to 98.9%); with run B as recorded it was 824 of 849 (97.1%; Wilson 95.7% to 98.0%). Restricting the corrected set to included studies from PMC reviews gave 741 of 752 (98.5%; Wilson 97.4% to 99.2%; bootstrap over 65 reviews 97.5% to 99.4%). This restriction removes the label source that performed worst and was chosen after seeing that. The 849 included-study entries are not 849 different studies: 86 entries sit on records that appear in more than one review or run (729 distinct PubMed records). Counting each record once, 705 of 729 were kept (96.7%; Wilson 95.1% to 97.8%); every record missed in one review was missed in all reviews in which it appeared.
+Further pooling was post hoc, and the runs share some reviews and studies. We pooled every counted included study in runs B (corrected), C (prompt 1), D and E, leaving out the development review: 785 of 809 were kept (97.0%; Wilson 95.6% to 98.0%; bootstrap over 71 reviews 94.5% to 98.9%); with run B as recorded it was 784 of 809 (96.9%; Wilson 95.5% to 97.9%). With the development review included, as first drafted, it was 825 of 849 (97.2%). Restricting the corrected set without the development review to included studies from PMC reviews gave 701 of 712 (98.5%; Wilson 97.3% to 99.1%; bootstrap over 64 reviews 97.3% to 99.4%). This restriction removes the label source that performed worst and was chosen after seeing that. The 809 included-study entries are not 809 different studies: 84 entries sit on records that appear in more than one review or run (691 distinct PubMed records). Counting each record once, 667 of 691 were kept (96.5%; Wilson 94.9% to 97.7%); every record missed in one review was missed in all reviews in which it appeared. Four other run E reviews had also been screened before, so these pools still include repeat looks.
 
 ### Characteristics of the reviews and records
 
@@ -134,13 +148,13 @@ Table 2 gives the main features of the reviews and pools in each run (post hoc d
 
 **Table 2.** Reviews and record pools by run. Includes per review and records per review are medians (range). Cochrane reviews are those with study labels matched by author and year; the others are PMC articles with PMIDs in a table.
 
-| Run | Reviews (Cochrane / PMC) | Records | Distinct PMIDs | Included | Included per review | Records per review |
-|---|---|---|---|---|---|---|
-| A | 24 (4 / 20) | 1,034 | 760 | 252 | 9 (5 to 20) | 30 (10 to 80) |
-| B | 24 (4 / 20) | 2,682 | 2,582 | 267 | 9 (5 to 33) | 112 (87 to 130) |
-| C | 20 (3 / 17) | 2,328 | 2,309 | 179 | 7 (5 to 30) | 117 (95 to 142) |
-| D | 25 (0 / 25) | 2,853 | 2,833 | 320 | 9 (5 to 40) | 116 (92 to 137) |
-| E | 7 (0 / 7) | 1,004 | 1,002 | 83 | 7 (5 to 40) | 151 (103 to 170) |
+| Run | Reviews (Cochrane / PMC) | Records | Distinct PMIDs | Included | Included per review | Records per review | Reviews screened in an earlier run |
+|---|---|---|---|---|---|---|---|
+| A | 24 (4 / 20) | 1,034 | 760 | 252 | 9 (5 to 20) | 30 (10 to 80) | 0 |
+| B | 24 (4 / 20) | 2,682 | 2,582 | 267 | 9 (5 to 33) | 112 (87 to 130) | 24 (run A) |
+| C | 20 (3 / 17) | 2,328 | 2,309 | 179 | 7 (5 to 30) | 117 (95 to 142) | 0 |
+| D | 25 (0 / 25) | 2,853 | 2,833 | 320 | 9 (5 to 40) | 116 (92 to 137) | 0 |
+| E | 7 (0 / 7) | 1,004 | 1,002 | 83 | 7 (5 to 40) | 151 (103 to 170) | 5 |
 
 Clinical topic, population, intervention and publication year of the reviews were not tabulated.
 
@@ -148,20 +162,20 @@ Clinical topic, population, intervention and publication year of the reviews wer
 
 The word-feature and embedding model missed none of 267 included studies on the held-back reviews but excluded only 2 of 9,942 records, so it saved no work. Table 3 lists the main further attempts; their protocols are in the repository, and most of their figures are taken from project records without recalculation.
 
-**Table 3.** Further tests of ways to reduce human reading. Letters are the project's protocol labels and have no other meaning. "Share" is the share of records left for a person.
+**Table 3.** Further tests of ways to reduce human reading. We chose them for this paper after the results were known, one line for each approach that aimed to cut reading; the repository holds more protocols than are listed. "Share" is the share of records left for a person.
 
-| Label | What was tried | Result |
-|---|---|---|
-| H | Two prompts plus an adjudicating model, real-search pools | Failed: recall 96.7%, share 5.6% |
-| I | Revised version of H on new pools | Failed: recall 94.0%, share 2.6% |
-| N | Trial registry as a screening source | Failed: 69 of 96 registered included trials retrieved |
-| U | Exclude only if both prompts score below 25; 14 new drug reviews, AI-written searches | 152 of 155 kept (98.1%); 99% not shown; share about 32% of search hits |
-| W, X, Y | A stronger model (Claude Opus) as third reviewer on borderline records, with extra evidence or the review's full criteria | All failed the rule of no further included study lost |
-| AA | Read in score order, stop after 75 records in a row without an include; 6 reviews | 67 of 67 found; share 39.7% (target 10% or less) |
-| AB | The same rule on 4 large searches (underpowered by its own rule) | Recall 62.5% at a 2.3% share: unsafe |
-| AC | Active learning on top of the scores | Failed |
-| AD | Use a previous review's list to narrow the search | Failed: 58.2% of includes recoverable |
-| AL | Third reviewer with registry or full-text evidence, on two further pools | Failed: 3 of 99 included studies lost, none allowed |
+| What was tried | Result |
+|---|---|
+| Two prompts plus an adjudicating model, real-search pools | Failed: recall 96.7%, share 5.6% |
+| Revised version of the adjudicator approach, on new pools | Failed: recall 94.0%, share 2.6% |
+| Trial registry as a screening source | Failed: 69 of 96 registered included trials retrieved |
+| Exclude only if both prompts score below 25; 14 new drug reviews, AI-written searches | 152 of 155 kept (98.1%); 99% not shown; share about 32% of search hits |
+| A stronger model (Claude Opus) as third reviewer on borderline records, with extra evidence or the review's full criteria | All failed the rule of no further included study lost |
+| Read in score order, stop after 75 records in a row without an include; 6 reviews | 67 of 67 found; share 39.7% (target 10% or less) |
+| The same rule on 4 large searches (underpowered by its own rule) | Recall 62.5% at a 2.3% share: unsafe |
+| Active learning on top of the scores | Failed |
+| Use a previous review's list to narrow the search | Failed: 58.2% of includes recoverable |
+| Third reviewer with registry or full-text evidence, on two further pools | Failed: 3 of 99 included studies lost, none allowed |
 
 AI, artificial intelligence.
 
@@ -185,25 +199,25 @@ On the 403 records of a separate GLP-1 receptor agonist cardiovascular outcome t
 
 ## Discussion
 
-The screener did not reach its goal. Under the protocols, a point estimate of 99% or more was seen only in run D (and, post hoc, in run A after correction); no run had a lower interval limit near 99%, run C fell to about 92%, pooled estimates were about 97% to 98%, and the two heart samples gave 98.9% and 98.1%. A third reviewer added to reduce reading lost included studies. The share of reading depended mainly on the record pool: about 3% on broad sample pools that are easy to separate, 15% on narrow topic pools and about 17% on the authors' real searches. The real-search result is the most relevant to practice.
+The screener did not reach its goal. Under the protocols, a point estimate of 99% or more was seen only in run D (and, post hoc, in run A after correction); no run had a lower interval limit near 99%, run C fell to about 92%, pooled estimates were about 97% to 98%, and the two heart samples gave 98.9% and 98.1%. A third reviewer added to reduce reading lost included studies. The share of reading depended mainly on the record pool: about 3% on broad sample pools that are easy to separate, 15% on narrow topic pools and about 17% on the authors' real searches. A real-search test is the closest to practice, but ours was mostly on reviews already screened, and in six of its seven reviews the criteria text stated findings or conclusions; it does not show how the screener would perform on a new review.
 
-These figures should not be set directly against published human or software performance [1,2,5,7,10]: the reviews, record pools, reference standards and cut-offs differ.
+These figures should not be set directly against published human or software performance [1,2,5,7,10,12,13,14,15,16]: the reviews, record pools, reference standards and cut-offs differ.
 
-Three lessons may be useful to others testing language models as screeners. First, report the record pool: the same cut-off gave specificity from 70% to 99%. Second, check the scoring code with records shared between reviews; correcting our fault changed 8 misses to 2 in one run, and such a fault could in principle also flatter a result. Third, agents running a language model may label records in bulk or read shortened text unless the output is checked for it.
+Four lessons may be useful to others testing language models as screeners. First, report the record pool: the same cut-off gave specificity from 70% to 99%. Second, check the scoring code with records shared between reviews; correcting our fault changed 8 misses to 2 in one run, and such a fault could in principle also flatter a result. Third, agents running a language model may label records in bulk or read shortened text unless the output is checked for it. Fourth, check before each run which reviews have been used before and what text the model is actually shown; we got both wrong.
 
 ### Limitations
 
-- The reference standard is the review's included list, built by program. It has matching errors, and unlisted eligible trials count as false positives.
-- Recall is conditional on records that reached the pool; losses at the search step are not counted. In run U (Table 3) the AI-written searches retrieved as little as 18% of a review's trials.
-- The criteria text came from review abstracts written after the reviews were done. It is not what a team would have at the start of screening, and in 17 reviews it included some results.
+- The reference standard is the review's included list, built by program and not verified: no person checked the missed studies or a sample of the kept ones. It has matching errors, and unlisted eligible trials count as false positives.
+- Recall is conditional on records that reached the pool and on PubMed trial labels; losses at the search step are not counted. In a test with AI-written searches (Table 3) they retrieved as little as 18% of a review's trials.
+- The criteria text came from review abstracts written after the reviews were done, and often included results or conclusions. It is not what a team would have at the start of screening.
 - The reviews are published and may be in the model's training data.
 - Held-back reviews were few (24, in 13 clusters), used twice, and short of the 30 required.
 - Runs cannot be repeated exactly: the model was used through an agent program without fixed settings, and it may change or be withdrawn.
 - No human screener was compared on the same records, and reading time was assumed.
-- One misses-only check by a single reader is recorded in the project; it is not used here because it was not designed to measure accuracy.
+- Run E reused five reviews, including a development review, and its two unused reviews are too few to stand alone.
 - The correction of runs A and B is post hoc, as are all pooled estimates except the one named for run D.
 - Characteristics of the reviews are only partly tabulated (Table 2): topic, population, intervention and year are not.
-- Pooled counts share studies between runs (729 distinct records among 849 entries), so pooled intervals are optimistic.
+- Pooled counts share studies between runs (691 distinct records among 809 entries, leaving out the development review), so pooled intervals are optimistic.
 - Specificity at 99% recall, named in protocol A, was not computed.
 - Some counts in Table 3 and the outside heart sets were taken from the project's saved reports and records, not recalculated from screening outputs.
 
@@ -225,7 +239,7 @@ AI, artificial intelligence; CI, confidence interval; PMC, PubMed Central; PMID,
 
 **Ethics:** The study used published bibliographic records and published review reports. No people were studied and no patient data were used; we did not seek ethics committee approval [OWNER TO CONFIRM].
 
-**Data availability:** The stored model outputs, record pools and answer files of runs A to E are not in the public repository, partly because they contain abstract text. The results of the third-reviewer test were not public when this was written [OWNER TO CONFIRM: publish them before submission]. [OWNER TO CONFIRM: deposit identifiers, labels, scores and reasons, without abstract text, in a public archive before publication.] The outside heart test set is available under CC BY 4.0 [16].
+**Data availability:** The stored model outputs, record pools and answer files of runs A to E are not in the public repository, partly because they contain abstract text. The results of the third-reviewer test were not public when this was written [OWNER TO CONFIRM: publish them before submission]. [OWNER TO CONFIRM: deposit identifiers, labels, scores and reasons, without abstract text, in a public archive before publication.] The outside heart test set is available under CC BY 4.0 [21].
 
 **Code availability:** https://github.com/mahmood726-cyber/synthesis-screener (MIT licence; public commit 1bb3e23 at the time of writing; no tagged release or archive DOI yet) [OWNER TO CONFIRM: tag a release and archive it]. The package and folder are named "cardiotitan", the project's former name. The public scripts key scores on review and record. They read stored model outputs that are not public; the repository's report files give the figures as obtained under the protocols. Software: Python 3.13.13, scikit-learn 1.9.0, LightGBM 4.7.0, pandas 2.3.3, NumPy 2.4.6, SciPy 1.17.1.
 
@@ -235,17 +249,17 @@ AI, artificial intelligence; CI, confidence interval; PMC, PubMed Central; PMID,
 
 ## Figure legends and figures
 
-![Flow diagram: published meta-analyses are split into development reviews, 24 held-back reviews (runs A and B) and never-screened reviews (runs C, D and E). Every record is scored and excluded below 25. The goal of 99% recall with at most 3% human reading was not met.](figures/figure1_design.png)
+![Flow diagram: published meta-analyses are split into development reviews, 24 held-back reviews (runs A and B), new reviews (runs C and D) and seven real searches (run E), five of whose reviews had been screened before. For each run it gives records scored, kept, excluded and included studies missed. The goal of 99% recall with at most 3% human reading was not met.](figures/figure1_design.png)
 
-**Figure 1.** Study design. Runs A and B used the same 24 held-back reviews. The cut-off was fixed on development reviews before runs A to E.
+**Figure 1.** Study design and flow of records. Runs A and B used the same 24 held-back reviews. Five of the seven run E reviews had been screened before. The cut-off was fixed on development reviews before runs A to E. Counts are the results as obtained under the protocols (run C: first prompt).
 
 ![Dot and interval plot of recall by run, as obtained under each protocol: run A 96.8%, run B 97.8%, run C 91.6% and 92.7%, run D 99.1%, run E 98.8%, heart samples 98.9% and 98.1%. Diamonds show higher post hoc corrected figures for runs A (99.2%) and B (98.1%). A dashed line marks 99%; every interval extends below it or does not reach it.](figures/figure2_recall.png)
 
-**Figure 2.** Share of included studies kept at the fixed cut-off, with Wilson 95% intervals. Circles and intervals are the results as obtained under the protocols; diamonds are the post hoc corrected figures for runs A and B. The dashed line is the 99% goal. Intervals ignore clustering within reviews.
+**Figure 2.** Share of included studies kept at the fixed cut-off, with Wilson 95% intervals. Circles and intervals are the results as obtained under the protocols; diamonds are the post hoc corrected figures for runs A and B. The dashed line is the 99% goal. Intervals ignore clustering within reviews. Run E includes five reviews screened before (Table 1 gives it without the development review).
 
 ![Horizontal bar chart of projected human reading time for seven real searches of 256 to 8,369 records: 10, 33, 57, 70, 131, 154 and 180 minutes. Three are under the one-hour line.](figures/figure3_reading_time.png)
 
-**Figure 3.** Projected human reading time for each of the seven real searches in run E, at an assumed 20 seconds per record, ordered by number of search hits. Times were not measured.
+**Figure 3.** Projected human reading time for each of the seven real searches in run E, at an assumed 20 seconds per record, ordered by number of search hits. Each projection rests on one random sample of the search's hits and has no measure of uncertainty. Times were not measured. Five of the seven reviews had been screened before; the two that had not are those projected at 33 and 131 minutes.
 
 ## References
 
@@ -260,11 +274,16 @@ AI, artificial intelligence; CI, confidence interval; PMC, PubMed Central; PMID,
 9. Delgado-Chaves FM, Jennings MJ, Atalaia A, Wolff J, Horvath R, Mamdouh ZM, et al. Transforming literature screening: the emerging role of large language models in systematic reviews. Proc Natl Acad Sci U S A. 2025;122:e2411962122. doi:10.1073/pnas.2411962122. PMID: 39761403.
 10. Pitre T, Zeraatkar D, Granton J, Busse J, Rochwerg B, Guyatt G. A biomedical BERT ensemble (TITAN-SR) outperformed active-learning and large language model chatbots for systematic review title and abstract screening: development and external validation. J Clin Epidemiol. 2026;200:112514. doi:10.1016/j.jclinepi.2026.112514. PMID: 42767575.
 11. Flemyng E, Noel-Storr A, Macura B, Gartlehner G, Thomas J, Meerpohl JJ, et al. Position statement on artificial intelligence (AI) use in evidence synthesis across Cochrane, the Campbell Collaboration, JBI and the Collaboration for Environmental Evidence 2025. Environ Evid. 2025;14:20. doi:10.1186/s13750-025-00374-5. PMID: 41174758.
-12. Bossuyt PM, Reitsma JB, Bruns DE, Gatsonis CA, Glasziou PP, Irwig L, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. BMJ. 2015;351:h5527. doi:10.1136/bmj.h5527. PMID: 26511519.
-13. Wilson EB. Probable inference, the law of succession, and statistical inference. J Am Stat Assoc. 1927;22:209-212. doi:10.1080/01621459.1927.10502953.
-14. Jin Q, Kim W, Chen Q, Comeau DC, Yeganova L, Wilbur WJ, et al. MedCPT: contrastive pre-trained transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval. Bioinformatics. 2023;39:btad651. doi:10.1093/bioinformatics/btad651. PMID: 37930897.
-15. Chan GCK, He E, Leung J, Verspoor K. A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening. Res Synth Methods. 2025;16:308-322. doi:10.1017/rsm.2025.1. PMID: 41626972.
-16. Chan G, He E, Leung J, Verspoor K. Title and abstract screening data for systematic review [data set]. Mendeley Data; 2024. doi:10.17632/7sgmg89zb6.1.
+12. Cao C, Sang J, Arora R, Chen D, Kloosterman R, Cecere M, et al. Development of prompt templates for large language model-driven screening in systematic reviews. Ann Intern Med. 2025;178:389-401. doi:10.7326/ANNALS-24-02189. PMID: 39993313.
+13. Sanghera R, Thirunavukarasu AJ, El Khoury M, O'Logbon J, Chen Y, Watt A, et al. High-performance automated abstract screening with large language model ensembles. J Am Med Inform Assoc. 2025;32:893-904. doi:10.1093/jamia/ocaf050. PMID: 40119675.
+14. Dai ZY, Wang FQ, Shen C, Ji YL, Li ZY, Wang Y, et al. Accuracy of large language models for literature screening in thoracic surgery: diagnostic study. J Med Internet Res. 2025;27:e67488. doi:10.2196/67488. PMID: 40068152.
+15. Li M, Sun J, Tan X. Evaluating the effectiveness of large language models in abstract screening: a comparative analysis. Syst Rev. 2024;13:219. doi:10.1186/s13643-024-02609-x. PMID: 39169386.
+16. Laignelot F, Martin GL, Ossman M, Pingeon O, Boubaker A, Picovschi E, et al. Large language models show promising performance for some systematic review tasks but call for cautious implementation: a systematic review. J Clin Epidemiol. 2026;194:112221. doi:10.1016/j.jclinepi.2026.112221. PMID: 41831731.
+17. Bossuyt PM, Reitsma JB, Bruns DE, Gatsonis CA, Glasziou PP, Irwig L, et al. STARD 2015: an updated list of essential items for reporting diagnostic accuracy studies. BMJ. 2015;351:h5527. doi:10.1136/bmj.h5527. PMID: 26511519.
+18. Wilson EB. Probable inference, the law of succession, and statistical inference. J Am Stat Assoc. 1927;22:209-212. doi:10.1080/01621459.1927.10502953.
+19. Jin Q, Kim W, Chen Q, Comeau DC, Yeganova L, Wilbur WJ, et al. MedCPT: contrastive pre-trained transformers with large-scale PubMed search logs for zero-shot biomedical information retrieval. Bioinformatics. 2023;39:btad651. doi:10.1093/bioinformatics/btad651. PMID: 37930897.
+20. Chan GCK, He E, Leung J, Verspoor K. A comprehensive systematic review dataset is a rich resource for training and evaluation of AI systems for title and abstract screening. Res Synth Methods. 2025;16:308-322. doi:10.1017/rsm.2025.1. PMID: 41626972.
+21. Chan G, He E, Leung J, Verspoor K. Title and abstract screening data for systematic review [data set]. Mendeley Data; 2024. doi:10.17632/7sgmg89zb6.1.
 
 ## Appendix 1. STARD 2015 checklist, adapted
 
@@ -279,7 +298,7 @@ The "participants" of a diagnostic study are here bibliographic records; the "ta
 | 3 | Background and intended use | Introduction |
 | 4 | Objectives and hypotheses | Introduction (goal) |
 | 5 | Data collection planned before or after | Methods, Design: retrospective |
-| 6 | Eligibility criteria | Methods, Reviews and record pools |
+| 6 | Eligibility criteria | Methods, Reviews and the reference standard (including the trial-label rule) and Record pools |
 | 7 | How eligible records were identified | Methods, Record pools |
 | 8 | Where and when | PubMed and PMC, December 2026 [OWNER TO CONFIRM: retrieval dates] |
 | 9 | Consecutive, random or convenience | Methods: reviews by automated rules; records randomly sampled |
@@ -295,7 +314,7 @@ The "participants" of a diagnostic study are here bibliographic records; the "ta
 | 16 | Missing data | Records without abstracts judged from the title |
 | 17 | Pre-specified and exploratory analyses | Protocol results given first; correction and further pooling marked post hoc |
 | 18 | Intended sample size | Goal required 30 reviews and 500 included studies on held-back reviews; not reached |
-| 19 | Flow | Figure 1, Tables 1 and 4 |
+| 19 | Flow | Figure 1 (records scored, kept, excluded and included studies missed in each run), Tables 1 and 4 |
 | 20 | Baseline characteristics | Table 2 (counts and source only; clinical features not tabulated, a gap) |
 | 21a | Spectrum of eligible records | Table 2 (partial; severity-type features not applicable) |
 | 21b | Spectrum of other records | Pool construction described in Methods |

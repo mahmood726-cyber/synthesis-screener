@@ -41,7 +41,10 @@ def references(text):
 
 # Numbers the text takes from other papers, looked for in their PubMed abstracts
 CITED = {"31972274": ["86.6%", "97.5%"], "31253092": ["5%", "0 to 58%"], "38768452": ["94.6", "99.8", "2.2", "46.6"],
-         "42767575": ["0.902", "99%", "3434", "financial interest"]}
+         "42767575": ["0.902", "99%", "3434", "financial interest"],
+         "39993313": ["48 425", "10 SRs", "97.7%", "85.2%"], "40119675": ["23", "119 695", "0.756", "1.000", "0.004", "0.096", "Claude"],
+         "40068152": ["6 thoracic", "0.73", "Claude-3.5", "Gemini"], "39169386": ["three databases", "Claude 3"],
+         "41831731": ["63", "0.92"]}
 
 
 def cited_numbers():

@@ -1,0 +1,61 @@
+Criteria text shown to the model in runs C, D and E: did it still state the review's own findings or conclusions?
+Post hoc reading by the drafting assistant (Claude), one reader, not checked by a person. Based on the sentences with result words
+and on the closing 330 characters of each text; 'no' means none seen there, not proof that there is none.
+
+run C | CD005566_pub4 | no | Prophylactic corticosteroids for cardiopulmonary bypass in adult cardiac sur
+run C | CD006680_pub4 | no | Atherectomy for peripheral arterial disease.
+run C | CD015824_pub2 | no | Phosphodiesterase type 5 inhibitor plus endothelin receptor antagonist compa
+run C | PMC12090073 | no | Comparative Analysis of the Net Clinical Benefit of Direct Oral Anticoagulan
+run C | PMC12304617 | no | Edible Algae Reduce Blood Pressure in Humans: A Systematic Review and Meta-A
+run C | PMC12432333 | no | Efficacy and Safety of Aldosterone Synthase Inhibitors in Hypertension: A Sy
+run C | PMC12653149 | yes | Exercise-Based Prehabilitation Before Cardiac Surgery: A Systematic Review, 
+run C | PMC12794729 | yes | Heart Rate Variability as a Predictor of Mortality in Heart Failure: A Syste
+run C | PMC12950259 | yes | Efficacy and Safety of Sacubitril/Valsartan Versus Enalapril in the Treatmen
+run C | PMC12969721 | no | Network meta-analysis of catheter ablation, rhythm control, and rate control
+run C | PMC13091938 | no | Digital health interventions for lipid management in atherosclerotic cardiov
+run C | PMC13112975 | no | Efficacy and safety of stem cell therapy for myocardial infarction and heart
+run C | PMC13341816 | no | Can resistance training alone or resistance training combined with aerobic t
+run C | PMC13347984 | no | Comparative effectiveness of transitional care interventions for hospital-to
+run C | PMC13357558 | yes | Impact of artificial intelligence on cardiovascular workflow, engagement, an
+run C | PMC13379679 | yes | Continuous Infusion and Sequential Nephron Blockade Versus Bolus Furosemide 
+run C | PMC13463647 | no | Efficacy and safety of folic acid on homocysteine and cardiovascular surroga
+run C | PMC13638283 | no | Survival benefit of guideline-directed medical therapy in older patients wit
+run C | PMC13774765 | no | Heat-Based Therapies in Hypertension Management: A Systematic Review of Phys
+run C | PMC13784923 | yes | Exercise training for patients with heart failure with preserved ejection fr
+TOTAL run C: 6 of 20
+
+run D | PMC12049831 | no | Post-Transcatheter Aortic Valve Replacement Antithrombotic Treatment in Noni
+run D | PMC12335772 | yes | Effect of exercise-based cardiac rehabilitation in patients with acute coron
+run D | PMC12530399 | no | Comparative efficacy and safety of aldosterone synthase inhibitors in hypert
+run D | PMC12635518 | yes | Aspirin Use in Secondary Prevention of Myocardial Infarction: A Systematic R
+run D | PMC12662640 | yes | Comparing the Long-Term Effectiveness of Sodium-Glucose Cotransporter 2 Inhi
+run D | PMC12833118 | yes | Efficacy and safety of anticoagulant therapy in sepsis: A systematic review 
+run D | PMC12853707 | yes | Inclisiran SiRNA therapy for durable LDL-C reduction: a systematic review an
+run D | PMC12862861 | no | Combined B-vitamin supplementation on homocysteine and vascular outcomes in 
+run D | PMC12989412 | no | The effects of multimodal lifestyle interventions on blood pressure, body we
+run D | PMC13124407 | no | Optimizing riociguat therapy for pulmonary hypertension: A systematic review
+run D | PMC13133535 | no | Direct oral anticoagulants for stroke prevention in patients with atrial fib
+run D | PMC13229893 | no | Exercise training modalities for cardiorespiratory fitness and blood pressur
+run D | PMC13270750 | yes | Empirical Superior Vena Cava Isolation Added to Pulmonary Vein Isolation in 
+run D | PMC13337444 | no | The effects of combined endurance and resistance exercise training in heart 
+run D | PMC13449999 | no | The impact of different intervention methods (anesthetic adjuvant drugs, ane
+run D | PMC13476264 | yes | Effects of blood flow restriction training on cardiovascular autonomic funct
+run D | PMC13522663 | no | Digital Health Delivery Models for Hypertension Self-Care in Asia: A Systema
+run D | PMC13531798 | no | Hemodynamic effects of dexmedetomidine versus propofol in cardiac surgery: a
+run D | PMC13587446 | no | 'Aspirin versus ticagrelor for the management after coronary revascularizati
+run D | PMC13597600 | no | Paving the Way: a Systematic Review and Meta-Analysis of Randomized Controll
+run D | PMC13650263 | yes | Effects of Glucomannan on Cardiometabolic Parameters in Adults With Insulin 
+run D | PMC13654994 | no | The effect of exercise snacks on cardiorespiratory fitness, body composition
+run D | PMC13660585 | no | Effects of Active Video Games on Cardiometabolic Health in Children and Adol
+run D | PMC13713430 | no | Network and pairwise meta-analysis of the effects of novel hypoglycemic agen
+run D | PMC13789720 | no | Efficacy and safety of subsequent pharmacological therapies for previously t
+TOTAL run D: 8 of 25
+
+run E | PMC12662640 | yes | Comparing the Long-Term Effectiveness of Sodium-Glucose Cotransporter 2 Inhi
+run E | PMC13186259 | yes | Remote Patient Monitoring in Heart Failure: A Systematic Review, Meta-Analys
+run E | PMC13193506 | yes | Association Between Perioperative Sleep Disorders and Post-Operative Deliriu
+run E | PMC13220381 | yes | Efficacy of different high-intensity interval training versus moderate-inten
+run E | PMC13341816 | no | Can resistance training alone or resistance training combined with aerobic t
+run E | PMC13418259 | yes | Comparative Cardiovascular Outcomes and Safety Profiles of Glucagon-Like Pep
+run E | PMC13476264 | yes | Effects of blood flow restriction training on cardiovascular autonomic funct
+TOTAL run E: 6 of 7

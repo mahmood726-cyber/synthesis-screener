@@ -1,0 +1,10 @@
+Screening sub-agents by run folder, with the model identifiers in each agent's own log (local session 90a43036).
+An agent is counted when its instruction names the folder, asks it to screen and to write output files.
+llm_dev: 3 agent(s) claude-sonnet-5-5
+llm_sealed: 5 agent(s) claude-sonnet-5-5
+pool_sealed: 6 agent(s) claude-sonnet-5-5
+fresh_A: 12 agent(s) claude-sonnet-5-5
+fresh_B: 12 agent(s) claude-sonnet-5-5
+pmc_strict: 6 agent(s) claude-sonnet-5-5
+real_search: 3 agent(s) claude-sonnet-5-5
+heart samples (two later sessions, both samples together): 19 agent(s) claude-sonnet-5-5

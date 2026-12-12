@@ -1,0 +1,141 @@
+{
+ "filter": "\"Randomized Controlled Trial\"[pt] OR \"Clinical Trial\"[pt] OR random*[tiab] OR placebo[tiab] OR trial[ti]",
+ "arni": {
+  "role": "test",
+  "reviews": 12,
+  "ceiling": "2025-09-30",
+  "ref_studies": 58,
+  "ref_without_pmid": 24,
+  "missed_by_q_broad": [
+   [
+    "IMPRESS",
+    "Rouleau 2000 (IMPRESS)"
+   ],
+   [
+    "OVERTURE",
+    "Packer 2002 (OVERTURE)"
+   ]
+  ],
+  "missed_by_q_mesh": [],
+  "F1_kept": 32,
+  "F1_of": 34,
+  "lost_by_filter": [
+   {
+    "labels": [
+     "Naser 2022"
+    ],
+    "pmids": [
+     "35774049"
+    ]
+   },
+   {
+    "labels": [
+     "Mazza 2020"
+    ],
+    "pmids": [
+     "34321170"
+    ]
+   }
+  ],
+  "q_broad": 2782,
+  "q_mesh": 3083,
+  "filtered": 785,
+  "F2_share_of_broad": 0.2821710999281093,
+  "pmids_naming_no_drug": []
+ },
+ "ivabradine": {
+  "role": "development",
+  "reviews": 12,
+  "ceiling": "2024-09-01",
+  "ref_studies": 119,
+  "ref_without_pmid": 87,
+  "missed_by_q_broad": [
+   [
+    "CONSTATHE-DHF",
+    "Lofrano-Alves 2016",
+    "Lofrano-Alves 2016 (R63)"
+   ],
+   [
+    "Potapenko 2011",
+    "Potapenko 2011 (R78)"
+   ],
+   [
+    "Tatarchenko 2008",
+    "Tatarchenko 2008 (R92)"
+   ]
+  ],
+  "missed_by_q_mesh": [],
+  "F1_kept": 28,
+  "F1_of": 32,
+  "lost_by_filter": [
+   {
+    "labels": [
+     "Mert 2017"
+    ],
+    "pmids": [
+     "28541596"
+    ]
+   },
+   {
+    "labels": [
+     "Adorisio 2019"
+    ],
+    "pmids": [
+     "30686494"
+    ]
+   },
+   {
+    "labels": [
+     "Hidalgo 2017"
+    ],
+    "pmids": [
+     "28342497"
+    ]
+   },
+   {
+    "labels": [
+     "Zugck 2017"
+    ],
+    "pmids": [
+     "28408104"
+    ]
+   }
+  ],
+  "q_broad": 841,
+  "q_mesh": 911,
+  "filtered": 255,
+  "F2_share_of_broad": 0.3032104637336504
+ },
+ "sglt2": {
+  "role": "development",
+  "reviews": 12,
+  "ceiling": "2026-07-31",
+  "ref_studies": 29,
+  "ref_without_pmid": 0,
+  "missed_by_q_broad": [],
+  "missed_by_q_mesh": [],
+  "F1_kept": 29,
+  "F1_of": 29,
+  "lost_by_filter": [],
+  "q_broad": 6252,
+  "q_mesh": 6529,
+  "filtered": 2182,
+  "F2_share_of_broad": 0.34900831733845167
+ },
+ "iron": {
+  "role": "development",
+  "reviews": 12,
+  "ceiling": "2026-10-18",
+  "ref_studies": 23,
+  "ref_without_pmid": 3,
+  "missed_by_q_broad": [],
+  "missed_by_q_mesh": [],
+  "F1_kept": 20,
+  "F1_of": 20,
+  "lost_by_filter": [],
+  "q_broad": 1447,
+  "q_mesh": 1538,
+  "filtered": 326,
+  "F2_share_of_broad": 0.22529371112646857
+ }
+}

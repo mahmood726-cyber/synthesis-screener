@@ -1,3 +1,0 @@
-digit groups outside the reference list: 1155; claims 102; record checks 78; references 21; abstract words 347
-passages from non-public sources: 109; not stated anywhere on GitHub: 14
-0 mismatches

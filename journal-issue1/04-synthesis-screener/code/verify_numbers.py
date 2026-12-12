@@ -413,7 +413,9 @@ rec("reached 168 of 212 study and review pairs (79.2%; bar 98%; 164 of 207 after
 rec("retrieved 64 of 72 (bar: all)", COMP, r"64/72")
 rec("kept 32 of 34 reference studies at 28.2% of records (bar: all)", COMP, r"32/34", r"28\.2%")
 # human checks
-rec("passed 6 of 30 randomly chosen records that the review authors had read in full and the screener had rejected, and 9 of 10 that it had kept; this met the rule set beforehand (8 or fewer of 30)", P_H1, r"6 passed", r"9 Y, 1 N", r"8 or fewer")
+rec("passed 6 of 30 randomly chosen records that the review authors had read in full and the screener had rejected, and 9 of 10 that it had kept", P_H1, r"6 passed", r"9 Y, 1 N")
+rec("This met the rule fixed beforehand for calling the extra strictness mostly justified (8 or fewer of 30)", P_H1, r"8 or fewer")
+rec("30 records from the first sample that the review authors had read in full and the screener had rejected were mixed, unmarked, with 10 that it had kept", P_H1, r"6 passed", r"9 Y, 1 N")
 # discussion and figure text
 c(f"the first prompt kept {f1(LA['recall'])}% of included studies, or {f1(W3['recall'])}% without three batches", LU)
 c(f"A second prompt raised recall on them to {f1(LA['both_recall'])}%", LU)

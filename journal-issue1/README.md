@@ -5,7 +5,7 @@ Nothing here is peer reviewed or accepted. All drafting and review so far was by
 "[OWNER TO CONFIRM]" marks facts only the owner can supply. Cochrane study-level data are never included.
 
 ## 04-synthesis-screener
-- **Status:** REVISED 12 Dec after AI review (major revision); fixes not yet re-reviewed
+- **Status:** REVISED 12 Dec; AI review: minor revision, no blocking items
 - **Done:** Adds the later tests that had been left out: on 24 further unused reviews the first prompt kept 225 of 254 included studies (88.6%; 93.8% without three suspect batches); with two prompts 98.8% but only 61.1% of other records excluded. Goal not met. Do not quote the run A to E figures without these. Also corrects the description of the sampled record pool.
-- **Open:** Re-review; second-screener comparison withheld pending that person agreement; data deposit; owner facts.
+- **Open:** Second-screener comparison withheld pending that person agreement; data deposit; owner facts.
 

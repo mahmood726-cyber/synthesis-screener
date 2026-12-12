@@ -24,7 +24,7 @@ for s in ("top", "right", "left"): ax.spines[s].set_visible(False)
 ax.tick_params(left=False); ax.grid(axis="x", color=GRID, lw=.7); ax.set_axisbelow(True)
 for i, (name, k, n, corr) in enumerate(rows):
     y = len(rows) - 1 - i; lo, hi = wil(k, n); p = 100 * k / n
-    ax.plot([lo, hi], [y, y], color=BLUE, lw=2); ax.plot(p, y, "o", color=BLUE, ms=7)
+    ax.plot([lo, hi], [y, y], color=BLUE, lw=2); ax.plot(p, y, "s" if "further" in name or "suspect" in name else "o", color=BLUE, ms=7)
     if corr: ax.plot(100 * corr / n, y, "D", mfc="white", mec=ORG, mew=1.5, ms=6, zorder=4)
     ax.text(101.3, y, f"{k}/{n} ({p:.1f}%)", va="center", fontsize=8)
 ax.axvline(99, color=INK, ls="--", lw=1); ax.text(98.8, len(rows) - .35, "99% goal", ha="right", va="bottom", fontsize=8)
@@ -32,5 +32,6 @@ ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows][::-1]);
 ax.set_xticks(range(82, 101, 2)); ax.spines["bottom"].set_bounds(82, 100)
 ax.set_xlabel("Included studies kept (%), with 95% Wilson interval")
 ax.plot([], [], "o", color=BLUE, label="as obtained under the protocol"); ax.plot([], [], "D", mfc="white", mec=ORG, mew=1.5, label="corrected scoring (post hoc)")
-ax.legend(loc="upper center", bbox_to_anchor=(.4, -.13), ncol=2, frameon=False, fontsize=8)
+ax.plot([], [], "s", color=BLUE, label="later new reviews (post hoc)")
+ax.legend(loc="upper center", bbox_to_anchor=(.4, -.13), ncol=3, frameon=False, fontsize=8)
 fig.savefig(Path(__file__).resolve().parents[1] / "figures/figure2_recall.png", bbox_inches="tight")

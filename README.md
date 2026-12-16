@@ -87,3 +87,13 @@ the ClinicalTrials.gov v2 API and Europe PMC; cached under `data/raw/` (gitignor
 LLM screening runs used Claude subagents with the frozen prompts in `docs/`; the screener is not an API client in this repo.
 
 License: MIT. Contributions and independent validation (especially on real librarian-built searches) are welcome.
+
+<!-- journal-issue1:start -->
+## Journal paper(s) from this project
+
+This project has journal paper work in [journal-issue1/](journal-issue1/README.md). Read it before starting new analysis or writing. Nothing is peer reviewed or accepted. Status on 16 December 2026:
+
+- `04-synthesis-screener`: REVISED 12 Dec; AI review: minor revision, no blocking items
+
+Portfolio target: 40 papers at PMC flagship quality.
+<!-- journal-issue1:end -->

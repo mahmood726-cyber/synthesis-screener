@@ -9,24 +9,42 @@ All Synthesis Screener numbers are from the one pre-registered sealed run (24 ca
 |---|---|---|---|
 | **Synthesis Screener Claude screener, 1st pass + human on AI-includes** | **99.2%** pooled (2/252 missed; registered 96.8%) | **67.4%** of negatives excluded; **~16%** of all records reach a human (projected at real pool sizes) | proxy pools, noisy labels; goal of 99% not met |
 | Synthesis Screener lexical + MedCPT model | 100% but only because it excludes ~nothing | 0.02% excluded | not useful alone |
-| TITAN-SR (BERT ensemble) | ~99% (threshold choice) | **median specificity ~90.2% at 99% recall** over 3,434 test reviews; AUC 0.976 (unverified, snippet-level) | [PubMed 42767575](https://pubmed.ncbi.nlm.nih.gov/42767575/); different, larger, real search pools, general medicine |
-| Single human reviewer | **86.6%** (13% missed) in a crowd RCT; ~9-11% missed retrospectively; pooled median 5% missed (range 0-58%) | ~100% of records screened by that person | [Gartlehner 2020 via RTI](https://www.rti.org/publication/single-reviewer-abstract-screening-missed-13-percent-relevant-studies), [Waffenschmidt 2019](https://link.springer.com/article/10.1186/s12874-019-0782-0) |
-| Dual human reviewers | 97.5% (3% missed) | 2x reviewer time | same sources |
-| LLM / LLM-ensemble screeners (literature) | most >95%, "none consistently reach 99%" | ensembles raise sensitivity but add false positives | [LLM ensembles, PMC12012331](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12012331/), [Optimal LLMs, PMC12657656](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12657656/), [review, SciTePress 2025](https://scitepress.org/publishedPapers/2025/135629/pdf/index.html) |
-| Hybrid ML/LLM and small trained LM (literature) | 95.3% (hybrid); >95% avg (small LM) | 95% / >70% specificity | [TUM thesis](https://www.cs.cit.tum.de/fileadmin/w00cfj/sebis/_my_direct_uploads/260128_Salonico_Thesis.pdf), [dataset paper PMC12527522](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12527522/) |
+| TITAN-SR (BERT ensemble) | 99% by construction (threshold picked per review from its own labels) | **median specificity 90.2%** at that recall, 3,434 test reviews; AUC 0.974. At a threshold fixed beforehand, 22 Cochrane reviews: 99.8% recall, specificity not given in the abstract | [PubMed 42767575](https://pubmed.ncbi.nlm.nih.gov/42767575/), abstract and [authors' code](https://github.com/InvestmentMDideas/TITAN-SR) read 16 Dec; see "TITAN-SR: what can and cannot be compared" |
+| Single human reviewer | **86.6%** (13% missed) in a randomised trial of trained crowd volunteers; missed studies median 5% (range 0-58%) in a review of 4 evaluations | specificity 79.2% in the trial | [Gartlehner 2020 via RTI](https://www.rti.org/publication/single-reviewer-abstract-screening-missed-13-percent-relevant-studies), [Waffenschmidt 2019](https://pubmed.ncbi.nlm.nih.gov/31253092/) |
+| Dual human reviewers | 97.5% (3% missed), same crowd trial | specificity 68.7% | same trial |
+| LLM ensembles (literature) | some ensembles 100% on a large test set, others 68-95%; very low precision | prompts and ensembles chosen on a development set | [Sanghera 2025, PMC12012331](https://pmc.ncbi.nlm.nih.gov/articles/PMC12012331/). Single models in five sepsis questions: recall 85-95%, specificity 80-98% ([Oami 2025, PMC12657656](https://pmc.ncbi.nlm.nih.gov/articles/PMC12657656/)) |
+| Audited LLM ensemble for national guidelines (preprint, not peer reviewed) | 98.0% mean per review, 419 Cochrane reviews (ensemble chosen on them); 96.7% on 133 topic-matched reviews | 22 real searches, an earlier model pair: 97.8% recall at 90.7% specificity | [Fagerberg 2026, medRxiv](https://www.medrxiv.org/content/10.64898/2026.06.02.26354724v1.full), partly read through an automatic summary |
+| otto-SR (preprint, not peer reviewed) | 96.7% | 97.9% specificity | [medRxiv 10.1101/2025.06.13.25329541](https://www.medrxiv.org/content/10.1101/2025.06.13.25329541); figures from a search summary, the page itself could not be read |
+| Hybrid ML/LLM (master's thesis) and small trained model (literature) | 95.3% (hybrid); average above 95% (small model) | 95% / over 70% specificity | [TUM thesis](https://www.cs.cit.tum.de/fileadmin/w00cfj/sebis/_my_direct_uploads/260128_Salonico_Thesis.pdf), [Chan 2025, PMC12527522](https://pmc.ncbi.nlm.nih.gov/articles/PMC12527522/) |
 
 ## Reading it
 - **Against humans:** a first-pass recall of 99.2% (corrected, post hoc) is above the single-reviewer figures (86.6%, or 91-95% in other studies) and the dual-screening figure (97.5%), which come from other reviews, while the second reviewer only reads about 16% of the records. It is *not* "99% screened by AI".
-- **Against TITAN-SR:** on its own published numbers (about 90% specificity at 99% recall) TITAN-SR is better than Synthesis Screener (about 67% specificity at 99.2% recall). The two are not directly comparable (different pools, labels, and reviews), but nothing here shows Synthesis Screener beats it.
-- **Against other LLM screeners:** 99% recall is not demonstrated: run A's corrected point estimate is 99.2%, but its lower 95% limit is 97.2%.
+- **Against TITAN-SR:** not ranked. Its 90.2% and our 67% are measured differently (next section). An earlier version of this page said TITAN-SR was better; that comparison was not like for like.
+- **Against other LLM screeners:** 99% recall is not demonstrated: run A's corrected point estimate is 99.2%, but its lower 95% limit is 97.2%. The two preprints above were tested on far more reviews than this screener.
 - **What is distinctive:** cardiology-only scope, a stored universe of 24,898 CT.gov interventional RCTs with PICO, and a pre-registered, leakage-guarded evaluation.
+
+## TITAN-SR: what can and cannot be compared (checked 16 December 2026)
+Sources: the [published abstract](https://pubmed.ncbi.nlm.nih.gov/42767575/) and the [authors' code](https://github.com/InvestmentMDideas/TITAN-SR) (`src/evaluate.py`, `README.md`). The full text was not read.
+
+- **The 90.2% is not a setting a user can apply.** The code picks a separate threshold for each test review from that review's own include labels, then takes the median specificity. A new review has no labels yet.
+- **The fixed-threshold result has no specificity in the abstract.** It reports 99.8% of includes retained on 22 Cochrane reviews, not how many records that threshold excluded.
+- **Not reproducible from the release yet.** The README says exact reproduction of the manuscript's three-model experiment is blocked: the trained weights and some source data are not deposited. The abstract says the model is available on request.
+
+Measured their way, on our stored scores (`scripts/76_per_review_threshold_specificity.py`, post hoc):
+
+| Our run | Reviews | Median specificity at 99% recall (95% interval) | Mean | Worst review |
+|---|---|---|---|---|
+| A (narrow topic pools) | 24 | 73.3% (58.3-98.3) | 70.5% | 0% |
+| B (realistic pools) | 24 | 100% (100-100) | 95.5% | 0% |
+
+This does not show that either tool is better. Our pools are sampled and labelled differently, we have 24 reviews against 3,434, and no review here has more than 33 includes, so "99% recall" means every include. The gap between run A and run B shows how much the figure depends on how the negatives were collected. A real comparison needs both tools run on the same records.
 
 ## Caveats
 1. Negatives are topical PubMed pools, not real search results; they contain unlabeled eligible trials, so specificity is a lower bound.
 2. Positives came from meta-analysis tables and author-year matches. Of the 8 includes "missed" under the registered scoring (2 after correction; this breakdown was not redone), 4 are confirmed in their review's own characteristics table (real misses); 3 belong to reviews with no such table (unverified); 1 is a Cochrane author-year match.
 3. Human share is projected, not measured on real search results. The sealed set is 24 reviews / 13 clusters, below the pre-registered bar of 30. The Cohen gold pools were never scored.
 4. Human miss rates come from other review types and reviewers; they are context, not a head-to-head with Synthesis Screener.
-5. The TITAN-SR figures are from snippets and are unverified.
+5. The preprint and thesis figures are not peer reviewed; the otto-SR figures are unverified.
 
 ## Human-time budget: can total human work be under one hour?
 Assumptions: 2% of records are includes (Cochrane-typical 1-3%); a human decision on an AI-passed record takes 20-60 s with the AI score/reason shown;
@@ -64,7 +82,7 @@ Human budget = 3,600 s / (20-30 s per record) = 120-180 records. For a typical 1
 | Search size | Records a human may read | Specificity needed at ~97% recall |
 |---|---|---|
 | 100 | all of them | no AI needed within one hour |
-| 1,000 (typical) | 120-180 (12-18%) | **~84-90%** (Synthesis Screener now: 70%) |
+| 1,000 (typical) | 120-180 (12-18%) | **~84-90%** (Synthesis Screener on topic pools: 67%) |
 | 5,000 | 120-180 (2.4-3.6%) | **~97%** |
 
 So the v2 screener's concrete bar for the typical case is specificity >= ~84% (20 s/record) to ~90% (30 s/record) while keeping recall near 97%.
@@ -161,7 +179,7 @@ Corrections this implies:
 - The one-hour budget is therefore met only for smaller or easier searches (about <=800-1,000 records at 20 s per record), not generally; searches of several thousand records need roughly 2-3 hours at the current operating point.
 - Exploratory (same 83 includes, descriptive only, not a tuned choice): threshold < 15 / 25 / 35 / 50 / 65 / 80 gives recall 100 / 98.8 / 97.6 / 94.0 / 89.2 / 85.5 % and specificity 78.2 / 84.4 / 90.0 / 94.8 / 97.2 / 98.7 %,
   i.e. ~236 / 175 / 119 / 72 / 47 / 32 human reads per 1,000 records. Every reduction in human time costs recall; there is no setting that meets both 99% recall and one hour on a 1,000-record real search.
-- Compared with TITAN-SR's reported ~90% specificity at 99% recall (unverified, different pools), Synthesis Screener on real searches sits at ~84% specificity at ~98.8% recall (wide CI): same class, not better.
+- Not comparable with TITAN-SR's 90.2%, which uses a threshold picked per review from its labels (see "TITAN-SR: what can and cannot be compared"). On real searches, at a threshold fixed beforehand, Synthesis Screener had ~84% specificity at ~98.8% recall (wide CI).
 Caveats: 7 reviews; some of their trials were screened in earlier runs (negatives differ); unlabeled eligible trials count as negatives; time per record is an assumption; 1 miss in 83 gives a wide recall interval.
 
 ## Two-hour human budget (user, 2026-12-03: "two hours is still fine") - budgeted screening policy

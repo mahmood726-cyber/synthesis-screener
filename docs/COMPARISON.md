@@ -1,6 +1,6 @@
 # How Synthesis Screener compares (honest, 2026-12-03)
 
-**Correction (12 December 2026).** Runs A and B were scored by matching on PMID alone. Re-scored on review and PMID (post hoc), run A recall is **99.2%** (registered 96.8%) and run B **98.1%** (registered 97.75%). The figures in the comparison table, "Reading it", caveat 2 and the run B table are corrected below. The threshold tables and other passages that derive from runs A or B were computed with the faulty matching and have **not** been recomputed. The original goal (99% recall with at most 1-3% of records read by a human) is **still not met**. See the README and `journal-issue1/04-synthesis-screener/`.
+**Correction (12 December 2026).** Runs A and B were scored by matching on PMID alone. Re-scored on review and PMID (post hoc), run A recall is **99.2%** (registered 96.8%) and run B **98.1%** (registered 97.75%). The figures in the comparison table, "Reading it", caveat 2 and the run B table are corrected below. **Update 16 December 2026:** the threshold tables were checked (`scripts/74_recompute_threshold_tables.py`, no new AI calls). The human-time budget table (run A) and the bulk-labelling check (run B) used the faulty matching and are now corrected. The two-hour budget table already matched on review and PMID and reproduces unchanged. The original goal (99% recall with at most 1-3% of records read by a human) is **still not met**. See the README and `journal-issue1/04-synthesis-screener/`.
 
 **Workflow evaluated:** AI first pass auto-excludes records scoring below 25; a human second reviewer screens only the records the AI passes.
 All Synthesis Screener numbers are from the one pre-registered sealed run (24 cardiology reviews, 1,034 sampled records, 252 included trials). Caveats at the bottom.
@@ -34,17 +34,19 @@ human reads every AI-passed record plus a 0.2% audit sample. Specificity/recall 
 
 | AI excludes if score < | Recall | Specificity | Human reads | Largest search that fits in 1 h (20 s / 30 s / 60 s per record) |
 |---|---|---|---|---|
-| 25 (pre-registered) | 96.8% | 69.6% | 32% of records | 563 / 375 / 188 records |
-| 40 | 94.0% | 80.9% | 21% | 867 / 578 / 289 |
-| 50 | 88.1% | 87.0% | 15% | 1,221 / 814 / 407 |
-| 70 | 78.2% | 94.5% | 7% | 2,517 / 1,678 / 839 |
-| 90 | 48.8% | 98.1% | 3% | 5,890 / 3,927 / 1,963 |
+| 25 (pre-registered) | 99.2% | 67.4% | 34% of records | 527 / 351 / 176 records |
+| 40 | 97.2% | 78.9% | 23% | 789 / 526 / 263 |
+| 50 | 90.1% | 84.5% | 17% | 1,049 / 699 / 350 |
+| 70 | 78.2% | 93.7% | 8% | 2,277 / 1,518 / 759 |
+| 90 | 46.4% | 98.3% | 3% | 6,527 / 4,351 / 2,176 |
 
-- A 3,000-record search fits in one hour at 20 s/record only if specificity is >= ~96% at ~97% recall. Synthesis Screener has 70%.
-- At the pre-registered threshold a 1,000-record search costs ~1.8-2.7 human hours, 5,000 records ~9-13 hours.
-- The "projected human share ~15%" in the sealed report was computed at the corpus's own (mostly small) pool sizes; the table above assumes a uniform 2% include rate and
-  gives ~32%. Real workload lies between, and depends on the review.
-- Raising the threshold cuts human time but loses recall quickly (88% at threshold 50): there is no setting that gives both < 1 hour and high recall for a typical search.
+Corrected post hoc on 16 December 2026; the figures first published here came from the faulty matching (`outputs/threshold_tables_corrected.json` holds both).
+
+- A 3,000-record search fits in one hour at 20 s/record only if specificity is >= ~96% at ~97% recall. Synthesis Screener has 67%.
+- At the pre-registered threshold a 1,000-record search costs ~1.9-2.8 human hours, 5,000 records ~9.5-14 hours.
+- The "projected human share" in the sealed report (~16% corrected) was computed at the corpus's own (mostly small) pool sizes; the table above assumes a uniform 2% include rate and
+  gives ~34%. Real workload lies between, and depends on the review.
+- Raising the threshold cuts human time but loses recall quickly (90% at threshold 50): there is no setting that gives both < 1 hour and high recall for a typical search.
 
 ## RAISE (Cochrane / Campbell / JBI / CEE) - what it implies for this tool
 Sources: [joint position statement (v2.1, 2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12594113/); [Cochrane Rapid Reviews Methods Group](https://pmc.ncbi.nlm.nih.gov/articles/PMC12644243).
@@ -90,10 +92,10 @@ Caveats that matter:
 5. Human time per record (20-60 s) and the 2% include rate are assumptions, not measurements.
 
 ### Integrity checks on the sealed realistic run (post-hoc, 2026-12-03)
-1. **Bulk labelling.** In 36 of 77 batches >=60% of records share one identical score and reason (e.g. score 1, "not af exercise rehabilitation"): 1,097 of 2,682 records (41%), consistent with agents assigning one label to obviously
-   off-topic records instead of writing 40 separate judgments. Agents reported reading every abstract, which I cannot verify. Where this matters: it sits almost entirely on negatives (1,096 of 1,097); only 1 of 267 includes is
-   bulk-labelled (a missed one), and all 261 caught includes carry specific per-record reasons. Specificity on only the 1,319 individually-judged negatives is **98.3%** (22 passed to a human), which gives **~38 human reads per 1,000**
-   (about 13 min at 20 s per record), not 30. Use 38.
+1. **Bulk labelling** (corrected 16 December 2026). In 39 of 77 batches >=60% of records share one identical score and reason (e.g. score 1, "not af exercise rehabilitation"): 1,119 of 2,682 records (42%), consistent with agents assigning one label to obviously
+   off-topic records instead of writing separate judgments. Agents reported reading every abstract, which I cannot verify. It sits almost entirely on negatives (1,118 of 1,119); only 1 of 267 includes is
+   bulk-labelled (a missed one), so all 262 caught includes carry a reason not shared by the bulk of their batch. Specificity on only the 1,297 individually-judged negatives is **98.5%** (20 passed to a human), which gives **~37 human reads per 1,000**
+   (about 12 min at 20 s per record), not 30. Use 37.
 2. **Criteria leakage (Results text in the criteria of 17/24 sealed reviews)** had no material effect: on the 5 reviews of a fixed-rule sensitivity sample whose agent did not default scores (572 records, 43 includes),
    leaky vs clean criteria gave identical recall (97.7%, 1/43 missed both) and specificity 99.4% vs 99.2%. Three of the 8 sampled reviews were unusable because their agent filled unscored records with a default score of 2.
 3. **Process lesson:** parallel screening agents sometimes defaulted or bulk-labelled records. Future runs should require a distinct, non-empty reason per record and reject outputs where >60% of a batch shares one (score, reason).

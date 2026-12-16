@@ -7,6 +7,9 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import roc_auc_score
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from cardiotitan.runscores import load_run_scores  # noqa: E402
+
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
 
 
@@ -27,11 +30,7 @@ def main():
     a = ap.parse_args()
     d = Path(a.dir)
     key = pd.read_csv(d / "key_DO_NOT_READ.csv", dtype={"pmid": str})
-    sc = {}
-    for f in sorted(glob.glob(str(d / "out_*.json"))):
-        sc.update({str(k): float(v[0] if isinstance(v, list) else v) for k, v in json.load(open(f, encoding="utf-8")).items()})
-    k = key[key.pmid.isin(sc)].copy()
-    k["s"] = k.pmid.map(sc)
+    k = key.merge(load_run_scores(d, key), on=["rid", "pmid"])
     print(f"scored {len(k)}/{len(key)} records; includes={int(k.label.sum())}; reviews={k.review.nunique()}")
     s, y = k["s"].values, k["label"].values
     print("pooled AUC:", round(roc_auc_score(y, s), 4))

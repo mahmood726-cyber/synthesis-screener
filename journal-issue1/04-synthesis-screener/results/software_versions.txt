@@ -1,0 +1,1 @@
+Recorded 2026-12-12 on the machine used for the runs. Python 3.13.13, scikit-learn 1.9.0, LightGBM 4.7.0, pandas 2.3.3, NumPy 2.4.6, SciPy 1.17.1

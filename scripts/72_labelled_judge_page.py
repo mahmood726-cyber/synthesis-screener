@@ -54,10 +54,12 @@ AL = {
 old = (OUT / "judge.html").read_text(encoding="utf-8")
 items = json.loads(re.search(r"const ITEMS=(\[.*?\]), KEY=", old, re.S).group(1))
 key = {r["item"]: r for r in csv.DictReader(open(OUT / "key.csv", encoding="utf-8"))}
-review_of = {}
+review_of = {}                                                  # keyed on (PMID, criteria): one PMID can be screened for several reviews
 for f in sorted((R / "data/raw/evid2_run").glob("in_*.jsonl")):
-    for line in f.read_text(encoding="utf-8").splitlines()[1:]:
-        rv, p = json.loads(line)["id"].split("|"); review_of.setdefault(p, rv)
+    lines = f.read_text(encoding="utf-8").splitlines(); crit = json.loads(lines[0])["criteria"]
+    for line in lines[1:]:
+        rv, p = json.loads(line)["id"].split("|")
+        assert review_of.setdefault((p, crit), rv) == rv, f"two reviews share PMID {p} and criteria"
 
 
 def sections(text):
@@ -70,7 +72,7 @@ data = []
 for x in items:
     src = key[str(x["n"])]["source"]
     if src == "AL":
-        rv = review_of[x["pmid"]]; rl = AL[rv]; title = x["c"].split("REVIEW TITLE:")[1].split("\n")[0].strip()
+        rv = review_of[x["pmid"], x["c"]]; rl = AL[rv]; title = x["c"].split("REVIEW TITLE:")[1].split("\n")[0].strip()
         q = f"Should this be an included study of the review “{title}”"; full = x["c"]
     else:
         rl = HFRULES[src]; q = x["q"]; full = x["c"]

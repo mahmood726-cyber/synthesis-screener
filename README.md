@@ -1,5 +1,9 @@
 # Synthesis Screener
 
+## Use in future PSX reviews
+
+Apply the [PSX playbook's independent screening rules](https://github.com/mahmood726-cyber/e156-ecosystem-starter/blob/main/docs/psx-review-playbook.md#3-run-genuinely-independent-human-screening). In this workflow the tool may order records and highlight likely eligibility evidence after a search is signed off; final decisions and adjudication are independently human. No auto-exclusion or projected benchmark count can be counted as human-reviewed. Distinguish historical prototype experiments below from the workflow in use; disclose permitted AI, and do not use Claude for PSX reviews.
+
 *Synthesis Screener was formerly CardioTitan. The folder and code package still use the old name, as do dated records.*
 
 A research prototype for title/abstract screening of **cardiology interventional RCTs**, searching only PubMed/MEDLINE and

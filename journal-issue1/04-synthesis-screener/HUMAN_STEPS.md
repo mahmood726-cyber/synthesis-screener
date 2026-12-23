@@ -2,7 +2,7 @@
 
 ## Before submission (short)
 
-1. **Decide what to publish.** The third-reviewer result is not on GitHub and is in the abstract, Methods, Table 3 and Results. Either publish its report and commits (the local folder has diverged from GitHub and holds other unpublished work, so check before pushing), or remove the result, which would leave a failed test unreported. See `results/provenance.md`.
+1. **Third-reviewer result: done.** Its protocol and report (`outputs/al_report.json`) are on the public default branch (checked 17 December 2026). The stored model outputs behind it are not.
 2. **Deposit data** so readers can check the results: identifiers, labels, scores and reasons for every run and the heart-set keys, without abstract text.
 3. **Push the protocols and reports, tag a release**, archive it and add the DOI. Replace the public copy of this paper with this version if it should stay there.
 4. **Adjudicate by hand**, blind to scores: every missed study in runs A to E and a random sample of kept included studies. Report beside the protocol figures, not instead of them.

@@ -1825,7 +1825,12 @@
    ],
    "shared_rows": 84,
    "miss_any": 24,
-   "miss_all": 24
+   "miss_all": 24,
+   "boot": [
+    95.10302103184627,
+    98.53658536585365
+   ],
+   "boot_reviews": 71
   },
   "pool_nodev_regB": {
    "tp": 784,
@@ -2093,6 +2098,6 @@
   }
  },
  "heads": {
-  "screener": "8872fe3"
+  "screener": "2d8058b"
  }
 }

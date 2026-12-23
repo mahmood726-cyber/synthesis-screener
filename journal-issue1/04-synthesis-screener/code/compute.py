@@ -357,6 +357,25 @@ def after_review(out, runs):
     out["pool_nodev_distinct"] = dict(tp=k, n=len(g), pct=100 * k / len(g), ci=wil(k, len(g)),
                                       shared_rows=int((g["size"] > 1).sum()), miss_any=int(g["any"].sum()),
                                       miss_all=int(g["all"].sum()))
+    # clustering-adjusted interval for the distinct-record estimate: resample whole reviews, then count each
+    # distinct record once among the resampled reviews (kept = not missed in any review in which it appears)
+    rids = sorted(inc.rid.unique())
+    pids = sorted(inc.pmid.unique())
+    ri, pi_ = {r: i for i, r in enumerate(rids)}, {p: i for i, p in enumerate(pids)}
+    M = np.zeros((len(rids), len(pids)))
+    Mis = np.zeros((len(rids), len(pids)))
+    for r_, p_, s_ in zip(inc.rid, inc.pmid, inc.s):
+        M[ri[r_], pi_[p_]] = 1
+        Mis[ri[r_], pi_[p_]] = 1 if s_ < 25 else 0
+    rng = np.random.default_rng(0)
+    shares = []
+    for _ in range(5000):
+        mult = np.bincount(rng.integers(0, len(rids), len(rids)), minlength=len(rids))
+        present = (mult @ M) > 0
+        missed = (mult @ Mis) > 0
+        shares.append(100 * (present & ~missed).sum() / present.sum())
+    out["pool_nodev_distinct"]["boot"] = [float(x) for x in np.quantile(shares, [0.025, 0.975])]
+    out["pool_nodev_distinct"]["boot_reviews"] = len(rids)
     reg_b = jload(SCR / "outputs" / "sealed_realistic_report.json")
     tp = out["pool_nodev"]["tp"] - out["B_corr"]["tp"] + (reg_b["includes"] - reg_b["includes_missed"])
     n = out["pool_nodev"]["n"]

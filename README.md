@@ -1,6 +1,8 @@
 # Synthesis Screener
 
-## Use in future PSX reviews
+## Use in future PSX reviews within AMS
+
+Synthesis Screener is a screening-support prototype for the Ahmad Meta-analysis System (AMS). PSX remains the independently human-checked screening and extraction workflow, and Ahmad Meta is the statistical analysis engine. The prototype name and existing research records are unchanged.
 
 Apply the [PSX playbook's independent screening rules](https://github.com/mahmood726-cyber/e156-ecosystem-starter/blob/main/docs/psx-review-playbook.md#3-run-genuinely-independent-human-screening). In this workflow the tool may order records and highlight likely eligibility evidence after a search is signed off; final decisions and adjudication are independently human. No auto-exclusion or projected benchmark count can be counted as human-reviewed. Distinguish historical prototype experiments below from the workflow in use; disclose permitted AI, and do not use Claude for PSX reviews.
 
